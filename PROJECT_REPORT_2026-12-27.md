@@ -295,3 +295,46 @@ PROPKA 3.5.1 on clean 4AKE chain A identified three histidines with predicted pK
 - Figures: `figures/fig1_retention_by_representation.png`, `fig2_track_predictor_BA.png`, `fig3_early_late_retention.png`, `fig4_residue_heat_map.png`, `fig5_long_recovery_timecourse.png`, `fig6_timeline_audit.png`, `fig7_1aki_long_recovery.png`.
 - Code: `code/01–31_*.py` and `code/04_pilot_generic.py`, `code/30_long_tail_runner.py`; raw DCDs local/remote, not in Git.
 - Local project root: `D:\workspace\research\molecular-recovery-debt`.
+
+---
+
+## ADDENDUM (2026-12-27 ~21:00 Asia/Shanghai): dose results, cross-fitted direction failure, baseline autocorrelation, and 50-ns tail launch
+
+### 1. Cross-fitted perturbation-direction templates fail on fresh validation (GPT Priority 3)
+
+Frozen mean ΔP templates from discovery seeds501–508 do not generalize to validation trajectories (see `results/CROSS_FITTED_DIRECTION_RESULT.md`, `results/cross_fitted_directions.csv`):
+- validation own-template projection scores: heat .113, pressure .032, sham .046; own-template heat-vs-pressure AUC .694, two-class argmax accuracy .583; only4/6 heat and3/6 pressure align preferentially with own template;
+- individual ΔP cosine with own template: discovery heat .374/pressure .394 → validation heat .075/pressure .182 (inverted); unit-normalized and raw-dihedral templates fail similarly (dihedral own-template cosine heat .132 vs pressure .183; accuracy .50);
+- low-rank response subspaces (PCA top-k k=1,3,5,7) also fail to give clean own-arm enrichment in validation.
+
+Consequence: there is no reproducible shared perturbation-direction code across seeds at this n; R/R_split is a within-trajectory persistence/self-alignment statistic only. We drop claims of cross-seed direction templates or perturbation-type inference from a universal direction signature. The direction-independent 4AKE positive (`late_norm_split`) is unaffected.
+
+### 2. Actual-descriptor baseline autocorrelation / ESS (GPT Issue 2)
+
+`33_actual_descriptor_autocorrelation.py` computed per-frame 256-D actual descriptor fluctuations over baseline 0–200 ps for all available trajectories (discovery24 + validation19 = 43). Mean autocorrelations at lags 2, 4, 10, 20, 50, 100 ps: −.003,−.018,−.026,−.018,−.005,+.007 (discovery); −.002,−.016,−.026,−.020,−.008,+.006 (validation); approximate ESS 98.3/100 and98.6/100 frames. Thus baseline descriptor frames are approximately uncorrelated, not strongly autocorrelated. This addresses acf for actual descriptors beyond dihedrals; block-bootstrap CIs and equal-ESS/variance-bias checks remain future work, and baseline stationarity/drift beyond200 ps is still an open issue.
+
+### 3. Initial-response amplitude: non-significance is not equivalence
+
+Split-baseline initial norm heat vs pressure: discovery difference −.188 (bootstrap95%CI −.460,.105; 10%-of-pressure margin .869) is within a generous ±10% margin; validation difference +.352 (95%CI −.545,1.151; margin .805) has CI extending beyond ±10% (within ±15% margin1.208). We therefore report amplitudes as matched within uncertainty but not formally equivalent at a pre-specified10% margin in validation; formal equivalence tests with a pre-specified SESOI and calibrated dose conditions are future work.
+
+### 4. Exploratory dose-response completed (15/15; full table `results/DOSE_RESPONSE_RESULTS.md`)
+
+| Condition | n | init_norm | late_norm_split | R_split |
+|---|---:|---:|---:|---:|
+| sham (dose batch) |3| 6.619±.312 | 8.872±1.185 | .001±.118 |
+| heat350 K |3| 7.328±.146 | 9.618±.588 | .349±.051 |
+| heat380 K (reference) |8| 8.506±.297 | 10.186±.621 | .437±.074 |
+| heat420 K |3| 8.699±.149 | 11.838±.276 | .598±.133 |
+| pressure2500 bar |3| 6.858±.474 | 7.839±.430 | .031±.083 |
+| pressure5000 bar (reference) |8| 8.695±.326 | 8.065±.630 | .082±.099 |
+| pressure8000 bar |3| 8.016±.468 | 7.888±.324 | −.015±.090 |
+
+Heat residual magnitude and R_split increase monotonically with temperature across350/380/420 K (initial norm also increases; dose–severity confounded). Pressure residual magnitude stays flat/weak across2500/5000/8000 bar and R_split near zero. All dose groups n=3 (minimum exact two-sided p=.10), reference doses from a different batch; descriptive trends only. Structural integrity at420 K needs checking.
+
+### 5. 50-ns long-tail recovery launched
+
+Dose batch completed 15/15 at~20:25; the queued `30_long_tail_runner.py` (fresh seed705 × heat/pressure/sham, 50,000 ps recovery, early2 ps and tail50 ps frames) was launched at~20:27 after fixing a remote path issue. It saves solvated topology/system.xml/checkpoints. Two lanes running (heat alongside sham; pressure to follow). One seed/arm is a diagnostic of decay vs plateau, not independent replication; do not interpret fitted asymptotes as equilibrium.
+
+### 6. Local validation status
+
+At~21:00: 21/24 complete (seeds601–606 all3 + sham607/heat607/pressure607); seed608 three trajectories ongoing, expected ~23:30. Interim n=18 analysis unchanged.

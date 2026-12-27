@@ -33,3 +33,9 @@ Projection scores (mean over trajectories):
 - Directional R remains only a descriptive within-trajectory persistence statistic; its group differences (e.g. 1AKI heat>pressure) may reflect perturbation-dependent relaxation/autocorrelation differences rather than a common direction signature.
 - **The direction-independent positive result** (4AKE `late_norm_split` heat > pressure/sham, replicated in fresh seeds; split-baseline; matched initial response) is unaffected and remains the primary positive claim.
 - Cross-protein 1AKI direction-independent magnitude does not separate; only within-trajectory R differs (heat>pressure, pressure<sham), which must be reported with the above limitation.
+
+## Follow-up rescue tests (all negative)
+
+1. **Unit-normalized templates** (average of per-residue normalized ΔP): validation own-template cosine heat .079 vs pressure .179; same failure.
+2. **Raw dihedral templates** (214×4): validation own-template ΔP cosine heat .132 vs pressure .183; own-template heat-vs-pressure AUC .028; argmax accuracy .50; unit-normalized template accuracy .583. Failure is not caused by the ENSEMBITS 256-D space.
+3. **Cross-fitted low-dimensional response subspaces** (PCA top-k of discovery ΔP per arm, k=1,3,5,7): in actual 256-D, validation own-subspace energy fractions are very small (k=7: heat-in-heat .014, pressure-in-pressure .016) and not higher than cross-subspace in a discriminative way (AUC of own-minus-cross energy .167–.417 across k; ≤chance). In dihedral k=3, pressure validation energy is actually higher in the heat subspace (.079) than own pressure (.023); k=1/3/5/7 own-energy AUC .50–.639, not a clean rescue. Therefore neither mean-direction templates nor low-rank response subspaces generalize across seeds at current n.

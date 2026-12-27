@@ -8,9 +8,12 @@ import openmm
 from openmm import LangevinMiddleIntegrator, MonteCarloBarostat, Platform, unit
 from openmm.app import (PDBFile, Modeller, ForceField, Simulation, PME, HBonds, DCDReporter, StateDataReporter, PDBFile)
 from openmm import XmlSerializer
-HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(os.path.join(HERE,"..","..")); FEAS=os.path.join(ROOT,"05-analysis","feasibility")
+HERE=os.path.dirname(os.path.abspath(__file__))
+ROOT=os.environ.get("RCP_ROOT", "/root/md" if os.path.exists("/root/md/4AKE.pdb") else os.path.abspath(os.path.join(HERE,"..","..")))
+FEAS=os.path.join(ROOT,"05-analysis","feasibility")
+PM_PATH=os.path.join(ROOT,"04_pilot_generic.py") if os.path.exists(os.path.join(ROOT,"04_pilot_generic.py")) else os.path.join(FEAS,"04_pilot_generic.py")
 import importlib.util
-spec=importlib.util.spec_from_file_location("pm",os.path.join(FEAS,"04_pilot_generic.py")); pm=importlib.util.module_from_spec(spec); spec.loader.exec_module(pm)
+spec=importlib.util.spec_from_file_location("pm",PM_PATH); pm=importlib.util.module_from_spec(spec); spec.loader.exec_module(pm)
 DT_PS=0.002
 def log(*a): print(time.strftime("%H:%M:%S"),*a,flush=True)
 def main():
