@@ -22,3 +22,13 @@
 - L0 token IDs alone; hierarchical L1/L2 token families not yet extracted.
 - Single sequence/fold (4AKE): same token ID can be tied to fixed residue position and local structure; cross-protein tokenization (1AKI and queued small-protein panel) is required to test whether hotspot token IDs/families transfer across proteins or merely mark residue-specific motifs.
 - Need baseline token-frequency/flexibility/noise-floor controls, FDR, and pre-specified hotspot definitions on discovery with independent validation.
+
+## Cross-protein check in existing 1AKI long-recovery trajectories (`45_tokenize_1aki_existing.py`)
+
+Tokenized all12 existing 1AKI long trajectories with frozen ENSEMBITS L0 (5-frame blocks=50 ps because 1AKI long DCD frames are spaced10 ps; baseline4 blocks, perturb3, recovery60 blocks; 129 residues; 103,716 token occurrences total). Late_norm for token association = actual-descriptor last500ps minus baseline.
+
+- **None of the 4AKE candidate tokens (502,475,712,634,691,1411,816,840,7,727) occurs even once in the 1AKI token set** (0/103,716 occurrences under these blocks).
+- 1AKI top residual-associated tokens: 1297 (mean late_norm3.74, n51), 1871 (3.60, n876), 1170 (3.57, n196), 1013 (3.53, n341), 1430 (3.47, n27), 725 (3.35, n763), 898 (3.34, n405), 1786 (3.32, n421), 2015 (3.28, n955), 857 (3.23, n2137), 1145 (3.22, n2628), 1922 (3.21, n1828).
+- 1AKI heat-enriched recovery tokens (n>=10; log2 heat/pressure): 1271(1.74),350(1.38),1297(1.06),151(1.02),630(1.00),1363(.62),233(.62),1749(.54),710(.49),1362(.31),402(.31),725(.26),1922(.25),1871(.24). No overlap with the 4AKE heat-enriched candidate set.
+- Caveat: 1AKI long-recovery tokens use 50-ps blocks (5×10ps) whereas 4AKE short-protocol tokens use 10-ps blocks (5×2ps); tokenizer ensembles over different time spans, so token-ID absence cannot be interpreted as proof of no shared semantic family. A matched 10-ps-block cross-protein comparison requires tokenizing the queued short-protocol small-protein panel (2-ps frames) or generating matched 1AKI short trajectories.
+- Bottom line: at the L0 token-ID level, there is no evidence so far of a universal hotspot token/family shared between 4AKE and 1AKI; 4AKE candidate tokens are sequence/position-associated. This is a negative cross-protein token result (with time-block caveat), not a positive general mechanism.
