@@ -1,6 +1,6 @@
 # Molecular recovery debt: tokenizer readout vs directional structural residuals
 
-**Preliminary public research snapshot — 2026-12-27 15:20 Asia/Shanghai (UTC+8)**
+**Preliminary public research snapshot — 2026-12-27 16:35 Asia/Shanghai (UTC+8)**
 Not peer reviewed. Independent validation, long-recovery trajectories, and a second protein are still being collected; numbers below will be updated in later commits.
 
 ## Question
@@ -50,7 +50,7 @@ R = mean_r [ DeltaL(r) . DeltaP(r) / ||DeltaP(r)|| ] / mean_r ||DeltaP(r)||
 3. **Decoded tokens recover most of the signal; discrete token IDs lose it.** Decoded-token geometric vector R: heat **0.788 ± 0.118**, pressure 0.384 ± 0.070, sham 0.566 ± 0.146; correlation with actual-descriptor retention ≈ 0.94. High-dimensional decoded-token features classify poorly (BA 0.50), but a 4-scalar summary gives BA 0.625 (p = 0.010). A 5-scalar actual-descriptor summary gives BA 0.875 (p ≈ 1e-4) and is robust across 16/18 alternative predictors.
 4. **Signal generalizes across structural alphabets / physical control.** Foldseek 3Di: heat 0.744 vs pressure 0.379 vs sham 0.484 (p = 0.00016). Raw backbone phi/psi dihedral distributions alone: heat 0.768 vs pressure 0.380 vs sham 0.556 (p = 0.0011); correlations of retention with ENSEMBITS actual are ~0.85–0.90. pydssp 3-state secondary structure gives weaker same-direction signal.
 5. **Independent fresh seeds (interim n = 15/24; seeds 601–605, 5 seeds/arm) replicate the directional residual.** ENSEMBITS actual R: heat **0.876 ± 0.071**, pressure **0.412 ± 0.089**, sham **0.576 ± 0.133**; decoded-token R heat **0.837 ± 0.082**, pressure 0.412 ± 0.120, sham 0.571 ± 0.122. Heat vs pressure one-sided exact p = 0.00397 (the minimum possible for n=5 vs 5 with complete separation); AUC = 1.0; low-dimensional 3-class BA 0.733 (permutation p = 0.0089 actual / 0.0113 decoded). **Remaining 9 trajectories (seeds 606–608) are still running.**
-6. **Long recovery (first complete seed 701 only; n=1, not inferential yet).** Actual-descriptor retention over 3 ns recovery decreases from ~0.65 (first 250-ps window) to ~0.535 at 3.1–3.35 ns for heat, from ~0.57 to ~0.500 for sham, and from ~0.49 to ~0.383 for pressure. This suggests a finite-lifetime slow relaxation rather than permanent hysteresis; pressure may have a reverse/undershoot residual. Remaining seeds 702–704 and second protein 1AKI are pending.
+6. **Long recovery (4 seeds/arm, seeds 701–704, 3 ns recovery; 12 trajectories complete).** Actual-descriptor retention over the first 250-ps window (350–600 ps) to the last window (3100–3350 ps): heat **0.721 → 0.600±0.089**, pressure **0.450 → 0.338±0.046**, sham **0.504 → 0.421±0.068**. In the last window heat exceeds pressure and sham (both exact two-sided p=0.0286 for n=4 vs4; all four heat seeds above sham). Heat falls over the first ~1.5 ns and then remains roughly 0.58–0.60 out to 3 ns, showing the residual is not merely a sub-ns transient; pressure stays below sham throughout, possibly a reverse/undershoot residual. Raw phi/psi dihedral control shows the same ordering (heat 0.808→0.703, pressure 0.383→0.282, sham 0.514→0.436). This is still finite (3 ns) and single-protein; no permanent-equilibrium-memory claim. Second protein 1AKI is running on remote (sham seeds 801/802 completed at ~19 min each, ~407 ns/day; heat in progress).
 
 ## Interpretation boundary
 
@@ -70,7 +70,7 @@ R = mean_r [ DeltaL(r) . DeltaP(r) / ||DeltaP(r)|| ] / mean_r ||DeltaP(r)||
 
 - Timestamp of this snapshot: 2026-12-27 ~15:20 UTC+8.
 - Local validation batch (OpenCL RTX 3060): 15/24 complete at snapshot.
-- Remote RTX 4090 (CUDA): 4AKE long recovery in progress (8/12 done at snapshot); 1AKI second-protein validation queued to start after.
+- Remote RTX 4090 (CUDA): 4AKE long recovery complete (12/12); 1AKI second-protein validation in progress (sham seeds 801/802 done at snapshot).
 - See `docs/planned-work.md` and `docs/status.md`.
 
 ## Contact / citation
