@@ -1,34 +1,29 @@
-# Exploratory hierarchical (L0,L1,L2) token-family analysis, 4AKE discovery24 + validation18
+# Exploratory hierarchical (L0,L1,L2) token-family analysis, 4AKE discovery24 + validation18 (corrected)
 
-**Date:** 2026-12-27 ~21:45. Script `46_token_families_4ake.py` (encoding completed; summary computed separately from saved `hierarchy_occurrences.pkl`, 414,090 baseline+late occurrences, 230,050 late occurrences). Full tuples from frozen ENSEMBITS `encode_all` on 5-frame (10 ps) blocks. Actual-descriptor shared-baseline late_norm per residue. Exploratory, no FDR/multiple-testing control.
+**Date:** 2026-12-27 ~21:55. Script `46_token_families_4ake.py` corrected: raw Å coordinates are passed to ENSEMBITS descriptors (an intermediate run had incorrectly passed nm, making tokens invalid; all hierarchy files were deleted and re-extracted; corrected L0 arrays now match original saved L0 tokens exactly). 414,090 baseline+late occurrences; 230,050 late occurrences. Full tuples from frozen `encode_all` on 5-frame (10 ps) blocks. Actual shared-baseline per-residue late_norm. Exploratory, no FDR/multiple-testing control.
 
-## Token tuple families and late residual association
-| Family definition | # families | # with enough n both sets | corr mean late_norm discovery–validation |
+## Token tuple families and late residual association (corrected)
+| Family definition | families total | with enough n both sets | corr mean late_norm discovery–validation |
 |---|---:|---:|---:|
-| exact (L0,L1,L2) | 8235 | 824 | r=.630 |
-| prefix (L0,L1) | 1697 | 464 | r=.631 |
-| L1 family | 126 | 111 | r=.610 |
-| L2 family | 128 | 121 | r=.703 |
+| exact (L0,L1,L2) | 58,405 | 617 | r=.670 |
+| prefix (L0,L1) | 16,368 | 1058 | r=.628 |
+| L1 family | 128 | 128 | r=.718 |
+| L2 family | 128 | 128 | r=.615 |
 
-Top exact families by mean late_norm discovery → validation:
-- (1746,28,47): 16.71→9.26 (n34→22) — drops;
-- (1949,81,20): 16.63→14.06 (n29→25) — retains high;
-- (1297,73,59): 16.21→12.36 (n32→44);
-- (1030,72,73): 14.72→11.15;
-- (880,63,48): 14.56→12.29;
-- (1589,94,37): 14.27→12.56.
-Rank correlation is moderate but absolute family residual shifts between cohorts; top families not uniformly stable. L2 family top:59(13.56→11.67),88(10.77→8.88),53(10.43→9.99),43(10.23→10.01), etc.
+Top exact families by discovery mean late_norm → validation (n_disc→n_val):
+- **(502,39,87): 16.56→17.17 (n52→33)** — replicates; this is a C-terminal token family (L0 502 occurs exclusively at residue214 GLY in4AKE, and at C-terminal residue129 LEU in1AKI).
+- (2033,114,125):15.48→11.56; (1660,111,72):14.34→12.44; (1580,84,42):14.16→5.49 (drops); (1147,26,30):12.93→14.30; (2014,12,9):12.91→10.17; (1807,115,84):12.90→10.61; (1343,69,114):12.69→8.29.
+- Prefix (L0,L1) top: (502,39)17.00→16.91; (502,75)16.45→15.76; (502,127)16.29→17.86; several token502 prefixes dominate. L1 family top59:10.53→10.89,103:9.90→8.61,41:9.69→8.95,58:9.61→9.02. L2 family top88:10.40→8.84,48:9.63→10.31,4:9.52→9.97.
 
-## Heat vs pressure late enrichment at exact family level
-Overall correlation of family log2(heat/pressure) enrichment discovery vs validation: **r=.186** (weak, similar to L0 .155). A few exact families are heat-enriched in both:
-- (1291,7,49): discovery heat40 vs pressure3; validation heat13 vs pressure2 (log2 3.36→2.22);
-- (1491,13,82): discovery63 vs8; validation26 vs1 (2.83→3.75);
-- (1678,70,68): discovery52 vs7; validation24 vs1 (2.73→3.64);
-- (1297,73,59): discovery28 vs4; validation14 vs6 (2.54→1.10);
-- (1589,94,37): discovery23 vs1; validation10 vs7 (3.58→0.46, attenuates).
-Many other top discovery families flip direction in validation (e.g.,66/1/66 3.17→−0.28;384/93/75 2.86→−1.00).
+## Heat vs pressure late enrichment at exact family level (corrected)
+Overall correlation of family log2(heat/pressure) enrichment discovery vs validation: **r=.159** (weak; similar to L0 .155). Some families are heat-enriched in discovery and remain directionally enriched in validation:
+- **(1058,50,8)**: discovery heat26 vs pressure0; validation23 vs7 (log2 4.75→1.58);
+- (1470,110,99): discovery29 vs5; validation26 vs17 (2.32→.58);
+- (1927,31,69): discovery26 vs0; validation17 vs13 (4.75→.36, attenuates strongly);
+- (930,51,111): discovery39 vs5; validation28 vs29 (2.74→−.05, flips); many other top discovery families flip in validation.
 
 ## Interpretation / caveats
-- Full hierarchical families do not sharpen the global heat-specific enrichment signal beyond L0 (overall r ~.19 vs .155); a handful of sparse candidate families replicate direction, but multiple testing/sparsity/baseline usage/flexibility/noise floor are uncontrolled.
-- Families are still tied to 4AKE residue positions/local motifs; no matched-block cross-protein family test yet (1AKI long used 50-ps blocks and L0-only; queued small-protein short-protocol panel uses 10-ps blocks and can be tokenized with encode_all for a true matched cross-protein test).
+- Full hierarchical families give moderate residual-association reproducibility (r≈.62–.72) but do NOT sharpen the overall heat-specific enrichment signal (r≈.16 only). A small number of sparse candidate families replicate direction; likely tied to local motifs/residue positions.
+- **Cross-protein commonality:** the standout is token502/C-terminal residue: exact family (502,39,87) is the top replicated high-residual family in4AKE, and L0 token502 is the top shared hotspot token at C-terminal residue129 in1AKI (mean late_norm22.15; only heat-recovery occurrences in that 50-ps-block tokenization). This looks like a semantic terminal-motif token, not evidence of universal heat memory; terminal geometry/flexibility could inflate residual.
+- No matched-block cross-protein family test yet; queued short-protocol panel uses10-ps blocks like4AKE and can be tokenized with encode_all for that test.
 - Treat as hypothesis-generating candidate families, not a confirmed universal hotspot family.
