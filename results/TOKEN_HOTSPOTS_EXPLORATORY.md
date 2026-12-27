@@ -26,3 +26,11 @@ Corrected tokenization: 12 trajectories, raw Å descriptors, 5-frame blocks=50 p
 - The strongest cross-protein commonality is **token502 ↔ C-terminal residue** (4AKE GLY214;1AKI LEU129) with high late residual. This is a plausible semantic token motif (C-terminus/terminal local geometry) rather than a universal heat-memory token; in4AKE it is high in all arms; in1AKI it appears only in heat recovery, which needs matched-block validation. Terminal residues have special backbone geometry/flexibility and may be noise-prone.
 - Apart from token502, there is no evidence of a shared universal hotspot token between4AKE and1AKI; most4AKE candidates are sequence-position-specific.
 - Need matched 10-ps blocks across proteins (queued short-protocol panel) and full L1/L2 family analysis before claiming a universal hotspot token family. See `TOKEN_FAMILIES_EXPLORATORY.md` for corrected 4AKE hierarchy results.
+
+### Matched 10-ps-block check using existing 1AKI pilot trajectories (negative for token502 universality)
+
+Existing `out_pilot_1aki` trajectories (seeds101/202/303 × sham/heat/pressure, 400 ps protocol: baseline50 ps, perturb150 ps, recovery200 ps; 200 frames at2 ps) were tokenized with the same 5-frame=10 ps blocks as the 4AKE short protocol (360 residue129 token occurrences). At 1AKI C-terminal residue129:
+- L0 token **1959** occurs in **358/360** blocks (L1=84; L2 mostly91 or28);
+- token502 occurs only **2 times**, both in heat perturb; it never occurs at residue129 during recovery in these pilot trajectories.
+- Therefore the token502↔C-terminus association seen in the 1AKI long-recovery 50-ps-block tokenization is **not stable across block durations/protocols**. It is not a universal semantic C-terminal hotspot token. The earlier token502 observation is block-time/context dependent and should not be presented as cross-protein replicated.
+- Broad conclusion after this check: within4AKE short-protocol trajectories there are moderate token/family residual associations and some heat-enriched candidates, but there is currently **no replicated cross-protein hotspot token/family**; token identities are strongly tied to local context, protein sequence/residue position, and block timescale.
