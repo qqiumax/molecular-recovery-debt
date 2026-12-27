@@ -67,7 +67,7 @@ def main():
                 runstage("recovery",args.recovery_ps,300.0,1.0)
             rec=dict(arm=arm,seed=seed,atoms=n_atoms,pdb=args.pdb,chain=args.chain,recovery_ps=args.recovery_ps,frame_ps_early=args.frame_ps_early,frame_ps_tail=args.frame_ps_tail,gamma=args.gamma,recovery_quench_ps=args.recovery_quench_ps,quench_friction=args.quench_friction,wall_s=round(time.time()-t0,1),stages=rows)
             json.dump(rec,open(done,"w"),indent=2)
-            log("done",arm,seed,"atoms",n_atoms,"wall_s",round(time.time()-t0,1),"ns/day",rows[-1]["ns_per_day"],flush=True)
+            log("done",arm,seed,"atoms",n_atoms,"wall_s",round(time.time()-t0,1),"ns/day",rows[-1]["ns_per_day"])
             # cleanup
             sim.reporters.clear(); del sim,integrator,system,modeller,barostat; gc.collect()
     log("TAIL ALL DONE",round(time.time()-t_all,1))

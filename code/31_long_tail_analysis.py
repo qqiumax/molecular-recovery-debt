@@ -15,7 +15,7 @@ sel={a:top.select(f"name {a}") for a in ("N","CA","C")}; DEV="cuda:0" if torch.c
 def actual_frames(xyz):
     out=[]
     for a in range(0,len(xyz),100):
-        chunk=xyz[a:a+100]; coords=np.stack([chunk[:,sel["N"]],chunk[:,sel["CA"]],chunk[:,sel["C"]]],axis=2); x=torch.from_numpy(coords.astype(np.float32)).to(DEV); desc=_descriptor(x,DEV,convention=ens.dihedral_convention,chain_break_cutoff=ens.chain_break_cutoff).to(DEV); xn=((desc-mu)/sd).transpose(0,1).contiguous(); out.append(xn.mean(dim=1).detach().cpu().numpy().astype(np.float64))
+        chunk=xyz[a:a+100]; coords=np.stack([chunk[:,sel["N"]],chunk[:,sel["CA"]],chunk[:,sel["C"]]],axis=2); x=torch.from_numpy(coords.astype(np.float32)).to(DEV); desc=_descriptor(x,DEV,convention=ens.dihedral_convention,chain_break_cutoff=ens.chain_break_cutoff).to(DEV); xn=((desc-mu)/sd).transpose(0,1).contiguous(); out.append(xn.permute(1,0,2).detach().cpu().numpy().astype(np.float64))
     return np.concatenate(out,axis=0) # frames,nres,256
 rows=[]
 for d in sorted(glob.glob(os.path.join(BATCH,"*_seed*"))):
