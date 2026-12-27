@@ -19,3 +19,22 @@ Sampled frames: baseline every20 ps (frames0:100 step10) and late recovery frame
 - First-shell hydration and internal-cavity water counts are noisy and batch-inconsistent; no robust heat-specific hydration/penetration signature at this level.
 - These CPU analyses do not reveal a clean hydrogen-bond/solvation/cavity mechanism behind the geometric residual. Finer per-pair H-bond occupancy, residue hydration/RDF, and higher-resolution cavity/alpha-shape analysis are needed; do not claim hydration mechanism is absent, only that coarse counts are uninformative.
 - Caveat: 2 ns warm-up/short windows; shared protocol; water grid sensitive to box/ions; no per-water trajectory tracking; saturation limited.
+
+## 1AKI coarse mechanism statistics (`41_mechanism_1aki.py`, `mechanism_results/mechanism_1aki.csv`)
+
+1AKI long-recovery trajectories (n=4/arm; 10 ps frames; baseline frames0:20, late recovery frames160–300). Late−baseline:
+
+| Metric | heat | pressure | sham |
+|---|---:|---:|---:|
+| SASA change (nm²) | −0.26±1.11 | −0.14±1.04 | −0.05±0.56 |
+| H-bond count change | −3.33±4.53 | +0.91±2.67 | +1.99±2.15 |
+| enclosed cavity change (nm³) | −0.00±0.00 | +0.00±0.01 | −0.00±0.00 |
+| first-shell hydration change | +24.58±24.66 | +4.36±14.81 | +7.86±13.31 |
+| internal-cavity water change | −0.08±0.17 | −0.22±0.32 | −0.06±0.17 |
+
+- Heat shows a possible small loss of protein H-bonds (−3.3±4.5 vs pressure+0.9±2.7/sham+2.0±2.2) and higher first-shell hydration change (+24.6±24.7 vs+4.4/+7.9), but baseline H-bond counts differed across arms (heat120.5 vs pressure117.8/sham115.6) and n=4, SD large; exploratory only, not evidence of a mechanism. SASA/cavity/internal water changes negligible/noisy. No clean hydration/H-bond mechanism in 1AKI either.
+
+## Per-residue hotspots vs baseline flexibility (4AKE discovery; `42_hotspots_flexibility.py`, `residue_late_norm_flexibility_summary.csv`)
+
+- Spearman correlation across214 residues between mean late_norm (shared baseline) and baseline Cα RMSF: heat **rho=.026, p=.71** (no correlation); pressure rho=.318, p=2.1e-6; sham rho=.127, p=.063.
+- Heat late_norm exceeds pressure at **197/214** residues and sham at **186/214**; top heat−pressure differences at residues196(6.22),105(5.98),107(5.95),212(5.89),137(5.67),3(5.65),214(5.35),63(5.23),13(5.16),64(5.00),134(4.99),1(4.99) (descriptor units; exploratory). No single localized hotspot/domain; heat increases residual broadly, including rigid residues, rather than only flexible loops. Pressure residual is more flexibility-correlated. This argues against a simple "heat just increases flexible-loop motion" and for a global/local-geometry broad shift; mechanism still unresolved.
