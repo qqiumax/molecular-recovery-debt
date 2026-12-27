@@ -57,3 +57,7 @@ Nested logistic models trained on discovery24, tested externally on fresh valida
 ### Updated positive claim
 
 Primary positive endpoint should be **direction-independent persistent conformational residual magnitude (late_norm_split)** with R only secondary/descriptive. Claim: heat leaves a larger persistent local conformational displacement than pressure/sham after 0.5 ns, replicating in fresh seeds 601–605 and surviving split-baseline correction; initial response amplitude is matched. Directional retention is an additional descriptive readout whose arm-specificity is shown by cross-direction matrix, not proof of a tokenizer-encoded memory mechanism.
+
+### Validation update at n=18 (seeds601–606, 6/arm; remaining seeds607–608 running)
+
+ENSEMBITS actual R: heat 0.849, pressure 0.424, sham 0.569; heat-vs-pressure one-sided exact p=0.00108 (two-sided .00216), AUC heat vs non-heat=1.0, 3-class low-dim BA=.833 (perm p=.0007). Decoded token R: heat .819, pressure .413, sham .553; same exact p, AUC1.0, 3-class BA=.635 (perm p=.0145). Direction and separation persist as validation accumulates.

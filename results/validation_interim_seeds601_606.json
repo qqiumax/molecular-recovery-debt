@@ -1,0 +1,200 @@
+{
+  "decoded": {
+    "n": 19,
+    "arms": {
+      "sham": {
+        "init_norm": {
+          "mean": 2.2127351033693,
+          "sd": 0.21703706719135574
+        },
+        "late_norm": {
+          "mean": 2.746937497240285,
+          "sd": 0.23286144379764562
+        },
+        "cos": {
+          "mean": 0.39322922202221633,
+          "sd": 0.0929174581824832
+        },
+        "proj": {
+          "mean": 1.2336681392797566,
+          "sd": 0.349203755021156
+        },
+        "retention": {
+          "mean": 0.5529499482850687,
+          "sd": 0.11843869815627447
+        }
+      },
+      "heat": {
+        "init_norm": {
+          "mean": 2.6733831152509455,
+          "sd": 0.40407365568154174
+        },
+        "late_norm": {
+          "mean": 3.5644339501827083,
+          "sd": 0.2980757674532473
+        },
+        "cos": {
+          "mean": 0.5362357367677463,
+          "sd": 0.058402238195912864
+        },
+        "proj": {
+          "mean": 2.18474107704984,
+          "sd": 0.3783216740368965
+        },
+        "retention": {
+          "mean": 0.8187180378295636,
+          "sd": 0.08680405671188608
+        }
+      },
+      "pressure": {
+        "init_norm": {
+          "mean": 2.5435506641777734,
+          "sd": 0.189863869184527
+        },
+        "late_norm": {
+          "mean": 2.8249661047255956,
+          "sd": 0.4194662231530217
+        },
+        "cos": {
+          "mean": 0.3376526089696584,
+          "sd": 0.07232400797405843
+        },
+        "proj": {
+          "mean": 1.0637527505144855,
+          "sd": 0.35065199615206855
+        },
+        "retention": {
+          "mean": 0.4129083204182383,
+          "sd": 0.1070386864658752
+        }
+      }
+    },
+    "heat_vs_pressure_retention_greater": {
+      "U": 36.0,
+      "p": 0.0010822510822510823,
+      "cliffs_delta_heat_gt_pressure": 1.0
+    },
+    "heat_vs_pressure_retention_two-sided": {
+      "U": 36.0,
+      "p": 0.0021645021645021645,
+      "cliffs_delta_heat_gt_pressure": 1.0
+    },
+    "AUC_heat_vs_nonheat_retention": 1.0,
+    "AUC_heat_vs_nonheat_proj": 0.9871794871794872,
+    "heat_vs_sham_retention_two_sided_p": 0.0011655011655011655,
+    "heat_vs_pressure_retention_two_sided_p": 0.0021645021645021645,
+    "pressure_vs_sham_retention_two_sided_p": 0.05128205128205128,
+    "lowdim_3class_BA": 0.6349206349206349,
+    "lowdim_chosen_C": [
+      0.1,
+      10.0,
+      10.0,
+      1.0,
+      1.0,
+      10.0,
+      0.1
+    ],
+    "lowdim_3class_perm_p": 0.014498550144985502,
+    "lowdim_3class_null_mean": 0.3279603174603174,
+    "lowdim_3class_null_q95": 0.5714285714285715
+  },
+  "actual": {
+    "n": 19,
+    "arms": {
+      "sham": {
+        "init_norm": {
+          "mean": 6.278086899820333,
+          "sd": 0.4393349938691027
+        },
+        "late_norm": {
+          "mean": 7.762233756765211,
+          "sd": 0.5267821354466202
+        },
+        "cos": {
+          "mean": 0.4386347853777063,
+          "sd": 0.10404409442539077
+        },
+        "proj": {
+          "mean": 3.5925990564398274,
+          "sd": 0.8636830777136582
+        },
+        "retention": {
+          "mean": 0.5691102962512494,
+          "sd": 0.11062968388700314
+        }
+      },
+      "heat": {
+        "init_norm": {
+          "mean": 7.247898853496284,
+          "sd": 0.7849919955600637
+        },
+        "late_norm": {
+          "mean": 9.768019956477053,
+          "sd": 0.8913201330364529
+        },
+        "cos": {
+          "mean": 0.598151726978677,
+          "sd": 0.03745158906954883
+        },
+        "proj": {
+          "mean": 6.146670740504956,
+          "sd": 0.906224718236668
+        },
+        "retention": {
+          "mean": 0.8489042895952784,
+          "sd": 0.09146896822051875
+        }
+      },
+      "pressure": {
+        "init_norm": {
+          "mean": 7.070895405489792,
+          "sd": 0.34324395729389373
+        },
+        "late_norm": {
+          "mean": 7.850019538795345,
+          "sd": 0.7686460968381787
+        },
+        "cos": {
+          "mean": 0.3712849554518285,
+          "sd": 0.0660561830340614
+        },
+        "proj": {
+          "mean": 2.99715306144669,
+          "sd": 0.6132443478001786
+        },
+        "retention": {
+          "mean": 0.42380100952523136,
+          "sd": 0.08469608534351661
+        }
+      }
+    },
+    "heat_vs_pressure_retention_greater": {
+      "U": 36.0,
+      "p": 0.0010822510822510823,
+      "cliffs_delta_heat_gt_pressure": 1.0
+    },
+    "heat_vs_pressure_retention_two-sided": {
+      "U": 36.0,
+      "p": 0.0021645021645021645,
+      "cliffs_delta_heat_gt_pressure": 1.0
+    },
+    "AUC_heat_vs_nonheat_retention": 1.0,
+    "AUC_heat_vs_nonheat_proj": 1.0,
+    "heat_vs_sham_retention_two_sided_p": 0.0011655011655011655,
+    "heat_vs_pressure_retention_two_sided_p": 0.0021645021645021645,
+    "pressure_vs_sham_retention_two_sided_p": 0.022144522144522144,
+    "lowdim_3class_BA": 0.8333333333333334,
+    "lowdim_chosen_C": [
+      10.0,
+      0.1,
+      10.0,
+      10.0,
+      10.0,
+      0.1,
+      10.0
+    ],
+    "lowdim_3class_perm_p": 0.0006999300069993001,
+    "lowdim_3class_null_mean": 0.3275150793650794,
+    "lowdim_3class_null_q95": 0.5714285714285715
+  }
+}
