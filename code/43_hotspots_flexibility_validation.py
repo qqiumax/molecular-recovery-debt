@@ -5,7 +5,7 @@ warnings.filterwarnings("ignore")
 import numpy as np,pandas as pd,mdtraj as md
 from mdtraj.formats import DCDTrajectoryFile
 from scipy.stats import spearmanr
-HERE=os.path.dirname(os.path.abspath(__file__)); FEAS=os.path.abspath(os.path.join(HERE,"..","feasibility")); ROOT=os.path.abspath(os.path.join(HERE,"..","..")); OUT=os.path.join(HERE,"mechanism_results"); BATCH=os.path.join(FEAS,"out_validate_4ake"); VAL=os.path.join(HERE,"validation_results_smoketest")
+HERE=os.path.dirname(os.path.abspath(__file__)); FEAS=os.path.abspath(os.path.join(HERE,"..","feasibility")); ROOT=os.path.abspath(os.path.join(HERE,"..","..")); OUT=os.path.join(HERE,"mechanism_results"); BATCH=os.path.join(FEAS,"out_validate_4ake"); VAL=os.path.join(HERE,"validation_results")
 spec=importlib.util.spec_from_file_location("pm",os.path.join(FEAS,"04_pilot_generic.py")); pm=importlib.util.module_from_spec(spec); spec.loader.exec_module(pm)
 modeller,_,_=pm.build(os.path.join(ROOT,"04-data","raw","pdb","4ake","4AKE.pdb"),"A",0.9,0.15); tf=md.Topology.from_openmm(modeller.topology); prot=tf.select("protein"); NP=len(prot); top=tf.subset(prot); del modeller
 rows=[]; names=sorted([os.path.basename(f)[:-4] for f in glob.glob(os.path.join(VAL,"actual_descriptor","*.npz"))])
@@ -18,3 +18,4 @@ for name in names:
 df=pd.DataFrame(rows); grp=df.groupby(["arm","residue"]).agg(late_norm=("late_norm","mean"),late_sd=("late_norm","std"),rmsf_A=("rmsf_A","mean")).reset_index(); grp.to_csv(os.path.join(OUT,"residue_late_norm_flexibility_validation_summary.csv"),index=False)
 for arm in ["heat","pressure","sham"]:
  g=grp[grp.arm==arm]; rho,p=spearmanr(g.late_norm,g.rmsf_A); print(arm,"n",len(g),"Spearman late_norm vs baseline CA RMSF rho",round(rho,3),"p",round(p,4))
+
