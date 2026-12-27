@@ -1,7 +1,7 @@
 # Molecular recovery debt: finite-time conformational residuals after heat and pressure perturbations
 
-**Project report v2 — 2026-12-27 ~22:05 Asia/Shanghai (UTC+8)**
-**Status:** computational study, not peer reviewed; final validation, 50-ns tail, quench control and multi-protein panel are still running/queued.
+**Project report v2.1 — 2026-12-27 ~23:50 Asia/Shanghai (UTC+8)**
+**Status:** computational study, not peer reviewed; local fresh validation is complete 24/24; 50-ns tail is running, quench control and multi-protein panel are queued.
 **Repository:** https://github.com/qqiumax/molecular-recovery-debt
 **Project root:** `D:\workspace\research\molecular-recovery-debt`
 
@@ -32,13 +32,14 @@ The original ambition was to test whether a frozen protein-ensemble tokenizer (E
 | Batch | Protein/protocol | Seeds | Status at report snapshot |
 |---|---|---|---:|
 | Discovery | 4AKE short | 501–508 ×3 arms | 24/24 complete |
-| Fresh validation | 4AKE short | 601–608 ×3 arms | **22/24 complete**; remaining heat608 (running), pressure608; final extraction pending |
+| Fresh validation | 4AKE short | 601–608 ×3 arms | **24/24 COMPLETE** (23:27:48); final extraction+analysis done 23:39; robustness rerun full24 |
 | Long recovery | 4AKE 3 ns | 701–704 ×3 arms | 12/12 complete |
 | Second protein long | 1AKI 3 ns, 129 aa | 801–804 ×3 arms | 12/12 complete |
 | Dose-response | 4AKE short, 350/380/420 K and 2500/5000/8000 bar, sham | 901–903 per new condition; 380/5000 reference discovery501–508 | 15/15 new trajectories complete |
 | 50-ns long-tail | 4AKE 50 ns recovery, seed705×3 arms | 705 heat/pressure/sham | running on remote two lanes (heat+sham first, pressure after); saves topology/system/checkpoints |
 | Strong-thermostat quench control | 4AKE short; first100 ps recovery γ=10/ps then1/ps | 901–903 ×3 arms | queued after sham705 finishes on freed lane |
 | Multi-protein panel | 1UBQ(76),1PGB(56),1CRN(46),1VII(36); short, seeds1001–1004×3 arms | 48 trajectories | queued after quench; PDBs downloaded and solvation tested |
+| Mild-heat energy-matched batch | 4AKE short heat310 K/320 K (seeds911–913 each) | 6 trajectories | queued after panel on lane B |
 
 QC discovery: 24/24 pass; heat perturb mean379.93 K; pressure perturb/base density ratio1.1417; sham0.9995. Recovery mean T: heat300.53 K (early300.72/late300.34), pressure300.27, sham300.35; long recovery heat early300.74/late300.32. Small early heat residual temperature (~0.3–0.5 K) decays to noise level late; not fully eliminated—quench control queued.
 
@@ -83,6 +84,8 @@ L2 multinomial logistic regression on raw L0 token-ID JSD + 20-d microenvironmen
 | pydssp3-state | .781/.525/.548 | .797; .0379| .750/.403/.645 |.620; .3095 |
 
 **Validation interim n=18 (seeds601–606, 6/arm):** actual heat .849 / pressure .424 / sham .569; one-sided exact heat-pressure p=.00108 (two-sided .00216), AUC1.0, low-dim3-class BA .833 (perm p=.0007). decoded heat .819/.413/.553; same exact p, AUC1.0, BA .635 (p=.0145). Final24 pending.
+
+**FINAL validation n=24 (seeds601–608, 8/arm; supersedes all interim numbers; `FINAL_VALIDATION_24.md`):** actual R heat **.8514** / pressure **.4005** / sham **.5824**; one-sided exact heat-pressure p=7.77e-5 (two-sided .0001554), Cliff's delta1.0, AUC1.0, low-dim3-class BA **.9167** (perm p=1e-4). Decoded token R heat **.8399** / pressure .3954 / sham .5719; same exact p, AUC1.0, 3-class BA .7917 (p=1e-4). Actual split-baseline `late_norm_split` final: heat **10.276** / pressure **8.334** / sham **8.558** (AUC.969; exact heat-pressure and heat-sham p=.000622); actual `R_split` .495/.090/.170 (AUC1.0; p=.0001554 both); decoded `R_split` .488/.139/.172 (AUC1.0; p=.0001554). Final initial response norm split heat8.305/pressure8.251/sham7.535 (heat-pressure p=.798; 0.65% difference). Final block-bootstrap group CIs: discovery heat3.080[2.984,3.195]/pressure2.524[2.429,2.634]/sham2.617[2.502,2.749]; validation heat3.125[2.969,3.270]/pressure2.585[2.459,2.712]/sham2.636[2.540,2.720]. Actual baseline ACF lag2ps−.003/−.002, ESS98.3/98.7 per100 frames. These final24 numbers should be used; n15/n18 are historical interim only.
 
 Cross-classifier external validation (5 scalars, train discovery24→test validation15): BA ranges actual .733–.867 (most .867), decoded .667–.867, Foldseek .733–.933, dihedral .733–.933, pydssp .400–.533. These share the same trajectories; not independent biological replication. `retention=proj/init_norm` is algebraically redundant in the5-scalar model; directional model comparisons are exploratory.
 
