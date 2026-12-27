@@ -1,7 +1,9 @@
 # Molecular recovery debt: tokenizer readout vs directional structural residuals
 
-**Preliminary public research snapshot — 2026-12-27 16:35 Asia/Shanghai (UTC+8)**
+**Preliminary public research snapshot — updated 2026-12-27 20:00 Asia/Shanghai (UTC+8)**
 Not peer reviewed. Independent validation, long-recovery trajectories, and a second protein are still being collected; numbers below will be updated in later commits.
+
+> **AUTHORITATIVE CURRENT REPORT:** [`results/PROJECT_REPORT_2026-12-27.md`](results/PROJECT_REPORT_2026-12-27.md) (plus `results/POST_REVIEW_ACTIONS.md` and `results/CROSS_FITTED_DIRECTION_RESULT.md`). The numbered findings below are the earlier discovery text retained for history; current status at 20:00: local fresh validation 20/24 complete (interim n=18 analysis available), 4AKE long recovery 12/12, 1AKI second-protein long recovery 12/12 complete, dose-response 12/15 complete. Primary positive endpoint in 4AKE is direction-independent `late_norm_split`; raw-token negative track is retained only as methodological contrast. Cross-fitted direction templates failed to generalize across seeds, so directional R is descriptive only and we do not claim perturbation-type inference from a universal direction signature.
 
 ## Question
 

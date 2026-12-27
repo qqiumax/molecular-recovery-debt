@@ -61,3 +61,11 @@ Primary positive endpoint should be **direction-independent persistent conformat
 ### Validation update at n=18 (seeds601–606, 6/arm; remaining seeds607–608 running)
 
 ENSEMBITS actual R: heat 0.849, pressure 0.424, sham 0.569; heat-vs-pressure one-sided exact p=0.00108 (two-sided .00216), AUC heat vs non-heat=1.0, 3-class low-dim BA=.833 (perm p=.0007). Decoded token R: heat .819, pressure .413, sham .553; same exact p, AUC1.0, 3-class BA=.635 (perm p=.0145). Direction and separation persist as validation accumulates.
+
+### Cross-fitted perturbation-direction templates (GPT Priority 3): NEGATIVE generalization
+
+Discovery seeds501–508 were used to build frozen mean perturbation-direction templates `T_arm(r)=mean ΔP_i(r)` in actual 256-D descriptor space; validation trajectories were scored against them without refitting. Result (`CROSS_FITTED_DIRECTION_RESULT.md`, `32_cross_fitted_directions.py`, `cross_fitted_directions.csv`):
+- validation own-template projection scores: heat 0.113, pressure 0.032, sham 0.046; heat-vs-pressure own-template AUC=0.694; two-class argmax accuracy 0.583; only 4/6 heat above pressure template and 3/6 pressure above heat template.
+- Direction cosine of individual ΔP with own template: discovery heat .374/pressure .394, but validation heat **.075**/pressure **.182** (own-template heat-vs-pressure AUC 0.0); unit-normalized templates give same result.
+- Template norms (heat 2.944, pressure 3.124) are far below individual trajectory init_norm (~7.4), indicating cancellation across seeds: **there is no reproducible shared perturbation-direction code across seeds at this sample size**.
+- Consequence: directional R is a within-trajectory persistence/self-alignment statistic only; it does not support cross-seed perturbation-type direction templates or the original ambition of inferring type from universal directional signatures. Primary positive claim remains the direction-independent 4AKE `late_norm_split`; 1AKI R group difference must be reported with this limitation.
