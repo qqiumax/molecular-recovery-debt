@@ -1,0 +1,21 @@
+# Exploratory coarse mechanism statistics (CPU) for 4AKE discovery24 + validation21
+
+**Date:** 2026-12-27 ~21:05. Script `37_mechanism_hb_sasa_water.py`; raw per-trajectory table `mechanism_results/mechanism_all.csv`. Protein-only topology from 4AKE chain A; waters identified in DCD after protein (triples with O–H ~1.0 Å, H–H ~1.6 Å; ions are trailing non-water atoms and excluded from water counting).
+
+Sampled frames: baseline every20 ps (frames0:100 step10) and late recovery frames300:425 step10 for SASA/H-bonds; cavity/hydration frames0,25,50,75 baseline and300,325,350,375,400 late. Cavity: 0.2-nm grid, heavy-atom vdW+0.14 nm probe obstacles, internal free voxels not connected to box boundary. First-shell hydration: unique water O within0.35 nm of any protein heavy atom. Internal-cavity water: water O inside the enclosed internal free voxels.
+
+| Metric (late−baseline mean±SD) | discovery heat (n8) | discovery pressure | discovery sham | validation heat (n7) | validation pressure | validation sham |
+|---|---:|---:|---:|---:|---:|---:|
+| SASA (nm²) | +1.27±1.61 | −0.07±1.44 | +0.61±1.04 | +2.40±5.63 | −0.32±1.55 | +0.82±2.86 |
+| protein H-bonds count | −1.72±4.76 | −1.37±5.04 | −0.52±2.82 | −0.91±6.71 | +1.22±3.06 | +0.84±2.67 |
+| enclosed cavity volume (nm³) | +0.01±0.02 | −0.00±0.03 | −0.00±0.02 | +0.01±0.03 | +0.01±0.02 | −0.01±0.02 |
+| first-shell hydration count | +0.10±20.71 | −0.76±14.15 | −0.42±9.18 | −7.59±14.63 | +10.69±14.29 | −2.81±21.66 |
+| internal-cavity water count | +0.03±0.36 | −0.12±0.37 | +0.06±0.19 | +0.06±0.24 | +0.33±0.89 | +0.14±0.88 |
+
+## Interpretation (coarse, exploratory)
+- SASA: small consistent positive trend in heat both batches (+1.3, +2.4 nm²), pressure not; but variance large and changes tiny relative total ~124 nm². Not a strong unfolding/expansion signature.
+- Hydrogen-bond total count: changes of order ±1–2 with SD 3–7; no reproducible heat-specific loss.
+- Enclosed cavity volume: tiny absolute values (~0.09 nm³) and changes ~0.01 nm³; coarse grid likely misses open/solvent-accessible cavities; not evidence of no cavity effect.
+- First-shell hydration and internal-cavity water counts are noisy and batch-inconsistent; no robust heat-specific hydration/penetration signature at this level.
+- These CPU analyses do not reveal a clean hydrogen-bond/solvation/cavity mechanism behind the geometric residual. Finer per-pair H-bond occupancy, residue hydration/RDF, and higher-resolution cavity/alpha-shape analysis are needed; do not claim hydration mechanism is absent, only that coarse counts are uninformative.
+- Caveat: 2 ns warm-up/short windows; shared protocol; water grid sensitive to box/ions; no per-water trajectory tracking; saturation limited.

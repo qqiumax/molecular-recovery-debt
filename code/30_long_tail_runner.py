@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--equil-ps",type=float,default=2000); ap.add_argument("--baseline-ps",type=float,default=200); ap.add_argument("--perturb-ps",type=float,default=150); ap.add_argument("--recovery-ps",type=float,default=50000)
     ap.add_argument("--heat-T",type=float,default=380); ap.add_argument("--pressure-bar",type=float,default=5000); ap.add_argument("--padding-nm",type=float,default=0.9); ap.add_argument("--ionic-molar",type=float,default=0.15)
     ap.add_argument("--frame-ps-early",type=float,default=2.0); ap.add_argument("--frame-ps-tail",type=float,default=50.0); ap.add_argument("--seed-equil-offset",type=int,default=1000)
+    ap.add_argument("--gamma",type=float,default=1.0); ap.add_argument("--recovery-quench-ps",type=float,default=0.0); ap.add_argument("--quench-friction",type=float,default=10.0)
     ap.add_argument("--platform",default="auto")
     args=ap.parse_args(); os.makedirs(args.outdir,exist_ok=True)
     arms={"sham":{"T":300.0,"P":1.0},"heat":{"T":args.heat_T,"P":1.0},"pressure":{"T":300.0,"P":args.pressure_bar}}
@@ -38,7 +39,7 @@ def main():
             # save reconstructable system/topology before simulation
             PDBFile.writeFile(modeller.topology,modeller.positions,open(os.path.join(d,"solvated_initial.pdb"),"w"))
             open(os.path.join(d,"system.xml"),"w").write(XmlSerializer.serialize(system))
-            integrator=LangevinMiddleIntegrator(300.0*unit.kelvin,1.0/unit.picosecond,DT_PS*unit.picoseconds); integrator.setRandomNumberSeed(seed); integrator.setConstraintTolerance(1e-5)
+            integrator=LangevinMiddleIntegrator(300.0*unit.kelvin,args.gamma/unit.picosecond,DT_PS*unit.picoseconds); integrator.setRandomNumberSeed(seed); integrator.setConstraintTolerance(1e-5)
             sim=Simulation(modeller.topology,system,integrator,platform,props); sim.context.setPositions(modeller.positions); sim.minimizeEnergy(maxIterations=1000); sim.context.setVelocitiesToTemperature(300.0*unit.kelvin,seed+args.seed_equil_offset)
             sim.step(int(round(args.equil_ps/DT_PS)))
             def set_tp(T,P):
@@ -57,8 +58,14 @@ def main():
             runstage("perturb",args.perturb_ps,cfg["T"],cfg["P"])
             sim.reporters.remove(r_early)
             sim.reporters.append(r_tail)
-            runstage("recovery",args.recovery_ps,300.0,1.0)
-            rec=dict(arm=arm,seed=seed,atoms=n_atoms,pdb=args.pdb,chain=args.chain,recovery_ps=args.recovery_ps,frame_ps_early=args.frame_ps_early,frame_ps_tail=args.frame_ps_tail,wall_s=round(time.time()-t0,1),stages=rows)
+            if 0 < args.recovery_quench_ps < args.recovery_ps:
+                set_tp(300.0,1.0); integrator.setFriction(args.quench_friction/unit.picosecond); st=time.time(); sim.step(int(round(args.recovery_quench_ps/DT_PS))); wall=time.time()-st
+                rows.append(dict(stage="recovery_quench",ps=args.recovery_quench_ps,T_set_K=300.0,P_set_bar=1.0,friction_per_ps=args.quench_friction,wall_s=round(wall,2)))
+                sim.saveCheckpoint(os.path.join(d,"checkpoint_recovery_quench.chk")); integrator.setFriction(args.gamma/unit.picosecond)
+                runstage("recovery",args.recovery_ps-args.recovery_quench_ps,300.0,1.0)
+            else:
+                runstage("recovery",args.recovery_ps,300.0,1.0)
+            rec=dict(arm=arm,seed=seed,atoms=n_atoms,pdb=args.pdb,chain=args.chain,recovery_ps=args.recovery_ps,frame_ps_early=args.frame_ps_early,frame_ps_tail=args.frame_ps_tail,gamma=args.gamma,recovery_quench_ps=args.recovery_quench_ps,quench_friction=args.quench_friction,wall_s=round(time.time()-t0,1),stages=rows)
             json.dump(rec,open(done,"w"),indent=2)
             log("done",arm,seed,"atoms",n_atoms,"wall_s",round(time.time()-t0,1),"ns/day",rows[-1]["ns_per_day"],flush=True)
             # cleanup
