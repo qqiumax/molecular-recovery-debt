@@ -33,3 +33,17 @@
 
 - Heat mean shift increases monotonically with temperature (.0741→.0889→.1047 rad), matching the heat late_norm dose trend (9.618→10.186→11.838). Across the three heat group means, mean shift correlates with total deposited energy input (+82.2k/+128.4k/+189.3k kJ/mol) at Pearson r=.998 (p=.039, n=3 group means, exploratory). Pressure mean shift stays ~.060–.070 rad with no dose trend and does not correlate with pressure energy (r=.47,p=.69). ΔR̄ remains near zero/small in all groups.
 - This strengthens the interpretable pattern: the persistent residual and its dihedral-mean-shift descriptor grow together with heat dose/energy input; pressure does not produce comparable mean-angle bias over2500–8000 bar. Still energy-confounded (no matched-energy heat yet), n=3 per new dose, and no variance increase; mild-heat310/320 and quench controls queued.
+
+## Cross-protein replication in 1UBQ ubiquitin short panel (seeds1001–1004 ×3 arms; n=4/arm)
+
+`mechanism_results/panel_1ubq_dihedral_flexibility.csv` (CPU analysis of downloaded remote panel trajectories; same baseline0:100,late300:425):
+
+| Arm | φ/ψ mean shift (rad) | ΔR̄ (concentration) | baseline Cα RMSF (Å) | late Cα RMSF (Å) | ΔRMSF (Å) |
+|---|---:|---:|---:|---:|---:|
+| heat | **.1348±.0137** | −.0000±.0059 | .4734±.0254 | .4724±.0215 | −.0010±.0359 |
+| pressure | .0974±.0208 | −.0009±.0045 | .4705±.0337 | .4813±.0317 | +.0107±.0434 |
+| sham | .0885±.0150 | +.0010±.0046 | .4626±.0193 | .4722±.0331 | +.0096±.0468 |
+
+- In the third protein (ubiquitin, unrelated β-grasp fold), heat again produces the largest persistent local dihedral **mean-angle shift** (.1348 vs pressure.0974/sham.0885 rad), with **no increase in torsional concentration/variance proxy (ΔR̄≈0)** and **no arm-specific local RMSF increase** (heat ΔRMSF even slightly negative).
+- This matches the1UBQ direction-independent late residual result: heat late_norm_split3.276 vs pressure2.543/sham2.678 (all4 heat>all4 pressure, exact two-sided p=.0286), with initial norm heat2.530 vs pressure2.585/sham2.298. Heat deposited total energy per atom2.47 kJ/mol vs pressure−.16/sham~0 (`panel_1ubq_energy.csv`), analogous to4AKE heat~1.6–3.7 vs pressure−.12–−.18.
+- Thus in two of three proteins with short-protocol direction-independent data (4AKE and1UBQ), the same interpretable pattern holds: heat→larger late local-geometry residual + larger dihedral mean-angle shift, not increased local flexibility/variance; 1AKI (different long protocol) shows same dihedral ordering but weak/overlapping magnitude. Energy/severity still confounds type; mild-heat energy-matched controls running.
