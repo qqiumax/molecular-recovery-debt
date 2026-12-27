@@ -32,7 +32,7 @@ For a trajectory, frames are grouped by phase. For each residue r and phase X, l
 ```
 mu0(r) = mean vector in baseline (frames 0–200 ps)
 muP(r) = mean vector in perturbation (200–350 ps)
-muL(r) = mean vector in late recovery (250–500 ps of recovery; frames 300–500 ps after perturbation start)
+muL(r) = mean vector in late recovery (recovery time 250–500 ps; i.e. trajectory time 600–850 ps; DCD frames 300–425 at 2 ps/frame)
 DeltaP(r) = muP(r) - mu0(r)          # initial perturbation response
 DeltaL(r) = muL(r) - mu0(r)          # late residual
 
