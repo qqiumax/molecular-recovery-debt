@@ -1,0 +1,41 @@
+{
+  "n_dirs": 24,
+  "n_done": 24,
+  "n_pass_qc": 24,
+  "excluded": [],
+  "total_wall_s": 85983.1,
+  "wall_minutes_mean_by_arm": {
+    "heat": 61.37,
+    "pressure": 58.57,
+    "sham": 59.2
+  },
+  "state_rows_min": 850,
+  "state_rows_max": 850,
+  "atoms_min": 50636,
+  "atoms_max": 52192,
+  "T_pert_mean_by_arm": {
+    "heat": 379.93,
+    "pressure": 300.39,
+    "sham": 300.31
+  },
+  "density_pert_over_base_by_arm": {
+    "heat": 0.9663,
+    "pressure": 1.1417,
+    "sham": 0.9995
+  },
+  "vol_base_mean_by_arm": {
+    "heat": 514.1,
+    "pressure": 510.7,
+    "sham": 511.1
+  },
+  "vol_pert_mean_by_arm": {
+    "heat": 531.2,
+    "pressure": 445.6,
+    "sham": 511.0
+  },
+  "vol_rec_mean_by_arm": {
+    "heat": 514.1,
+    "pressure": 510.6,
+    "sham": 510.8
+  }
+}

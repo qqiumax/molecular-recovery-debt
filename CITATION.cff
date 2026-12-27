@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Preliminary research snapshot; not peer reviewed. Please cite this repository/commit or the eventual bioRxiv preprint."
+type: software
+title: "Molecular recovery debt: directional structural residuals and tokenizer readout (preliminary snapshot)"
+version: 0.1.0
+date-released: 2026-12-27
+authors:
+  - family-names: Qiu
+    given-names: Max
+    email: maxqqqq@hotmail.com
+license: MIT
+repository-artifact: "https://github.com/"
+keywords:
+  - protein dynamics
+  - molecular dynamics
+  - structure tokenization
+  - ENSEMBITS
+  - Foldseek 3Di
+  - recovery hysteresis
+  - directional residual

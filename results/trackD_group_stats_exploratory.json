@@ -1,0 +1,322 @@
+{
+  "note": "EXPLORATORY post-unblinding Track D and geometry summaries; n=8 seeds/arm; exact Mann-Whitney two-sided; no multiplicity correction; hypothesis generating only.",
+  "group_means_sd": {
+    "mean_norm_late": {
+      "sham": {
+        "mean": 2.8083476006387826,
+        "sd": 0.31098905122596576
+      },
+      "heat": {
+        "mean": 3.4823747183297016,
+        "sd": 0.4484420146504448
+      },
+      "pressure": {
+        "mean": 2.738099214281907,
+        "sd": 0.3630239652729587
+      }
+    },
+    "mean_cos": {
+      "sham": {
+        "mean": 0.3851749015685554,
+        "sd": 0.08767735240892822
+      },
+      "heat": {
+        "mean": 0.5099919630291527,
+        "sd": 0.053511059736995145
+      },
+      "pressure": {
+        "mean": 0.3325814129399567,
+        "sd": 0.0702005464709127
+      }
+    },
+    "mean_proj": {
+      "sham": {
+        "mean": 1.264668416915376,
+        "sd": 0.36529892846600726
+      },
+      "heat": {
+        "mean": 2.1128149802885434,
+        "sd": 0.42016422535004194
+      },
+      "pressure": {
+        "mean": 1.0169968458314425,
+        "sd": 0.1830927162111018
+      }
+    },
+    "delta_rmsd_A": {
+      "sham": {
+        "mean": 0.6178918331861496,
+        "sd": 0.14641475063772866
+      },
+      "heat": {
+        "mean": 1.0523149967193604,
+        "sd": 0.3551454806332152
+      },
+      "pressure": {
+        "mean": 0.7067116796970367,
+        "sd": 0.39428660347787287
+      }
+    },
+    "delta_rg_A": {
+      "sham": {
+        "mean": 0.19514195263551448,
+        "sd": 0.22952124946513885
+      },
+      "heat": {
+        "mean": 0.2248970275703357,
+        "sd": 0.3886479485559841
+      },
+      "pressure": {
+        "mean": -0.016065810041284934,
+        "sd": 0.41215842163565214
+      }
+    },
+    "geom_mean_late_A": {
+      "sham": {
+        "mean": 0.9248902176672193,
+        "sd": 0.16034711677990388
+      },
+      "heat": {
+        "mean": 1.2302377801649622,
+        "sd": 0.3359140051444296
+      },
+      "pressure": {
+        "mean": 0.9574466227275258,
+        "sd": 0.3292824667522753
+      }
+    },
+    "geom_mean_pert_A": {
+      "sham": {
+        "mean": 0.6218426113069127,
+        "sd": 0.13482708800386722
+      },
+      "heat": {
+        "mean": 0.9574259310638723,
+        "sd": 0.15720162106858052
+      },
+      "pressure": {
+        "mean": 0.7609200627852022,
+        "sd": 0.1507094787362441
+      }
+    }
+  },
+  "tests": {
+    "mean_norm_late": {
+      "heat_vs_sham": {
+        "U": 58.0,
+        "p_exact_two_sided": 0.004662004662004662,
+        "cliffs_delta_y_greater": 0.8125
+      },
+      "pressure_vs_sham": {
+        "U": 27.0,
+        "p_exact_two_sided": 0.6453768453768453,
+        "cliffs_delta_y_greater": -0.15625
+      },
+      "pressure_vs_heat": {
+        "U": 7.0,
+        "p_exact_two_sided": 0.006993006993006993,
+        "cliffs_delta_y_greater": -0.78125
+      }
+    },
+    "mean_cos": {
+      "heat_vs_sham": {
+        "U": 57.0,
+        "p_exact_two_sided": 0.006993006993006993,
+        "cliffs_delta_y_greater": 0.78125
+      },
+      "pressure_vs_sham": {
+        "U": 23.0,
+        "p_exact_two_sided": 0.3822843822843822,
+        "cliffs_delta_y_greater": -0.28125
+      },
+      "pressure_vs_heat": {
+        "U": 0.0,
+        "p_exact_two_sided": 0.0001554001554001554,
+        "cliffs_delta_y_greater": -1.0
+      }
+    },
+    "mean_proj": {
+      "heat_vs_sham": {
+        "U": 62.0,
+        "p_exact_two_sided": 0.0006216006216006216,
+        "cliffs_delta_y_greater": 0.9375
+      },
+      "pressure_vs_sham": {
+        "U": 19.0,
+        "p_exact_two_sided": 0.19487179487179485,
+        "cliffs_delta_y_greater": -0.40625
+      },
+      "pressure_vs_heat": {
+        "U": 0.0,
+        "p_exact_two_sided": 0.0001554001554001554,
+        "cliffs_delta_y_greater": -1.0
+      }
+    },
+    "delta_rmsd_A": {
+      "heat_vs_sham": {
+        "U": 58.0,
+        "p_exact_two_sided": 0.004662004662004662,
+        "cliffs_delta_y_greater": 0.8125
+      },
+      "pressure_vs_sham": {
+        "U": 31.0,
+        "p_exact_two_sided": 0.959129759129759,
+        "cliffs_delta_y_greater": -0.03125
+      },
+      "pressure_vs_heat": {
+        "U": 12.0,
+        "p_exact_two_sided": 0.037917637917637914,
+        "cliffs_delta_y_greater": -0.625
+      }
+    },
+    "delta_rg_A": {
+      "heat_vs_sham": {
+        "U": 33.0,
+        "p_exact_two_sided": 0.959129759129759,
+        "cliffs_delta_y_greater": 0.03125
+      },
+      "pressure_vs_sham": {
+        "U": 23.0,
+        "p_exact_two_sided": 0.3822843822843822,
+        "cliffs_delta_y_greater": -0.28125
+      },
+      "pressure_vs_heat": {
+        "U": 23.0,
+        "p_exact_two_sided": 0.3822843822843822,
+        "cliffs_delta_y_greater": -0.28125
+      }
+    },
+    "geom_mean_late_A": {
+      "heat_vs_sham": {
+        "U": 49.0,
+        "p_exact_two_sided": 0.08298368298368297,
+        "cliffs_delta_y_greater": 0.53125
+      },
+      "pressure_vs_sham": {
+        "U": 27.0,
+        "p_exact_two_sided": 0.6453768453768453,
+        "cliffs_delta_y_greater": -0.15625
+      },
+      "pressure_vs_heat": {
+        "U": 15.0,
+        "p_exact_two_sided": 0.08298368298368297,
+        "cliffs_delta_y_greater": -0.53125
+      }
+    },
+    "geom_mean_pert_A": {
+      "heat_vs_sham": {
+        "U": 61.0,
+        "p_exact_two_sided": 0.0010878010878010878,
+        "cliffs_delta_y_greater": 0.90625
+      },
+      "pressure_vs_sham": {
+        "U": 46.0,
+        "p_exact_two_sided": 0.1605283605283605,
+        "cliffs_delta_y_greater": 0.4375
+      },
+      "pressure_vs_heat": {
+        "U": 8.0,
+        "p_exact_two_sided": 0.010411810411810413,
+        "cliffs_delta_y_greater": -0.75
+      }
+    }
+  },
+  "split_half": {
+    "seeds501-504": {
+      "sham": {
+        "mean_norm_late": 2.9652001569464197,
+        "mean_cos": 0.4033868206962238,
+        "mean_proj": 1.4244520074112996,
+        "delta_rmsd_A": 0.5752429664134979,
+        "delta_rg_A": 0.030171147674671772,
+        "geom_mean_late_A": 0.935779544603184,
+        "geom_mean_pert_A": 0.6124006900414128
+      },
+      "heat": {
+        "mean_norm_late": 3.2255642520080925,
+        "mean_cos": 0.5185528294424989,
+        "mean_proj": 1.973247395008848,
+        "delta_rmsd_A": 1.138474553823471,
+        "delta_rg_A": 0.23985790047852884,
+        "geom_mean_late_A": 1.3458691278002528,
+        "geom_mean_pert_A": 0.8765942118974906
+      },
+      "pressure": {
+        "mean_norm_late": 2.8667657745780444,
+        "mean_cos": 0.3478092672734093,
+        "mean_proj": 1.0466821357026208,
+        "delta_rmsd_A": 0.5562572479248047,
+        "delta_rg_A": 0.11045966883419034,
+        "geom_mean_late_A": 0.8824960884124597,
+        "geom_mean_pert_A": 0.7316422790906905
+      }
+    },
+    "seeds505-508": {
+      "sham": {
+        "mean_norm_late": 2.651495044331146,
+        "mean_cos": 0.36696298244088704,
+        "mean_proj": 1.104884826419452,
+        "delta_rmsd_A": 0.6605406999588013,
+        "delta_rg_A": 0.3601127575963572,
+        "geom_mean_late_A": 0.9140008907312546,
+        "geom_mean_pert_A": 0.6312845325724126
+      },
+      "heat": {
+        "mean_norm_late": 3.739185184651311,
+        "mean_cos": 0.5014310966158063,
+        "mean_proj": 2.252382565568239,
+        "delta_rmsd_A": 0.9661554396152496,
+        "delta_rg_A": 0.20993615466214255,
+        "geom_mean_late_A": 1.1146064325296712,
+        "geom_mean_pert_A": 1.038257650230254
+      },
+      "pressure": {
+        "mean_norm_late": 2.6094326539857695,
+        "mean_cos": 0.31735355860650405,
+        "mean_proj": 0.987311555960264,
+        "delta_rmsd_A": 0.8571661114692688,
+        "delta_rg_A": -0.1425912889167602,
+        "geom_mean_late_A": 1.0323971570425918,
+        "geom_mean_pert_A": 0.790197846479714
+      }
+    }
+  },
+  "spearman_geometry": {
+    "mean_norm_late__delta_rmsd_A": {
+      "rho": 0.33652173913043476,
+      "p": 0.1078562011927474
+    },
+    "mean_norm_late__delta_rg_A": {
+      "rho": -0.08608695652173912,
+      "p": 0.6891799258775776
+    },
+    "mean_norm_late__geom_mean_late_A": {
+      "rho": 0.24695652173913044,
+      "p": 0.24467584594576178
+    },
+    "mean_cos__delta_rmsd_A": {
+      "rho": 0.5060869565217391,
+      "p": 0.011627528283361442
+    },
+    "mean_cos__delta_rg_A": {
+      "rho": 0.042608695652173914,
+      "p": 0.8432913759776879
+    },
+    "mean_cos__geom_mean_late_A": {
+      "rho": 0.23391304347826083,
+      "p": 0.27128359982868233
+    },
+    "mean_proj__delta_rmsd_A": {
+      "rho": 0.497391304347826,
+      "p": 0.013398524953480465
+    },
+    "mean_proj__delta_rg_A": {
+      "rho": 0.06521739130434781,
+      "p": 0.7620689398781237
+    },
+    "mean_proj__geom_mean_late_A": {
+      "rho": 0.2208695652173913,
+      "p": 0.29966517423017186
+    }
+  }
+}

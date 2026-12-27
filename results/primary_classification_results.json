@@ -1,0 +1,51 @@
+{
+  "n": 24,
+  "arms": [
+    "sham",
+    "heat",
+    "pressure"
+  ],
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508
+  ],
+  "primary_BA": 0.4166666666666667,
+  "primary_chosen_C": [
+    0.01,
+    1.0,
+    1.0,
+    0.1,
+    0.001,
+    0.01,
+    0.001,
+    0.001
+  ],
+  "baseline_BA": 0.5416666666666666,
+  "baseline_chosen_C": [
+    0.001,
+    0.001,
+    0.001,
+    0.1,
+    0.1,
+    0.001,
+    0.001,
+    0.01
+  ],
+  "delta_BA": -0.12499999999999994,
+  "delta_BA_bootstrap_CI": [
+    -0.38892195767195775,
+    0.1305822649572646
+  ],
+  "n_perm": 10000,
+  "permutation_p_one_sided": 0.2812718728127187,
+  "null_mean": 0.33320833333333333,
+  "null_sd": 0.11152035657473282,
+  "null_q95": 0.5,
+  "note": "Exploratory designation per pre-run power simulation; permutation null used nested-C chosen fold-wise fixed from observed data; bootstrap is sample-level (not seed-block), interpret with caution."
+}
