@@ -29,7 +29,7 @@ for pdbdir in sorted(glob.glob(os.path.join(BATCH,"*"))):
   name=os.path.basename(d); arm,seed=name.rsplit("_seed",1)
   with DCDTrajectoryFile(os.path.join(d,"traj.dcd")) as fh: xA,_,_=fh.read()
   if xA.shape[0]!=425: print("skip frames",pdb,name,xA.shape); continue
-  xyz=xA[:,:NP,:]/10.0; bA=means(xyz,0,50); bB=means(xyz,50,100); b0=(bA+bB)/2; P=means(xyz,100,175); L=means(xyz,300,425)
+  xyz=xA[:,:NP,:]; bA=means(xyz,0,50); bB=means(xyz,50,100); b0=(bA+bB)/2; P=means(xyz,100,175); L=means(xyz,300,425)
   rows.append(dict(protein=pdb,n_res=len(list(top.residues)),arm=arm,seed=int(seed),init_norm_split=float(np.linalg.norm(P-bA,axis=1).mean()),late_norm_split=float(np.linalg.norm(L-bB,axis=1).mean()),late_norm_shared=float(np.linalg.norm(L-b0,axis=1).mean()),retention_split=retval(P-bA,L-bB),retention_shared=retval(P-b0,L-b0)))
   print(pdb,name,rows[-1]["late_norm_split"],rows[-1]["retention_split"],flush=True); pd.DataFrame(rows).to_csv(os.path.join(OUT,"panel_short_actual.csv"),index=False)
 df=pd.DataFrame(rows)
