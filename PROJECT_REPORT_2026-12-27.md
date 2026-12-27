@@ -338,3 +338,11 @@ Dose batch completed 15/15 at~20:25; the queued `30_long_tail_runner.py` (fresh 
 ### 6. Local validation status
 
 At~21:00: 21/24 complete (seeds601–606 all3 + sham607/heat607/pressure607); seed608 three trajectories ongoing, expected ~23:30. Interim n=18 analysis unchanged.
+
+### 7. Finite-sampling noise floor of `late_norm_split` (GPT Issue 2; `results/NOISE_FLOOR_ANALYSIS.md`)
+
+Per-frame 256-D actual descriptors: baseline-half pseudo residual norm `||μ0A−μ0B||` is ~7.0 for every arm (heat7.03/pressure7.08/sham7.09 discovery; heat6.90/pressure6.84/sham6.72 validation), comparable to initial response norm (~8). Length-adjusted expected null late norm ~5.8. Thus absolute `late_norm_split` (~8–10) is substantially positively biased by finite sampling and is not an unbiased physical displacement size. The noise floor is similar across arms and the heat>pressure/sham contrast persists above it; exploratory quadrature deconvolution gives heat≈8.4 vs pressure≈5.6–6.4/sham≈6.0–6.3. This is illustrative only; arm-specific late autocorrelation/ESS and block-bootstrap group contrasts are still needed. Until then describe the positive as a reproducible group contrast above a common finite-sampling floor, not an absolute residual magnitude.
+
+### 8. Dose-response interpretation after normalization
+
+`late_norm_split/init_norm_split` ratios: dose-batch sham1.337±.120 (n3), heat3501.312±.057, heat3801.198±.061, heat4201.361±.021, pressure2500 1.149±.136, pressure5000 .928±.073, pressure8000 .985±.028. Heat ratios exceed pressure ratios, but heat is not above dose-batch sham. The heat dose trend in raw late_norm largely tracks stronger initial perturbation/severity and possibly higher residual temperature; dose-response alone cannot establish type-specific slower recovery. Matched initial response/deposited-energy/recovery-temperature controls are required.

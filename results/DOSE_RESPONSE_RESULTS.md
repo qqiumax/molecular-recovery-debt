@@ -23,4 +23,22 @@
 - **Heat vs pressure across doses:** heat at every dose has higher late_norm_split and R_split than pressure at every dose (heat350 9.62/0.349 > pressure5000 8.07/0.082; heat420 11.84/0.598 > pressure8000 7.89/−0.015). Sham dose-batch late_norm8.87/R~0 is between pressure and heat350. All dose groups n=3, so exact two-sided tests cannot reach p<.05 (minimum possible for3 vs3 is p=.10); these are descriptive/exploratory trends, not confirmatory dose effects. Reference 380/5000 seeds are from different simulation batch.
 - **Caveat:** 420 K for 150 ps is a strong heat pulse; structural integrity/RMSD/Rg for heat420 trajectories must be checked before interpreting as reversible perturbation. Dose changes initial response amplitude; matched-initial-response calibration would be needed to separate type from severity.
 
+## Normalized residual (late_norm_split / init_norm_split) — severity still matters
+
+| Condition | late/init ratio mean±SD |
+|---|---:|
+| sham dose batch | 1.337±.120 |
+| heat350 | 1.312±.057 |
+| heat380 reference | 1.198±.061 |
+| heat420 | 1.361±.021 |
+| pressure2500 | 1.149±.136 |
+| pressure5000 reference | 0.928±.073 |
+| pressure8000 | 0.985±.028 |
+
+After dividing by initial response magnitude, heat ratios remain above pressure ratios (heat1.20–1.36 vs pressure.93–1.15), but heat is not above dose-batch sham (1.34, n=3). Increasing late_norm with heat dose therefore substantially tracks stronger initial perturbation/severity; dose-response alone cannot establish type-specific slower recovery or exclude higher temperature/cooling and larger deposited energy. Matched initial response/energy and recovery-temperature controls are required.
+
+## Structural/temperature QC (`dose_results/dose_qc_rmsd_rg_temperature.csv`)
+
+- Backbone RMSD to own baseline mean (max over trajectory, mean over3 seeds): heat350 2.13 Å, heat420 3.04 Å, pressure2500 2.51 Å, pressure8000 1.97 Å, sham 2.50 Å. Rg mean 1.91–1.98 nm, max≤2.07 nm. Heat420 does not unfold/aggregate in this 850-ps window; its larger late residual is a conformational shift of a still-folded protein, consistent with a reversible strong pulse. Heat420 recovery temperature: first250 ps 300.78 K, last250 ps 300.29 K (sham 300.22→300.25 K); small early residual heat excess (~0.56 K) decays by late recovery.
+
 Files: `dose_results/dose_response_per_trajectory.csv`; local batch `05-analysis/feasibility/out_dose`.
