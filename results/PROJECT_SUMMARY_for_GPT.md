@@ -194,3 +194,41 @@ Interpretation: heat retention falls over first ~1.5 ns then is roughly plateaue
 - Local project: `D:\workspace\research\molecular-recovery-debt`
 - Public summary files: `README.md`, `results/all_tracks_report.md`, `results/cross_tokenizer_classifier_validation.md`, `results/CIRCULARITY_AUDIT_for_GPT.md`, `results/PROJECT_SUMMARY_for_GPT.md`.
 - Detailed scripts: `05-analysis/confirm/01–23_*.py`; raw DCDs local/remote, not in Git.
+
+---
+
+## ADDENDUM (2026-12-27 ~18:45): revised primary endpoint after external critique, and 1AKI second protein
+
+The critique that directional retention R is self-aligned (its definition uses the same trajectory's perturbation direction) is accepted. R is now **secondary/descriptive only**, not proof of memory or tokenizer encoding. The primary positive endpoint is the **direction-independent split-baseline late residual magnitude (`late_norm_split`)**: `DeltaL(r)=mu_late(r)-mu_baselineB(r)`, where baselineB is the second 100-ps half of baseline, independent of baselineA used for the perturbation direction (reported separately as secondary).
+
+### A. Direction-independent actual-descriptor residual magnitude (split baseline)
+
+| Metric | discovery heat / pressure / sham | discovery AUC; heat-vs-pressure p | fresh validation (seeds601–605) heat / pressure / sham | validation AUC; heat-vs-pressure p |
+|---|---|---|---|---|
+| `late_norm_shared` (old baseline) | 9.700 / 7.487 / 7.875 | 1.000; 0.00016 | 10.026 / 7.862 / 7.863 | 1.000; 0.00794 |
+| **`late_norm_split` (independent baseline half)** | **10.186 / 8.065 / 8.382** | **0.984; 0.00016** (heat-vs-sham .00062) | **10.514 / 8.561 / 8.629** | **1.000; 0.00794** (heat-vs-sham .00794) |
+| initial response norm (split baseline) | 8.506 / 8.695 / 7.882 | 0.594; p=.382 | 8.403 / 8.051 / 7.650 | 0.660; p=.548 |
+| baseline-half pseudo-perturbation projection | -0.449 / -0.415 / -0.421 | 0.398; p=.645 | -0.437 / -0.492 / -0.503 | 0.720; p=.421 |
+
+This primary magnitude endpoint is non-circular w.r.t. perturbation direction, survives independent baseline halves, and is not explained by matched initial response amplitude or baseline-half pseudo directions. Validation at n=18 (seeds601–606, 6/arm): actual R heat .849 / pressure .424 / sham .569, heat-vs-pressure exact one-sided p=.00108 (two-sided .00216), AUC1.0; 3-class low-dim BA .833 (perm p=.0007). Remaining seeds607–608 still running locally.
+
+### B. Second protein 1AKI lysozyme, 4 seeds/arm, 3-ns recovery (12/12 complete)
+
+- Directional R last window (3100–3350 ps): heat **.483±.051**, pressure **.301±.084**, sham **.417±.030**. Exact p: heat-vs-pressure **.0286** (all4 heat>pressure); pressure-vs-sham **.0286**; heat-vs-sham **.1143** (diff .066). AUC heat vs nonheat .938.
+- Split-baseline R (independent baseline halves): last window heat **.107**, pressure **-.083**, sham **.021**; AUC .938; heat-vs-pressure p=.0286, heat-vs-sham p=.1143.
+- **Direction-independent `late_norm_split` does NOT separate groups in 1AKI**: last window heat **11.283**, pressure **11.571**, sham **11.036**; AUC .531; heat-vs-pressure p=.886. At early window: 10.761/8.971/9.863 (AUC .906, p=.0571).
+- Therefore in 4AKE both residual magnitude and direction-aligned persistence separate heat from pressure/sham; in 1AKI magnitude is equal/slightly larger for pressure, but direction-aligned retention still separates heat>pressure. Cross-protein common signal is **perturbation-direction-specific persistence**, not simply larger residual magnitude. This supports the scientific value of the directional readout (despite its self-aligned definition), while it remains operational/descriptive, not proof of memory or tokenizer-encoded history.
+
+### C. Other accepted revisions
+
+- Pressure below sham is reported only as a group difference; not called reverse memory/undershoot.
+- Cross-direction matrix (same seed): each late arm projects strongly only onto its own perturbation direction (heat .816/.876; pressure .384/.412; sham .533/.576) and near zero/negative onto other arms' directions; arm-specific but still self-aligned.
+- Cross-tokenizer agreement is cross-representation robustness on the same trajectories, not independent biological replication. Raw discrete token IDs lose the signal; geometry-preserving readouts retain it.
+- `proj = retention * init_norm` exact redundancy acknowledged; nested directionality model comparison is exploratory with no CI/pre-registration and is not used as confirmatory evidence.
+- Long-recovery split baseline: actual last window heat .221 / pressure -.034 / sham .010; heat-vs-pressure p=.0286, heat-vs-sham p=.0286; decoded last heat .215/pressure -.033/sham .078, heat-vs-pressure p=.0286. Shared-baseline absolute R (0.6–0.9) must not be quoted as percent retained; use split-baseline values.
+
+### D. Currently running
+
+- Local fresh validation seeds607–608 (remaining6 of24; local 19/24 complete).
+- Remote RTX 4090 dose-response exploratory batch (4AKE, 500-ps recovery): sham, heat350 K, heat420 K, pressure2500 bar, pressure8000 bar × seeds901–903; 15 trajectories, expected finish ~20:45 Asia/Shanghai. Purpose: determine whether residual magnitude/direction changes systematically with perturbation severity.
+- Updated files: `results/POST_REVIEW_ACTIONS.md`, `results/SECOND_PROTEIN_1AKI.md`, `results/TIMELINE_AUDIT.md`, `results/CIRCULARITY_AUDIT_for_GPT.md`, `results/cross_tokenizer_classifier_validation.md`, `results/long_recovery_*.csv`.
