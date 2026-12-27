@@ -38,3 +38,22 @@ Nested logistic models trained on discovery24, tested externally on fresh valida
 - Keep sham/pressure/heat separate; sham retention nonzero (natural persistence of slow drift); pressure below sham may be undershoot.
 - Single protein / one dose / one force field limitations acknowledged; 1AKI lysozyme running; dose-response and pH planned.
 - Tokenizer mean embedding vs token frequency/entropy/covariance/transition statistics treated as separate future hypotheses; raw-token negative preserved as methodological finding.
+
+## 6. Direction-independent primary and baseline pseudo-perturbation null (2026-12-27 18:20)
+
+`23_split_baseline_actual.py` updated to output split-baseline late residual magnitude and a baseline-vs-baseline pseudo-perturbation projection:
+
+| Metric (actual ENSEMBITS 256-D) | discovery heat / pressure / sham | discovery AUC heat-vs-nonheat; heat-vs-pressure p | validation heat / pressure / sham | validation AUC; heat-vs-pressure p |
+|---|---|---|---|---|
+| late residual norm (shared baseline) | 9.700 / 7.487 / 7.875 | 1.000; 0.00016 | 10.026 / 7.862 / 7.863 | 1.000; 0.00794 |
+| **late residual norm (split baseline, independent reference)** | **10.186 / 8.065 / 8.382** | **0.984; 0.00016** (heat-vs-sham .00062) | **10.514 / 8.561 / 8.629** | **1.000; 0.00794** (heat-vs-sham .00794) |
+| initial response norm (split baseline) | 8.506 / 8.695 / 7.882 | 0.594; p=.382 | 8.403 / 8.051 / 7.650 | 0.660; p=.548 |
+| pseudo-retention using baseline halves as pseudo perturbation direction | -0.449 / -0.415 / -0.421 | 0.398; p=.645 | -0.437 / -0.492 / -0.503 | 0.720; p=.421 |
+
+- Direction-independent late residual magnitude (`late_norm_split`) separates heat from pressure/sham with AUC .984/1.0 using independent baseline reference; initial perturbation norm does not (AUC .594/.660; heat-vs-pressure p=.382/.548). This removes the self-alignment tautology for the primary positive claim: heat leaves larger persistent conformational displacement, not just larger projection on its own direction.
+- Baseline-half pseudo-perturbation direction does not generate positive retention (means negative; AUC ~0.4–0.7; heat-pressure p=.65/.42).
+- Cross-direction matrix (same-seed different-arm direction) for actual R: own-direction diagonal heat .816/.876, pressure .384/.412, sham .533/.576; all off-diagonal projections near zero or negative (discovery/validation). R is direction-specific but remains descriptive/self-aligned; do not present it as mechanism proof.
+
+### Updated positive claim
+
+Primary positive endpoint should be **direction-independent persistent conformational residual magnitude (late_norm_split)** with R only secondary/descriptive. Claim: heat leaves a larger persistent local conformational displacement than pressure/sham after 0.5 ns, replicating in fresh seeds 601–605 and surviving split-baseline correction; initial response amplitude is matched. Directional retention is an additional descriptive readout whose arm-specificity is shown by cross-direction matrix, not proof of a tokenizer-encoded memory mechanism.

@@ -28,7 +28,14 @@ for ds,(batch,resroot) in sets.items():
         with DCDTrajectoryFile(os.path.join(d,"traj.dcd")) as fh: xyzA,_,_=fh.read()
         if xyzA.shape[0]!=425: continue
         xyz=xyzA[:,:NP,:]; m0A=means_for(xyz,0,50); m0B=means_for(xyz,50,100); mP=means_for(xyz,100,175); mL=means_for(xyz,300,425); m0=(m0A+m0B)/2.0
-        rows.append(dict(dataset=ds,traj=name,arm=arm,seed=int(seed),retention_sharedbaseline=retval(mP-m0,mL-m0),retention_splitbaseline=retval(mP-m0A,mL-m0B)))
+        pseudo_dp=m0B-m0A; pseudo_dl=mL-m0B
+        rows.append(dict(dataset=ds,traj=name,arm=arm,seed=int(seed),
+            retention_sharedbaseline=retval(mP-m0,mL-m0),
+            retention_splitbaseline=retval(mP-m0A,mL-m0B),
+            late_norm_shared=float(np.linalg.norm(mL-m0,axis=1).mean()),
+            late_norm_split=float(np.linalg.norm(mL-m0B,axis=1).mean()),
+            init_norm_split=float(np.linalg.norm(mP-m0A,axis=1).mean()),
+            pseudo_retention_baseline_half=retval(pseudo_dp,pseudo_dl)))
         print(ds,name,round(time.time()-t0,1),rows[-1]["retention_splitbaseline"],flush=True)
         pd.DataFrame(rows).to_csv(os.path.join(OUT,"split_baseline_actual_control.csv"),index=False)
 df=pd.DataFrame(rows)
@@ -38,3 +45,8 @@ if len(df):
         for ds in sets:
             x=df[df.dataset==ds]; h=x[x.arm=="heat"][c]; p=x[x.arm=="pressure"][c]; s=x[x.arm=="sham"][c]
             print(ds,{a:round(float(x[x.arm==a][c].mean()),3) for a in ["heat","pressure","sham"]},"AUC",round(float(roc_auc_score(x.arm=="heat",x[c])),3),"heat vs pressure p",round(float(mannwhitneyu(h,p,alternative="two-sided",method="exact").pvalue),5))
+    for c in ["late_norm_shared","late_norm_split","pseudo_retention_baseline_half"]:
+        print("\n",c)
+        for ds in sets:
+            x=df[df.dataset==ds]; h=x[x.arm=="heat"][c]; p=x[x.arm=="pressure"][c]; s=x[x.arm=="sham"][c]
+            print(ds,{a:round(float(x[x.arm==a][c].mean()),3) for a in ["heat","pressure","sham"]},"AUC heat vs nonheat",round(float(roc_auc_score(x.arm=="heat",x[c])),3),"heat vs pressure p",round(float(mannwhitneyu(h,p,alternative="two-sided",method="exact").pvalue),5))
