@@ -1,7 +1,7 @@
 # Molecular recovery debt: finite-time conformational residuals after heat and pressure perturbations
 
-**Project report v2.1 — 2026-12-27 ~23:50 Asia/Shanghai (UTC+8)**
-**Status:** computational study, not peer reviewed; local fresh validation is complete 24/24; 50-ns tail is running, quench control and multi-protein panel are queued.
+**Project report v2.2 — 2026-12-28 ~18:45 Asia/Shanghai (UTC+8)**
+**Status:** computational study, not peer reviewed; local fresh validation complete24/24; 50-ns tail complete (n1/arm); quench and mild-heat energy-matched controls complete; multi-protein short panel:1UBQ complete(8/arm across2GPUs),1PGB complete(4/arm),1VII complete(8/arm across2GPUs);1CRN incomplete/lost when remote rental ended; remote unreachable.
 **Repository:** https://github.com/qqiumax/molecular-recovery-debt
 **Project root:** `D:\workspace\research\molecular-recovery-debt`
 
@@ -196,3 +196,22 @@ Using only split-baseline magnitude features (no direction): logistic regression
 - Data tables in `results/`: long_recovery_*.csv, cross_fitted_directions.csv, dose_response_per_trajectory.csv, energy_density_accounting_full.csv, dose_qc_rmsd_rg_temperature.csv, actual_descriptor_noise_floor.csv, block_bootstrap_group_summary.csv, mechanism_all.csv, energy/domain/token/family summary CSVs, validation_interim_seeds601_606.json, cross_validation results.
 - Figures: `figures/fig1_retention_by_representation.png`, fig2_track_predictor_BA, fig3_early_late_retention, fig4_residue_heat_map, fig5_long_recovery_timecourse, fig6_timeline_audit, fig7_1aki_long_recovery, fig8_dose_response.
 - Code: `code/01–46_*.py`, `04_pilot_generic.py`, `30_long_tail_runner.py`, `36_quench_control_analysis.py`, `37/41_mechanism*.py`, `38_block_bootstrap_late_norm.py`, `39_long_recovery_autocorrelation.py`, `40_panel_short_analysis.py`, `42–44_hotspots_flexibility*.py`, `45/46_token*.py`; remote queue scripts `remote_dose_queue.sh`, `remote_tail_queue.sh`, `remote_quench_queue.sh`, `remote_panel_queue.sh`. Raw DCDs local/remote, not in Git.
+
+---
+
+## OVERNIGHT ADDENDUM (2026-12-28 ~18:45): multi-protein replication, energy-matched controls, quench, 50-ns tail
+
+See **`results/PANEL_MULTIPROTEIN_SUMMARY.md`** for the consolidated scorecard and tables. Key updates superseding earlier pending statements:
+
+1. **Final validation24** (already in v2.1): actual R heat.8514/pressure.4005/sham.5824, p=.0001554, AUC1.0, BA.9167; decoded .8399/.3954/.5719; actual late_norm_split10.276/8.334/8.558 (AUC.969,p=.000622); init8.305/8.251 matched.
+2. **50-ns tail complete (seed705, n=1/arm):** actual late_norm_split at49–50ns converges (heat13.95/pressure12.73/sham13.56), but directional R_split stays high for heat (~.36–.49 throughout; last.467) while pressure/sham decay to≈0 (last.004/.001); dihedral heat.469 vs pressure−.064/sham−.083. Strong within-trajectory heat persistence over50ns, but n=1, self-aligned, no transferable direction template. `LONG_TAIL_50NS_RESULTS.md`.
+3. **Strong-thermostat quench control (n=3/arm):** strong γ=10/ps first100ps recovery does not remove heat residual: heat late10.581/R.482 vs pressure8.272/.121/sham8.114/.058; early recovery temperatures similar (301.26–301.61K). `QUENCH_CONTROL_RESULTS.md`.
+4. **Mild-heat energy-matched controls (4AKE, n=3 each):** heat310 total energy+16.54k kJ/mol(.319/atom), late8.694/R.100; heat320+33.19k(.641/atom), late8.853/R.294; versus heat35082.2k/9.618/.349, heat380128.4k/10.186/.437, heat420189.3k/11.838/.598; pressure internal−6 to−9k with pΔV12–25k and late7.8–8.1/R≈0. At near-pressure energy scale mild heat does not show a large residual; residual/R grow with heat energy. `ENERGY_MATCHED_RESULTS.md`.
+5. **Multi-protein short protocol panel:**
+   - **1UBQ:** remote seeds1001–1004 + local seeds1101–1104 =8/arm. late_norm_split heat11.685±1.092 vs pressure9.653±.795 vs sham9.251±.917 (AUC.984; exact heat-pressure p=.00062, heat-sham p=.00016); init heat9.051 vs pressure9.458 (heat slightly lower). R_split heat.486 vs pressure.116/sham.097 (AUC.906). Dihedral mean shift heat.137 vs pressure.104/sham.096 rad across both cohorts; ΔR̄≈0; RMSF not heat-elevated. Energy per atom heat+2.476, pressure−.164. `PANEL_1UBQ_COMBINED.md`.
+   - **1PGB (remote4/arm):** late_norm_split heat7.592±2.752 vs pressure8.548±1.546 vs sham8.173±1.790 — **pattern does NOT replicate**; dihedral mean shift heat.074 vs pressure.112/sham.084 rad (heat not largest), internally consistent with absent residual. `PANEL_1PGB_RESULTS.md`.
+   - **1VII (remote4 + local4 =8/arm):** late_norm_split heat12.621±1.823 vs pressure10.449±2.389 vs sham11.024±2.392 (AUC.742; exact heat-pressure p=.06496, heat-sham.195; supportive trend not significant); R_split heat.538 vs pressure.114/sham.138 (AUC.938; p heat-pressure.00109, heat-sham.00295); dihedral mean shift heat.147 vs pressure.077/sham.108 rad (noisy). `PANEL_1VII_RESULTS.md`.
+   - **1AKI long:** direction-independent late_norm_split does not separate (p=.886); directional R_split heat.107 vs pressure−.083/sham.021 (p=.0286; heat-sham.114); dihedral same ordering but weak.
+   - **1CRN:** only6/12 remote trajectories completed; rental ended ~12:10 before download; excluded/unavailable. Remote host Connection refused at18:29.
+6. **Exploratory across-protein predictor:** mean baseline Cα RMSF roughly orders with heat late/init ratio in short proteins (4AKE~.61→1.22,1VII~.50→1.29 trend,1UBQ~.469→1.29 positive,1PGB~.422→1.04 negative); n=4 exploratory,1AKI exception; not a predictive law.
+7. **Current assessment:** two proteins (4AKE,1UBQ) robustly show direction-independent heat residual elevation;1VII trends positive;1PGB and1AKI do not. Where positive, dihedral mean-angle shift is larger and variance/RMSF not elevated; where absent, dihedral signature absent. Energy controls show response scales with deposited heat energy and persists after strong quench (not bulk-temperature artifact), but heat-type specificity independent of energy is still unproven. This is now a substantive multi-protein, mechanism-linked, energy-controlled specialist study; not yet a universal/high-impact law.
