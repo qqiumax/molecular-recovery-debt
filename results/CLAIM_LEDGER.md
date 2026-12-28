@@ -1,5 +1,7 @@
 # Claim ledger for the discovery project (screening/placement; 2026-12-29 ~00:20)
 
+> **FINAL LEDGER OVERRIDE 2026-12-29 ~02:20.** Row P2 and all threshold-related positive placements below are historical/pre-final-grid and are now **WITHDRAWN/downgraded**: independent1PGB420 n6 late9.635±1.902/R.452±.309/CA.821±.252 vs old n3 12.041/.602/1.225; new420 vs380 p=.2015/.268; complete dense grid non-monotone; final models favor weak linear trend not threshold/sigmoid.1PGB moves to boundary/cautionary replication-failure (mechanism attenuated/partial only: torsion/Hbond/contact modestly above380, torsion TV nominal p=.048 but phenotype/R/CA ns). Main robust ledger is now: P1 (4AKE/1UBQ heat380 residual), P4/P5 (reversible Ramachandran redistribution; helix-vs-coil+baseline Rbase; low-packing null), P6 (convergent native-contact/Hbond accompaniment, noncausal), P7/P8 (folded-state/reversible-over-window controls), E1–E4 dose/pressure/temperature caveats. Q1 readiness not established; see final report and FINAL_DENSE_GRID_REPLICATION_RESULT.md/FINAL_DOSE_RESPONSE_RESULT.md.
+
 Each row: claim as currently defensible; evidence and sample; status/independence; paper placement; falsifier/needed test. Supersedes over-strong earlier phrasings. Companion to `MAIN_PAPER_EVIDENCE_TRIAGE.md` and `PROJECT_REPORT_2026-12-28_NIGHT.md`.
 
 ## Primary empirical claims
