@@ -37,3 +37,18 @@ Reference cohorts:
 - remote→local complete390+410 tar661,831,680B; partial400/420 seeds921–924 tars220,487,680B +220,303,360B; final925–926 tar220,272,640B; all exact equal local sizes and extracted; local done24/24.
 - outputs:`panel_results/pgb_grid_final_actual.csv`, `pgb_grid_final_energy.csv`, `stats_results/alternative_metrics_420_local.csv` (with new_heat400/new_heat420 cohorts), `PGB_ENERGY_GRADIENT_INTERIM.md`, `ALT_METRICS_420_RESULTS.md`, `PROJECT_REPORT_2026-12-29.md`.
 - local1PGB420 heat-only quench seeds1401–1403 completed3/3: late9.861±2.475/R.452±.399, one outlier7.133; only heat arm/no T(t) log → inconclusive (see QUENCH_CONTROL_RESULTS.md).
+
+## Addendum (~01:55): mechanism readouts in independent new420 n6 — attenuated but not absent
+After adding `out_pgb_grid/heat420` as cohort `grid420` to scripts65/66/70:
+| readout (1PGB) | 380 heat n4 | old420 heat n3 | **new420 grid n6** | new420 vs380-heat exact p |
+|---|---:|---:|---:|---:|
+|Ramachandran mean shift|.0743±.0216|.1539±.0394|**.1240±.0396**|.0619|
+|JS|.0598±.0200|.1216±.0359|**.0982±.0317**|.0714|
+|basin TV|.0501±.0166|.1120±.0257|**.0893±.0284**|.0476 (nominal)|
+|Hbond frac strong lost|.0319|.1042|**.0745** (individual.045–.102)|—|
+|Hbond mean abs per-res change|.2451|.3467|**.2801**|—|
+|heavy-contact TV|4.45|8.27|**6.31**|—|
+|native heavy-contact lost frac|.0265|.0683|**.0420**|—|
+|heavy per-res abs change|.1998|.4000|**.2772**|—|
+|contact occ base→late|.7972→.8010|.7815→.7563|**.7813→.7803 (−.0011)**|—|
+- New420 mechanism central tendencies remain modestly elevated above380 heat/sham (Ramachandran shift~1.7×, Hbond strong-loss~2.3×, heavy-contact TV~1.4×), but consistently lower than old420 n3 and with big seed heterogeneity (seeds922/923 strong; seed926 low on torsion/contact, seed921 modest). Phenotype (late_norm/R/CA) new420 vs380 not significant (p=.20/.27), whereas torsion TV nominal p=.048; this partial dissociation may reflect low power/continuous susceptibility rather than a clean threshold. It does **not** restore the strong-switch claim;1PGB new420 is best described as **heterogeneous, attenuated/partial responsive trend with convergent but modest structural signals**, hypothesis-generating only. Need formal pooled old+new n9 mechanism analysis with seed-level uncertainty; no overclaim.
