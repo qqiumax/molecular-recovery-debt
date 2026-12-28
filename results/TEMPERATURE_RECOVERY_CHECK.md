@@ -33,3 +33,20 @@ Fitted `late ~ arm + init_norm + T_rec_early + T_rec_late` (n=12 per cohort for 
 |1PGB remote|−.581 (p=.704)|+.622 (p=.697)|
 
 **Interpretation:** T_rec_early/T_rec_late are post-treatment variables highly collinear with arm at tiny n; coefficient estimates explode (e.g. T_rec_late coefficients with SE huge) and setting is underpowered. The fact that4AKE attenuation occurs while1UBQ remote strengthens makes this analysis **inconclusive**, not evidence that residual is caused by temperature. It does, however, flag that standard heat recovery has ~+1 K early residual temperature and energy/quench controls—not this regression—carry the current argument against simple余温. Do not claim temperature fully excluded by regression; do not use regression p to promote/demote proteins. Residual structural effect after strong quench remains the key independent control. No git push.
+
+## Update: temperature trajectories for heat420/local heat400 vs standard380 (~00:15)
+| Protein/run | n | base T (K) | perturb T (K) | recovery first50ps350–400 mean T (K) | recovery400–500 mean T (K) | late600–850 mean T (K) |
+|---|---:|---:|---:|---:|---:|---:|
+|1PGB heat420|3|300.40|419.85|303.27|300.46|300.14|
+|1PGB local heat400|3|300.39|400.13|303.08|300.22|300.29|
+|1PGB standard heat380|4|~300.4|380|301.64|300.32|300.18|
+|1PGB standard pressure/sham380|4 each|—|—|300.39/300.15|300.33/300.34|300.34/300.23|
+|1UBQ heat420|3|300.01|419.68|303.02|300.43|300.49|
+|1UBQ standard heat380|4|—|380|302.36|300.14|300.19|
+|1UBQ pressure/sham380|4 each|—|—|300.28/300.39|300.19/300.39|300.23/300.24|
+|1CRN heat420|3|300.16|418.99|302.39|300.26|300.08|
+|1VII heat420|3|300.34|419.72|302.60|300.44|300.23|
+
+- All heat protocols show **early post-pulse residual temperature** in recovery frames350–400 (~+1.3–2.9 K above controls at380, ~+2.7–3.1 K after420/400); by400–500ps all arms converge near300.1–300.5 K, and late600–850 values are~300.0–300.5 K across arms. Residual structural phenotypes measured late while bulk T is matched—but thermal history differs and cannot be fully excluded without strong quench.
+- 1PGB local heat400 vs remote420 early50ps T differ only~0.2 K, yet late_norm/CA RMSD differ (partial n3 local), so simple early bulk T difference alone unlikely to explain dose-response; but different GPU/protocol minor factors/n3; not proof.
+- New1UBQ/1PGB420 quench controls still not run; standard quench 4AKE380 n3 remains only strong-quench data. Temperature audit of pressure8000 pending download. Exploratory observational record; no git push.

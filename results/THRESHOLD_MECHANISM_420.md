@@ -81,3 +81,16 @@ Per-residue mean torsion shift/TV/JS by predefined DSSP category:
 
 ## 1CRN420 completed (seeds911–913 n3; early23:40)
 - energy/atom3.66; init7.674±1.109; late7.351±2.145 (4.876,8.664,8.512); R_split.295±.303 (−.055,.471,.468). Compare1CRN heat380 pooled n8: late7.330±2.157/R.256; pressure3806.101/R.024; sham3806.234/R.197. **No off→on jump at420**;1CRN remains weak/inconclusive. Therefore clean 380→420 switch is demonstrated in1PGB only;1VII420 heterogeneous;1UBQ/4AKE already positive at380. General “420 threshold for all” hypothesis not supported; threshold-like transition is protein-specific with potential thresholds >420 or amplitude/scale differences. Raw cross-protein late_norm comparisons are not physically normalized. Need dense1PGB grid (running) and protein-normalized/CA RMSD metrics.
+
+## Basal kinetics and directional flux at 420 K (script67 extended to heat420; n3 each)
+| Protein/cohort | arm | switch rate base→late | Δ rate | late β→PPII / PPII→β counts (mean) | late αR→other / other→αR | fraction residues visiting>1 basin late |
+|---|---|---:|---:|---:|---:|---:|
+|**1PGB heat420**|heat|.0933→.0961|+.0028|**215.7 / 217.3**|52.0 / 51.3|.481|
+|1PGB heat380|heat|.1063→.1020|−.0043|226.0 / 226.8|65.8 / 65.8|.477|
+|1PGB sham380|sham|.1058→.1068|+.0010|226.3 / 223.5|69.5 / 69.5|.486|
+|1PGB pressure380|pressure|.0962→.1076|+.0113|229.3 / 227.0|61.3 / 60.8|.481|
+|**1UBQ heat420**|heat|.1342→.1322|−.0020|**393.0 / 397.0**|98.0 / 98.7|.649|
+|1UBQ heat380 remote|heat|.1448→.1373|−.0074|417.0 / 414.0|100.3 / 100.3|.679|
+|1UBQ sham380 remote|sham|.1383→.1368|−.0015|403.5 / 405.8|100.3 / 100.8|.655|
+
+- At420 K both1PGB and1UBQ retain high per-residue switching (~.096/.132 per frame), similar to baseline/380; **no heat-specific slowing/kinetic trapping at420**. Forward/reverse transition counts are nearly equal (1PGB420 β↔PPII215.7/217.3; αR↔other52.0/51.3; individual seeds911–913 all balanced).1PGB420 phenotype/basin shift therefore coexists with fast reversible exchange, not frozen conformers or directed flux. Supports “shifted substate population over sampled window”; still not proof of thermodynamic equilibrium/detailed balance.1VII/1CRN420 kinetics not computed. No git push yet.
