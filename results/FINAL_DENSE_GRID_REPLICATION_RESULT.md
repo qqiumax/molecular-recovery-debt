@@ -52,3 +52,19 @@ After adding `out_pgb_grid/heat420` as cohort `grid420` to scripts65/66/70:
 |heavy per-res abs change|.1998|.4000|**.2772**|—|
 |contact occ base→late|.7972→.8010|.7815→.7563|**.7813→.7803 (−.0011)**|—|
 - New420 mechanism central tendencies remain modestly elevated above380 heat/sham (Ramachandran shift~1.7×, Hbond strong-loss~2.3×, heavy-contact TV~1.4×), but consistently lower than old420 n3 and with big seed heterogeneity (seeds922/923 strong; seed926 low on torsion/contact, seed921 modest). Phenotype (late_norm/R/CA) new420 vs380 not significant (p=.20/.27), whereas torsion TV nominal p=.048; this partial dissociation may reflect low power/continuous susceptibility rather than a clean threshold. It does **not** restore the strong-switch claim;1PGB new420 is best described as **heterogeneous, attenuated/partial responsive trend with convergent but modest structural signals**, hypothesis-generating only. Need formal pooled old+new n9 mechanism analysis with seed-level uncertainty; no overclaim.
+
+### Pooled old+new420 n9 vs380 heat n4 mechanism exact tests (~02:30)
+| readout | old420 n3 | new420 n6 | pooled n9 | 380 heat n4 | pooled vs380 exact p |
+|---|---:|---:|---:|---:|---:|
+|torsion mean shift|.1539|.1240|**.1340**|.0743|**.0210**|
+|torsion JS|.1216|.0982|**.1060**|.0598|**.0294**|
+|basin TV|.1120|.0893|**.0969**|.0501|**.0168**|
+|Hbond Jaccard|.7957|.8027|.8003|.8133|.642|
+|Hbond strong-lost frac|.1042|.0745|**.0844**|.0319|**.0406**|
+|Hbond mean abs occ change|.1696|.1541|**.1593**|.1264|**.0224**|
+|Hbond mean abs per-res change|.3467|.2801|.3023|.2451|.071|
+|heavy contact TV|8.27|6.31|6.96|4.45|.158|
+|native heavy lost frac|.0683|.0420|.0508|.0265|.211|
+|heavy per-res abs change|.400|.277|.318|.200|.144|
+|contact occ late−base|−.0251|−.0011|−.0091|+.0038|trend.076|
+- Pooled n9 Ramachandran shift/JS/TV and Hbond strong-loss/abs-occupancy-change are nominally higher than380 heat n4 (p=.017–.041, unadjusted exploratory); heavy-contact TV/lost/per-res are attenuated and ns; phenotype pooled late p=.043 only,R p=.116; new-only ns. Thus1PGB420 may have a **modest partial/attenuated mechanistic trend (especially torsion/Hbond turnover) without a robust gross phenotype or dose threshold**; it could reflect underpowered continuous susceptibility/heterogeneity, not a clean switch. This nuance should be reported as exploratory/hypothesis-generating; no causal/threshold claim. Exact p-values small n (9 vs4), not adjusted for multiple readouts.
