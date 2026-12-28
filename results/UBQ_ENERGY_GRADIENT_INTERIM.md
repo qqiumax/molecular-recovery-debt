@@ -75,3 +75,16 @@ Reference1UBQ combined n8/arm: heat380 init9.051/late11.685/R.486; pressure5000 
 - All three pressure conditions (2500/5000/8000 bar) produce low late residual (~8.8–9.7) and low/absent R_split, despite substantial compression (density1.11–1.23 vs baseline1.025); internal energy is slightly negative, compression work is not included in this per-atom column and would be the relevant positive energy input—so strict energy parity with heat is still not established.
 - Low-dose heat is non-monotonic at n3: heat310 late10.82/R.187 modestly above pressure/sham; heat3208.95/.044 anomalously low with large spread; cannot claim monotonic low-dose law. High-dose heat380/420 > pressure is consistent; mechanistic energy-threshold claims need more seeds.
 - Density returns to baseline (~1.025) in recovery for all conditions; pressure initial compression is transient; late residual persists geometrically only modestly/none, unlike heat high dose.
+
+## Independent local RTX3060 CUDA heat320 cohort (seeds1301–1304; n=4) — confirms heat320 is genuinely low/no residual
+| seed | ΔE/atom | init | late | R_split |
+|---:|---:|---:|---:|---:|
+|1301|.652|8.296|9.354|.392|
+|1302|.641|7.439|7.808|.075|
+|1303|.629|8.940|9.529|.153|
+|1304|.623|7.284|9.430|.254|
+|mean±SD|**.636±.012**|7.990±.774|**9.030±.818**|**.218±.137**|
+
+- Remote4090 seeds911–913 heat320: late8.949±1.389/R.044±.108; **combined n=7/arm heat320 late≈8.996, R≈.143**, energy/atom≈.639.
+- This is at/below1UBQ sham(9.251) and pressure5000(9.653) late levels and similar to pressure R(.116); **heat320 does not produce a robust positive residual in1UBQ despite being above1PGB heat310 energy/atom**. The earlier remote310 late10.82/R.187 (n3) is now more likely small-sample noise at a sub-threshold dose; should not be interpreted as heat310>320 biology without local310 replication.
+- Refined ordering within1UBQ: sub-threshold heat310/320 ~late9–9.5/low R; heat380 late11.69/R.486; heat420 late12.33/R.484. Threshold likely between320 and380 K for this protocol (energy/atom between.64 and2.48). Combined with1PGB (no response at380, strong at420), this supports protein-specific threshold window:1UBQ≤380,1PGB between380–420.
