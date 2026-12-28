@@ -18,7 +18,7 @@ def frames(xyz):
     for a in range(0,len(xyz),50):
         chunk=xyz[a:a+50]; coords=np.stack([chunk[:,sel["N"]],chunk[:,sel["CA"]],chunk[:,sel["C"]]],axis=2); x=torch.from_numpy(coords.astype(np.float32)).to(DEV); desc=_descriptor(x,DEV,convention=ens.dihedral_convention,chain_break_cutoff=ens.chain_break_cutoff).to(DEV); xn=((desc-mu)/sd).transpose(0,1).contiguous(); out.append(xn.detach().cpu().numpy().astype(np.float32)) # frames,nres,256? transpose gives nres,frames,256 -> below
     return np.concatenate(out,axis=0) # nres,frames,256 if transpose; verify
-sets={"discovery":(os.path.join(FEAS,"out_confirm_4ake"),os.path.join(HERE,"results")),"validation":(os.path.join(FEAS,"out_validate_4ake"),os.path.join(HERE,"validation_results_smoketest"))}
+sets={"discovery":(os.path.join(FEAS,"out_confirm_4ake"),os.path.join(HERE,"results")),"validation":(os.path.join(FEAS,"out_validate_4ake"),os.path.join(HERE,"validation_results"))}
 rows=[]
 for ds,(batch,resroot) in sets.items():
     names=[os.path.basename(f)[:-4] for f in glob.glob(os.path.join(resroot,"actual_descriptor","*.npz"))]
@@ -43,3 +43,4 @@ if len(df):
     cols=["acf_lag2ps","acf_lag4ps","acf_lag10ps","acf_lag20ps","acf_lag100ps","ess_approx"]
     print(df.groupby("dataset")[cols].mean().round(3).to_string())
     print("n per dataset:",df.groupby("dataset").size().to_dict())
+

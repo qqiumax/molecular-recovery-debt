@@ -1,0 +1,7 @@
+# B-factor control: is heat-specific torsional redistribution just crystallographic flexibility? (CPU exploratory)
+
+**Date:** 2026-12-28 ~23:30. Script `73_bfactor_vs_torsion.py`; outputs `mechanism_explore/bfactor_torsion_correlations.csv`, `bfactor_heat_excess_correlations.csv`, `basin_structural_with_bfactor.csv`. Chain-A CA B-factors parsed from PDB; per-residue mean torsion shift/TV from script71; n residues46–76 per cohort.
+
+- **Absolute** torsion shift/TV correlate weakly-to-moderately positively with B-factor in1UBQ (rho .16–.52 across arms) and1CRN (rho .27–.55), i.e. crystallographic flexibility partly tracks intrinsic torsional mobility, as expected;1PGB absolute correlations are near zero/negative (rho−.21..+.03), so its loop dynamics are not simply lower B-factor.
+- **Heat-specific excess (heat−sham per residue) vs B-factor is not consistent:**1UBQ remote rho+.430(excess shift)/+.149(TV) but local−.052/−.020;1CRN remote+.319/+.436 but local−.243/−.277;1PGB−.243/−.120. No reproducible tendency for heat excess to occur only at high-B-factor residues; cohort signs flip. 1VII lacks usable B-factors (NMR/model structure; NaN).
+- Conclusion: crystallographic B-factor does not explain the heat-specific redistribution; baseline torsional mobility may partially follow B-factor, but heat excess is not merely selecting inherently highest-B residues. B-factors have limited resolution/static crystal packing and are not a dynamic order parameter; exploratory only. No git push.

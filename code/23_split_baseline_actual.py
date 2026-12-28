@@ -14,7 +14,7 @@ spec=importlib.util.spec_from_file_location("pm",os.path.join(FEAS,"04_pilot_gen
 modeller,_s,_b=pm.build(os.path.join(ROOT,"04-data","raw","pdb","4ake","4AKE.pdb"),"A",0.9,0.15); tf=md.Topology.from_openmm(modeller.topology); prot=tf.select("protein"); NP=len(prot); top=tf.subset(prot); del _s,_b,modeller
 sel={a:top.select(f"name {a}") for a in ("N","CA","C")}; DEV="cuda:0" if torch.cuda.is_available() else "cpu"
 ens=load_model(MODEL,device=DEV); mu=torch.as_tensor(ens.mean,dtype=torch.float32,device=DEV); sd=torch.as_tensor(ens.std,dtype=torch.float32,device=DEV)
-sets={"discovery":(os.path.join(FEAS,"out_confirm_4ake"),os.path.join(HERE,"results")),"validation":(os.path.join(FEAS,"out_validate_4ake"),os.path.join(HERE,"validation_results_smoketest"))}
+sets={"discovery":(os.path.join(FEAS,"out_confirm_4ake"),os.path.join(HERE,"results")),"validation":(os.path.join(FEAS,"out_validate_4ake"),os.path.join(HERE,"validation_results"))}
 def means_for(xyz,lo,hi):
     coords=np.stack([xyz[lo:hi][:,sel["N"]],xyz[lo:hi][:,sel["CA"]],xyz[lo:hi][:,sel["C"]]],axis=2); x=torch.from_numpy(coords.astype(np.float32)).to(DEV)
     desc=_descriptor(x,DEV,convention=ens.dihedral_convention,chain_break_cutoff=ens.chain_break_cutoff).to(DEV); xn=((desc-mu)/sd).transpose(0,1).contiguous(); return xn.mean(dim=1).detach().cpu().numpy().astype(np.float64)
@@ -50,3 +50,4 @@ if len(df):
         for ds in sets:
             x=df[df.dataset==ds]; h=x[x.arm=="heat"][c]; p=x[x.arm=="pressure"][c]; s=x[x.arm=="sham"][c]
             print(ds,{a:round(float(x[x.arm==a][c].mean()),3) for a in ["heat","pressure","sham"]},"AUC heat vs nonheat",round(float(roc_auc_score(x.arm=="heat",x[c])),3),"heat vs pressure p",round(float(mannwhitneyu(h,p,alternative="two-sided",method="exact").pvalue),5))
+

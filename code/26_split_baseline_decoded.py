@@ -24,7 +24,7 @@ def block_centroid(xyz,a):
     return dec.mean(dim=1).detach().cpu().numpy().astype(np.float32)
 def retval(dp,dl):
     npn=np.linalg.norm(dp,axis=1); dot=np.sum(dp*dl,axis=1); proj=np.divide(dot,np.maximum(npn,1e-12)); proj[npn<1e-9]=0; return float(proj.mean()/max(npn.mean(),1e-12))
-sets={"discovery":(os.path.join(FEAS,"out_confirm_4ake"),os.path.join(HERE,"results")),"validation":(os.path.join(FEAS,"out_validate_4ake"),os.path.join(HERE,"validation_results_smoketest"))}
+sets={"discovery":(os.path.join(FEAS,"out_confirm_4ake"),os.path.join(HERE,"results")),"validation":(os.path.join(FEAS,"out_validate_4ake"),os.path.join(HERE,"validation_results"))}
 rows=[]
 for ds,(batch,resroot) in sets.items():
     names=[os.path.basename(f)[:-4] for f in glob.glob(os.path.join(resroot,"decoded","*.npz"))]
@@ -44,3 +44,4 @@ if len(df):
         for ds in sets:
             x=df[df.dataset==ds]; h=x[x.arm=="heat"][c]; p=x[x.arm=="pressure"][c]; s=x[x.arm=="sham"][c]
             print(ds,{a:round(float(x[x.arm==a][c].mean()),3) for a in ["heat","pressure","sham"]},"AUC",round(float(roc_auc_score(x.arm=="heat",x[c])),3),"heat vs pressure p",round(float(mannwhitneyu(h,p,alternative="two-sided",method="exact").pvalue),5))
+

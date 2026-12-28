@@ -13,7 +13,7 @@ CODE=r"D:\workspace\research\.dsh-verify\Ensembits_release"; MODEL=os.path.join(
 from ensembits.featurize import load_model
 from ensembits.descriptor import _descriptor
 spec=importlib.util.spec_from_file_location("pm",os.path.join(FEAS,"04_pilot_generic.py")); pm=importlib.util.module_from_spec(spec); spec.loader.exec_module(pm)
-modeller,_s,_b=pm.build(PDB,CHAIN,0.9,0.15); tf=md.Topology.from_openmm(modeller.topology); prot=tf.select("protein"); NP=len(prot); top=tf.subset(prot); NR=len(list(top.residues())); del _s,_b,modeller
+modeller,_s,_b=pm.build(PDB,CHAIN,0.9,0.15); tf=md.Topology.from_openmm(modeller.topology); prot=tf.select("protein"); NP=len(prot); top=tf.subset(prot); NR=len(list(top.residues)); del _s,_b,modeller
 sel={a:top.select(f"name {a}") for a in ("N","CA","C")}
 DEV="cuda:0" if torch.cuda.is_available() else "cpu"; ens=load_model(MODEL,device=DEV); mu=torch.as_tensor(ens.mean,dtype=torch.float32,device=DEV); sd=torch.as_tensor(ens.std,dtype=torch.float32,device=DEV)
 WINDOWS=[("baseline",0,20),("perturb",20,35)]+[(f"recovery_{w*250:04d}_{(w+1)*250:04d}ps",35+w*25,35+(w+1)*25) for w in range(12)]

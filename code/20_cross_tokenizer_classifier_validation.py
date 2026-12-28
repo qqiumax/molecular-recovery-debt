@@ -16,7 +16,7 @@ from sklearn.neighbors import NearestCentroid
 from sklearn.svm import LinearSVC, SVC
 from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier, GradientBoostingClassifier
 from sklearn.cross_decomposition import PLSRegression
-HERE=os.path.dirname(os.path.abspath(__file__)); CONF=os.path.join(HERE,"results"); VAL=os.path.join(HERE,"validation_results_smoketest"); OUT=os.path.join(HERE,"cross_validation_results"); os.makedirs(OUT,exist_ok=True)
+HERE=os.path.dirname(os.path.abspath(__file__)); CONF=os.path.join(HERE,"results"); VAL=os.path.join(HERE,"validation_results"); OUT=os.path.join(HERE,"cross_validation_results"); os.makedirs(OUT,exist_ok=True)
 ARMS=["sham","heat","pressure"]
 
 def metrics(dp,dl):
@@ -112,3 +112,4 @@ def main():
     print("\nExternal validation BA (train on discovery, test on fresh seeds601-605):")
     print(cdf.pivot_table(index="representation",columns="classifier",values="validation_external_BA").round(3).to_string())
 if __name__=="__main__": main()
+

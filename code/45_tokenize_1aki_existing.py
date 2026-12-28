@@ -28,7 +28,7 @@ for d in sorted(glob.glob(os.path.join(BATCH,"*_seed*"))):
  name=os.path.basename(d); arm,seed=name.rsplit("_seed",1)
  with DCDTrajectoryFile(os.path.join(d,"traj.dcd")) as fh: xA,_,_=fh.read()
  if xA.shape[0]!=335: continue
- xyz=xA[:,:NP,:]/10.0; t0=time.time(); tokb=tokens_blocks(xyz,0,20); tokp=tokens_blocks(xyz,20,35); tokr=tokens_blocks(xyz,35,335); np.savez(os.path.join(OUT,name+".npz"),baseline=tokb,perturb=tokp,recovery=tokr)
+ xyz=xA[:,:NP,:]; t0=time.time(); tokb=tokens_blocks(xyz,0,20); tokp=tokens_blocks(xyz,20,35); tokr=tokens_blocks(xyz,35,335); np.savez(os.path.join(OUT,name+".npz"),baseline=tokb,perturb=tokp,recovery=tokr)
  def mean(lo,hi):
   xn=enc(xyz[lo:hi]); return xn.mean(dim=1).cpu().numpy().astype(np.float64)
  ln=np.linalg.norm(mean(285,335)-mean(0,20),axis=1); rows.append(dict(traj=name,arm=arm,seed=int(seed),nres=len(ln))); pd.DataFrame(rows).to_csv(os.path.join(HERE,"mechanism_results","tokens_1aki_trajectories.csv"),index=False)

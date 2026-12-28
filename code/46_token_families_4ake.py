@@ -26,7 +26,7 @@ for ds,(batch,resroot) in sets.items():
   if not os.path.exists(outpath):
    with DCDTrajectoryFile(os.path.join(d,"traj.dcd")) as fh: xA,_,_=fh.read()
    if xA.shape[0]!=425: continue
-   xyz=xA[:,:NP,:]/10.0; b0,b1,b2=enc_blocks(xyz,0,100); l0,l1,l2=enc_blocks(xyz,300,425); np.savez(outpath,base_L0=b0,base_L1=b1,base_L2=b2,late_L0=l0,late_L1=l1,late_L2=l2); print(ds,name,"encoded",flush=True)
+   xyz=xA[:,:NP,:]; b0,b1,b2=enc_blocks(xyz,0,100); l0,l1,l2=enc_blocks(xyz,300,425); np.savez(outpath,base_L0=b0,base_L1=b1,base_L2=b2,late_L0=l0,late_L1=l1,late_L2=l2); print(ds,name,"encoded",flush=True)
   arm,seed=name.rsplit("_seed",1); z=np.load(outpath); a=np.load(os.path.join(resroot,"actual_descriptor",name+".npz")); ln=np.linalg.norm(a["delta_late"].astype(float),axis=1)
   for phase,prefix in [("baseline","base"),("late","late")]:
    L0,L1,L2=z[prefix+"_L0"],z[prefix+"_L1"],z[prefix+"_L2"]
