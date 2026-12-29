@@ -1,0 +1,13 @@
+traj,arm,seed,nres
+heat_seed801,heat,801,129
+heat_seed802,heat,802,129
+heat_seed803,heat,803,129
+heat_seed804,heat,804,129
+pressure_seed801,pressure,801,129
+pressure_seed802,pressure,802,129
+pressure_seed803,pressure,803,129
+pressure_seed804,pressure,804,129
+sham_seed801,sham,801,129
+sham_seed802,sham,802,129
+sham_seed803,sham,803,129
+sham_seed804,sham,804,129

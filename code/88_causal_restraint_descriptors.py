@@ -4,7 +4,7 @@ import glob,importlib.util,os,sys,warnings
 warnings.filterwarnings("ignore")
 import numpy as np,pandas as pd,mdtraj as md,torch
 from mdtraj.formats import DCDTrajectoryFile
-HERE=os.path.dirname(os.path.abspath(__file__)); FEAS=os.path.abspath(os.path.join(HERE,"..","feasibility")); ROOT=os.path.abspath(os.path.join(HERE,"..","..")); BATCH=os.environ.get("RCP_ENERGY_BATCH",os.path.join(FEAS,"out_causal_torsion")); OUT=os.path.join(HERE,"panel_results"); os.makedirs(OUT,exist_ok=True)
+HERE=os.path.dirname(os.path.abspath(__file__)); FEAS=os.path.abspath(os.path.join(HERE,"..","feasibility")); ROOT=os.path.abspath(os.path.join(HERE,"..","..")); BATCH=os.environ.get("RCP_ENERGY_BATCH",os.path.join(FEAS,"out_causal_torsion")); OUT=os.environ.get("RCP_PANEL_OUT",os.path.join(HERE,"panel_results")); OUTNAME=os.environ.get("RCP_PANEL_OUTNAME","causal_restraint_actual.csv"); os.makedirs(OUT,exist_ok=True)
 CODE=r"D:\workspace\research\.dsh-verify\Ensembits_release"; MODEL=os.path.join(CODE,"ckpt","bioemu_cath_misato_lam10"); sys.path.insert(0,CODE)
 from ensembits.featurize import load_model
 from ensembits.descriptor import _descriptor
@@ -24,9 +24,8 @@ for conddir in sorted(glob.glob(os.path.join(BATCH,"*"))):
   with DCDTrajectoryFile(os.path.join(d,"traj.dcd")) as fh: xA,_,_=fh.read()
   if xA.shape[0]!=425: print("skip",cond,arm,seed,xA.shape); continue
   xyz=xA[:,:NP,:]; bA=means(xyz,0,50,mu,sd); bB=means(xyz,50,100,mu,sd); P=means(xyz,100,175,mu,sd); L=means(xyz,300,425,mu,sd); b0=(bA+bB)/2
-  rows.append(dict(condition=cond,arm=arm,seed=int(seed),init_norm_split=float(np.linalg.norm(P-bA,axis=1).mean()),late_norm_split=float(np.linalg.norm(L-bB,axis=1).mean()),late_norm_shared=float(np.linalg.norm(L-b0,axis=1).mean()),retention_split=retval(P-bA,L-bB),retention_shared=retval(P-b0,L-b0))); print(cond,arm,seed,rows[-1]["late_norm_split"],flush=True); pd.DataFrame(rows).to_csv(os.path.join(OUT,"causal_restraint_actual.csv"),index=False)
+  rows.append(dict(condition=cond,arm=arm,seed=int(seed),init_norm_split=float(np.linalg.norm(P-bA,axis=1).mean()),late_norm_split=float(np.linalg.norm(L-bB,axis=1).mean()),late_norm_shared=float(np.linalg.norm(L-b0,axis=1).mean()),retention_split=retval(P-bA,L-bB),retention_shared=retval(P-b0,L-b0))); print(cond,arm,seed,rows[-1]["late_norm_split"],flush=True); pd.DataFrame(rows).to_csv(os.path.join(OUT,OUTNAME),index=False)
 df=pd.DataFrame(rows)
 if len(df): print(df.groupby(["condition","arm"])[["init_norm_split","late_norm_split","retention_split"]].agg(["mean","std"]).round(3).to_string())
-
 
 

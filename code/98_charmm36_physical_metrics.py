@@ -6,7 +6,7 @@ import numpy as np,pandas as pd,mdtraj as md
 from mdtraj.formats import DCDTrajectoryFile
 ROOT=r"D:\workspace\research\molecular-recovery-debt"; HERE=os.path.dirname(os.path.abspath(__file__)); FEAS=os.path.join(ROOT,"05-analysis","feasibility"); OUT=os.path.join(HERE,"stats_results"); os.makedirs(OUT,exist_ok=True)
 spec=importlib.util.spec_from_file_location("pm",os.path.join(FEAS,"04_pilot_generic.py")); pm=importlib.util.module_from_spec(spec); spec.loader.exec_module(pm)
-BATCHES=[("1UBQ","charmm36",os.path.join(FEAS,"out_charmm36_1ubq_local"))]
+BATCHES=[("1UBQ","charmm36_remote",os.environ.get("RCP_CHARMM_BATCH",os.path.join(FEAS,"out_charmm36_1ubq_local")))]
 rows=[]
 for prot,cohort,base in BATCHES:
  mod,_,_=pm.build(os.path.join(ROOT,"04-data","raw","pdb","panel",prot+".pdb"),"A",0.9,0.15); tf=md.Topology.from_openmm(mod.topology); sel=tf.select("protein"); NP=len(sel); top=tf.subset(sel); del mod; ca=top.select("name CA")
