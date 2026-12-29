@@ -7,7 +7,7 @@ from mdtraj.formats import DCDTrajectoryFile
 from scipy.spatial.distance import jensenshannon
 ROOT=r"D:\workspace\research\molecular-recovery-debt"; HERE=os.path.dirname(os.path.abspath(__file__)); FEAS=os.path.join(ROOT,"05-analysis","feasibility"); OUT=os.path.join(HERE,"mechanism_explore"); os.makedirs(OUT,exist_ok=True)
 spec=importlib.util.spec_from_file_location("pm",os.path.join(FEAS,"04_pilot_generic.py")); pm=importlib.util.module_from_spec(spec); spec.loader.exec_module(pm)
-BATCHES=[("1UBQ","coil",os.path.join(FEAS,"out_causal_torsion","coil")),("1UBQ","helix",os.path.join(FEAS,"out_causal_torsion","helix"))]
+BATCHES=[("1UBQ","coil",os.path.join(FEAS,"out_causal_torsion","coil")),("1UBQ","helix_local",os.path.join(FEAS,"out_causal_torsion","helix_local"))]
 BNAMES=["alphaR","beta","PPII","alphaL","other"]
 def basin(phi,psi):
  p=np.degrees(phi); s=np.degrees(psi); out=np.full(len(p),4,dtype=int)

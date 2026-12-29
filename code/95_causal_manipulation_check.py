@@ -10,7 +10,7 @@ def cmean(a):
  z=np.exp(1j*a); return float(np.abs(z.mean()))
 mod,_,_=pm.build(os.path.join(ROOT,"04-data","raw","pdb","panel","1UBQ.pdb"),"A",0.9,0.15); tf=md.Topology.from_openmm(mod.topology); sel=tf.select("protein"); NP=len(sel); top=tf.subset(sel); del mod; n=len(list(top.residues)); ai={a:top.select(f"name {a}") for a in ["N","CA","C"]}; phi_idx=[[ai["C"][i-1],ai["N"][i],ai["CA"][i],ai["C"][i]] for i in range(1,n-1)]; psi_idx=[[ai["N"][i],ai["CA"][i],ai["C"][i],ai["N"][i+1]] for i in range(0,n-1)]
 rows=[]
-for cond in ["coil","helix"]:
+for cond in ["coil","helix_local","helix_remote"]:
  for d in sorted(glob.glob(os.path.join(FEAS,"out_causal_torsion",cond,"*_seed*"))):
   if not os.path.exists(os.path.join(d,"done.json")): continue
   arm,seed=os.path.basename(d).rsplit("_seed",1)
@@ -26,3 +26,4 @@ for cond in ["coil","helix"]:
    return float(np.mean(vals))
   rows.append(dict(condition=cond,arm=arm,seed=int(seed),target_coil_Rbase=stats(COIL,0,100),target_helix_Rbase=stats(HELIX,0,100),global_Rbase=stats(list(range(1,m+1)),0,100),target_coil_Rlate=stats(COIL,300,425),target_helix_Rlate=stats(HELIX,300,425),global_Rlate=stats(list(range(1,m+1)),300,425))); print(cond,arm,seed,"done",flush=True)
 df=pd.DataFrame(rows); df.to_csv(os.path.join(OUT,"causal_manipulation_check_R.csv"),index=False); print(df.groupby(["condition","arm"])[["target_coil_Rbase","target_helix_Rbase","global_Rbase","target_coil_Rlate","target_helix_Rlate"]].agg(["mean","std"]).round(4).to_string())
+
