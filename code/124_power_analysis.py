@@ -15,7 +15,7 @@ for d in [.2,.3,.4,.5,.6,.8,1.0,1.5,2.0]:
     n=3
     while n<3000 and power(d,n)<.80: n+=1
     print(f'd={d}: n/group80%={n}')
-obs=[('local_primary_allstage',-.395,.979,1.329),('remote_allstage',-2.107,.447,1.545),('remote_recovery_coil_vs_helix',-2.116,3.439,1.689)]
+obs=[('local_primary_allstage',-.395,.979,1.329),('remote_allstage',-2.107,.447,1.545),('remote_recovery_coil_vs_helix',-2.116,.6215,1.689),('local_recovery_coil_vs_helix',-1.606,3.439,1.565)]
 for name,dd,s1,s2 in obs:
     sp=np.sqrt((s1*s1+s2*s2)/2); d=dd/sp; n=3
     while n<5000 and power(abs(d),n)<.80: n+=1
