@@ -101,3 +101,49 @@ for k,(plat,off,col,mk) in enumerate([("local",-width/2,COL["local"],"v"),("remo
 ax.axvline(0,color="#555555",lw=.8,ls="--"); ax.set_yticks(ypos); ax.set_yticklabels([m[1] for m in modes],fontsize=7.3); ax.invert_yaxis(); ax.set_xlabel(r"paired heat$-$sham late_norm_split (mean ± SD)"); ax.set_title("Exploratory staged controls (n=3)",loc="left",fontweight="bold",pad=8); ax.legend(loc="upper right",frameon=True,facecolor="white",edgecolor="#DDDDDD",framealpha=.9,fontsize=5.9,handlelength=.8); ax.grid(axis="x",lw=.35,alpha=.35); ax.set_axisbelow(True); ax.text(-.14,1.13,"a",transform=ax.transAxes,fontsize=11,fontweight="bold",va="bottom")
 ax=axs[1]; vc=pd.read_csv(os.path.join(C,"exploratory_mining","variance_components_late_norm.csv")); labels={"recovery_coil_all":"Recovery\ncoil\nn=30","recovery_helix_all":"Recovery\nhelix\nn=30","confirm_A_all":"Confirm. A\nn=48","all_paired_non_dose":"All non-dose\nn=91"}; xp=np.arange(len(vc)); bvar=vc["between_var"].values; wvar=vc["within_var"].values; ax.bar(xp,bvar,color=COL["pressure"],width=.58,label="Between cohort×platform×condition"); ax.bar(xp,wvar,bottom=bvar,color="#BDBDBD",width=.58,label="Within group (seed/trajectory)"); ax.set_xticks(xp); ax.set_xticklabels([labels.get(p,p) for p in vc.pool],fontsize=6.4); ax.set_ylabel("Variance component (late_norm_split)"); ax.set_title("Within-group noise dominates",loc="left",fontweight="bold",pad=8); ax.legend(loc="upper right",frameon=True,facecolor="white",edgecolor="#DDDDDD",framealpha=.9,fontsize=5.7); ax.grid(axis="y",lw=.35,alpha=.35); ax.set_axisbelow(True); ax.set_ylim(0,max(bvar+wvar)*1.28); ax.text(-.16,1.13,"b",transform=ax.transAxes,fontsize=11,fontweight="bold",va="bottom")
 save(fig,"Figure4_staged_controls_and_variance")
+
+# ---------- Figure 5 (main-text Fig. 2): positive CHARMM36 directional replication ----------
+cl=pd.read_csv(os.path.join(C,"panel_results","charmm36_1ubq_local_actual.csv")); cr=pd.read_csv(os.path.join(C,"panel_results","charmm36_1ubq_actual.csv"))
+tl=pd.read_csv(os.path.join(C,"mechanism_explore","charmm36_local_torsion_per_trajectory.csv")); tr=pd.read_csv(os.path.join(C,"mechanism_explore","charmm36_torsion_per_trajectory.csv"))
+fig,axs=plt.subplots(2,2,figsize=(7.0,4.55),layout="constrained")
+panels=[(axs[0,0],cl,"late_norm_split","CHARMM36 local: ENSEMBITS residual","a"),(axs[0,1],cr,"late_norm_split","CHARMM36 remote: ENSEMBITS residual","b"),(axs[1,0],tl,"mean_JS","CHARMM36 local: torsion JS","c"),(axs[1,1],tr,"mean_JS","CHARMM36 remote: torsion JS","d")]
+for ax,df,col,title,letter in panels:
+    groups=[(a,df.loc[df.arm==a,col].values) for a in ["heat","pressure","sham"]]
+    point_strip(ax,groups,[COL["heat"],COL["pressure"],COL["sham"]],title=title,seed={"a":11,"b":12,"c":13,"d":14}[letter],ylabel=("late_norm_split (descriptor units)" if col=="late_norm_split" else "torsion JS divergence"))
+    lo=min(v.min() for _,v in groups); hi=max(v.max() for _,v in groups); pad=max(.018,(hi-lo)*.3) if col=="mean_JS" else max(.45,(hi-lo)*.28); ax.set_ylim(lo-pad*.45,hi+pad*1.25)
+    note=("n=3/arm; all 3 heat > all 3 pressure\nlocal exact two-sided p=.10" if letter=="a" else "n=3/arm; heat values highest\nmean ± SD across seeds")
+    ax.text(.03,.96,note,transform=ax.transAxes,va="top",ha="left",fontsize=6.5,bbox=dict(boxstyle="round,pad=.22",fc="white",ec="#CCCCCC",lw=.45,alpha=.92)); ax.set_xlabel("Perturbation arm"); ax.text(-.24,1.06,letter,transform=ax.transAxes,fontsize=11,fontweight="bold",va="bottom")
+save(fig,"Figure5_CHARMM36_positive_replication")
+
+# ---------- Figure 6 (main-text Fig. 3): energy / temperature / density audit ----------
+et=pd.read_csv(os.path.join(C,"stats_results","energy_temperature_audit_1ubq_timecourse.csv")); et=et[et.condition=="standard_local"].copy()
+# baseline-relative PE and density per trajectory
+base=et[et.stage=="baseline"].groupby(["arm","seed"])[["PE_kJ_mol","density_g_mL"]].mean().rename(columns={"PE_kJ_mol":"PE0","density_g_mL":"rho0"}).reset_index(); et=et.merge(base,on=["arm","seed"],how="left"); et["dPE"]=(et.PE_kJ_mol-et.PE0)/1000.0; et["drho"]=et.density_g_mL-et.rho0
+fig,axs=plt.subplots(1,3,figsize=(7.5,2.75),layout="constrained")
+for ax in axs:
+    ax.axvspan(0,200,color="#F2F2F2",zorder=0); ax.axvspan(200,350,color="#FDE2D2",zorder=0); ax.axvspan(350,850,color="#E5F0FA",zorder=0)
+    ax.axvline(200,color="#888888",lw=.6,ls=":",zorder=1); ax.axvline(350,color="#888888",lw=.6,ls=":",zorder=1)
+def time_curves(ax,col,ylabel,title,letter):
+    for arm in ["heat","pressure","sham"]:
+        x=et[et.arm==arm]; g=x.groupby("time_total_ps")[col].agg(["mean","std"]).reset_index(); xs=g.time_total_ps.values; ys=g["mean"].values; sd=g["std"].values
+        ax.plot(xs,ys,color=COL[arm],lw=1.25,label=arm); ax.fill_between(xs,ys-sd,ys+sd,color=COL[arm],alpha=.16,lw=0)
+    ax.set_xlim(0,850); ax.set_xlabel("Total simulation time (ps)"); ax.set_ylabel(ylabel); ax.set_title(title,loc="left",fontweight="bold",pad=7); ax.grid(axis="y",lw=.3,alpha=.3); ax.set_axisbelow(True); ax.text(-.17,1.10,letter,transform=ax.transAxes,fontsize=11,fontweight="bold",va="bottom")
+    ax.text(78,ax.get_ylim()[1],"baseline",ha="center",va="top",fontsize=5.3,color="#555555"); ax.text(275,ax.get_ylim()[1],"perturb",ha="center",va="top",fontsize=5.3,color="#8A4A1A"); ax.text(625,ax.get_ylim()[1],"recovery",ha="center",va="top",fontsize=5.3,color="#32628A")
+time_curves(axs[0],"T_K","Temperature (K)","Total-system temperature","a"); axs[0].set_ylim(295,390)
+time_curves(axs[1],"dPE","Δ potential energy (10$^3$ kJ/mol)","Potential energy from baseline","b"); axs[1].axhline(0,color="#555555",lw=.6)
+time_curves(axs[2],"drho","Δ density (g/mL)","Density from baseline","c"); axs[2].axhline(0,color="#555555",lw=.6)
+axs[0].legend(loc="center right",frameon=False,fontsize=6.2,handlelength=1.0)
+fig.text(.5,-.02,"Mean ± SD across n=4 seeds per arm (local 1UBQ; total-system state logs).",ha="center",fontsize=6.4,color="#444444")
+save(fig,"Figure6_energy_audit_timecourse")
+
+# ---------- Figure 7 (main-text Fig. 4): CHARMM36 trajectory-level torsion-ENSEMBITS coupling ----------
+fig,axs=plt.subplots(1,2,figsize=(6.6,2.8),layout="constrained")
+for ax,(ensf,torf,label,letter) in zip(axs,[("charmm36_1ubq_local_actual.csv","charmm36_local_torsion_per_trajectory.csv","CHARMM36 local",'a'),("charmm36_1ubq_actual.csv","charmm36_torsion_per_trajectory.csv","CHARMM36 remote",'b')]):
+    e=pd.read_csv(os.path.join(C,"panel_results",ensf)); t=pd.read_csv(os.path.join(C,"mechanism_explore",torf)); z=e.merge(t,on=["arm","seed"],suffixes=("_ens","_tor"))
+    for arm in ["heat","pressure","sham"]:
+        q=z[z.arm==arm]; ax.scatter(q.late_norm_split,q.mean_JS,s=42,color=COL[arm],edgecolor="white",linewidth=.6,alpha=.9,label=arm,zorder=3)
+    sl,ic=np.polyfit(z.late_norm_split,z.mean_JS,1); xx=np.linspace(z.late_norm_split.min(),z.late_norm_split.max(),40); ax.plot(xx,sl*xx+ic,color="black",lw=1.1,zorder=2)
+    r,p=stats.pearsonr(z.late_norm_split,z.mean_JS); ax.text(.03,.96,f"n=9 (3/arm)\nPearson $r$={r:.3f}\n$p$={p:.4f}",transform=ax.transAxes,va="top",fontsize=6.5,bbox=dict(boxstyle="round,pad=.22",fc="white",ec="#CCCCCC",lw=.45,alpha=.93))
+    ax.set_xlabel("late_norm_split (descriptor units)"); ax.set_ylabel("torsion mean JS divergence"); ax.set_title(label,loc="left",fontweight="bold",pad=7); ax.grid(lw=.3,alpha=.3); ax.set_axisbelow(True); ax.text(-.17,1.09,letter,transform=ax.transAxes,fontsize=11,fontweight="bold",va="bottom")
+axs[0].legend(loc="lower right",frameon=False,fontsize=6.2,handletextpad=.25)
+save(fig,"Figure7_CHARMM36_torsion_residual_coupling")
