@@ -1,0 +1,11 @@
+,,,late_norm_split,late_norm_split,late_norm_split,late_norm_shared,late_norm_shared,late_norm_shared,retention_split,retention_split,retention_split
+,,,mean,std,count,mean,std,count,mean,std,count
+platform,condition,arm,,,,,,,,,
+local,recovery_coil,heat,11.2677,1.0105,6,10.4749,0.8099,6,0.2632,0.1673,6
+local,recovery_coil,sham,10.83,1.356,6,10.4888,1.2679,6,0.2051,0.0861,6
+local,recovery_helix,heat,10.7819,1.2696,6,9.9042,1.323,6,0.2857,0.1716,6
+local,recovery_helix,sham,8.844,1.3973,6,8.1613,1.1259,6,0.0816,0.083,6
+remote,recovery_coil,heat,11.6298,0.9386,18,10.9708,0.9672,18,0.3437,0.1316,18
+remote,recovery_coil,sham,10.2518,1.253,18,9.4571,1.3516,18,0.052,0.1616,18
+remote,recovery_helix,heat,10.1687,0.9576,18,9.4153,0.8242,18,0.3421,0.1273,18
+remote,recovery_helix,sham,9.8836,1.4788,18,9.0851,1.5695,18,0.0925,0.1127,18
