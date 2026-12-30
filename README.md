@@ -1,6 +1,6 @@
 # Molecular recovery debt → heat-induced reversible folded-state torsional redistribution
 
-**Public research snapshot — updated 2026-12-30 ~01:25 Asia/Shanghai (UTC+8). Not peer reviewed. Computational study only; no experimental validation.**
+**Public research snapshot — updated 2026-12-30 20:15 Asia/Shanghai (UTC+8). Not peer reviewed. Computational study only; no experimental validation.**
 
 > **FINAL CONFIRMATION A RESULT (2026-12-30 20:15):** [`CONFIRM_A_FINAL_RESULT.md`](CONFIRM_A_FINAL_RESULT.md) (also `results/`). User-authorized recovery-only coil vs helix, n=24 paired seeds (remote18+local6), fixed protocol: primary late_norm_split paired heat−sham ΔΔ=coil−helix **+0.4447 opposite prediction<0**, SD2.4269, exact sign-flip two-sided **p=.3775**, bootstrap95%CI−0.4971,+1.3969, d=.183; remote18 +1.0929 (p=.0443 nominal opposite), local6 −1.5002 (p=.1875) − cohort signs opposite; secondaries late_shared/R/torsion all null. **Exploratory n3 coil<helix direction did not replicate; H1/H2 coil-recovery causal hypothesis not supported.** No p-hacking/extra seeds; interim n13 peek at user request disclosed and not used for decisions. Full n24 report is definitive for this run. See `CONFIRM_A_FINAL_RESULT.md`, `BOUNDED_STORY_AND_CLAIMS.md`, `LOCAL_NONTARGET_REGION_RESULT.md`; robust phenotype/quench/CHARMM direction/readout dissociation remain bounded positives; negative confirmation is publishable as a specialist study.
 
