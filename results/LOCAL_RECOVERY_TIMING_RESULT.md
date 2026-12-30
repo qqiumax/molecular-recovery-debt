@@ -32,3 +32,14 @@ recovery_helix heat−sham: shift+.0385,+.0875,+.0153 → mean+.0471 (all3+); JS
 - **Both platforms show the same direction/pattern:** recovery-only coil mean amplitude/torsion heat−sham excess≈0 while recovery-only helix preserves amplitude (+1.61 local/+2.05 remote), R (.414/.409), and positive torsion JS/TV. ΔΔ coil−helix: local−1.606 vs remote−2.116; R pattern also nearly identical (helix>coil by~.17 local/.23 remote). This is the strongest cross-platform H2 timing-specificity support so far.
 - **But statistical strength weak:** local exact two-sided p=.70 (coil SD3.44; n3), remote p=.20; n3; exploratory posthoc after all-stage primary; multiple timing contrasts; absolute values differ by platform/mode. Group means converge despite individual trajectories/seed signs differing strongly → suggests real distribution-level timing effect with high per-trajectory variance, not deterministic single-trajectory effect; requires much larger preregistered n (power doc: observed remote timing d~.78→~27 pairs/arm for80%; local variance implies ≥~20–30/arm or more) and platform-blocked/hierarchical analysis.
 - Local perturb-only coil (running next ~10:05) and non-target (~12:05) remain; on remote perturb-only retained torsion positive (+.028/+ .028/+ .022) and non-target positive; if local perturb/nontarget also preserve response while local recovery-only coil≈0 and helix positive, timing+region specificity pattern replicates on primary platform. Do not announce causal H2 established; state strongest exploratory cross-platform support with n3/underpowered and pending controls.
+
+## Exact local recovery-only interaction tests (computed08:20; n3vs3, exploratory; no multiplicity adjustment)
+| endpoint | coil mean heat−sham | helix mean heat−sham | ΔΔ coil−helix | exact two-sided p | observed-direction p |
+|---|---:|---:|---:|---:|---:|
+|late_norm_split|+.0049|+1.6108|−1.606|.70|.35|
+|late_norm_shared|+.2231|+1.9057|−1.683|.40|.20|
+|retention_split|+.2431|+.4137|−.171|.40|.20|
+|torsion mean_shift|−.0144|+.0471|−.0615|.20|.10|
+|torsion mean_JS|−.0039|+.0290|−.0329|.30|.15|
+|torsion mean_basinTV|−.0113|+.0347|−.0460|.20|.10|
+Local torsion interactions are directionally consistent (p=.20–.30 two-sided; none<.05); primary late_norm interaction p=.70 due to huge coil variance (seed1702−3.701). All n3 exploratory/underpowered; no significance claim.
