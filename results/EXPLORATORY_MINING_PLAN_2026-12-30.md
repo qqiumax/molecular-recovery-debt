@@ -1,0 +1,28 @@
+# Exploratory data-mining plan using existing data (written 2026-12-30 20:20 BEFORE mining results; user instruction: “remote不续，先用已有数据挖掘规律”; local pure no-restraint negative control already running on own GPU)
+
+## Status / epistemic label
+- All analyses below are **exploratory / hypothesis-generating**, NOT confirmatory. The primary confirmation A result is final and unchanged: ΔΔ+0.4447,p=.3775 null/opposite; H1/H2 coil-recovery causal hypothesis not supported.
+- Goal: use the unusually large locked trajectory/descriptor base to identify candidate regularities/hypothesis-generating structure, quantify heterogeneity, and decide what (if anything) merits a new independent preregistered study. No p-hacking/claim promotion; any candidate signal requires independent data/preregistration/power.
+- Existing data sources (1UBQ AMBER unless noted): confirm A local24+remote72 trajectories (96); earlier remote staged recovery/perturb/nontarget n3 each (24) and local staged same n3 each (24); earlier local all-stage coil/helix n6 each (24; plus 3 remote exploratory helix marked separately); remote all-stage replication coil/helix n3 each (12); remote dose k100/k600 n3 each (12). Descriptor/torsion CSVs + raw DCDs exist. Additional non-1UBQ/CHARMM/quench/regional tables may be used only as external descriptive context, not pooled silently.
+- Negative control: local `no_restraint` same seeds2101–2106 heat/sham started20:17:26 (12 trajectories, ETA~00:20); will be added to locked tables when complete. Until then, tables explicitly mark missing control; no early outcome comparison of negative control until complete (QC only).
+
+## Mining questions (predefined list before looking at mining outputs)
+M1. **Heterogeneity structure / cohort reproducibility:** How much paired heat−sham variance is within-seed/trajectory noise vs between-cohort/condition/platform? Which conditions/cohorts show consistent sign? Quantify SD/ICC/variance components across all paired 1UBQ data. This explains remote/local/old/new sign reversal beyond single p.
+M2. **Cross-readout coupling:** Across all paired heat−sham differences (seed×condition), what are correlations among ENSEMBITS amplitude (late_norm_split/shared), directionality R, torsion metrics (mean_shift, mean_JS, mean_basinTV, entropy change, fraction metrics), and baseline descriptors? Identify reproducible axes (e.g., amplitude–torsion vs R independence; baseline mobile residues).
+M3. **Time-resolved vector decomposition (confirm A96 and earlier staged):** For each trajectory/window (early0–100, mid100–250, late250–500ps recovery) relative to early perturb vector, compute signed projection, parallel_abs, orthogonal_mean, orth_fraction, R_window, mean_dp_norm; ask whether conditions (coil/helix/perturb/nontarget/heat/sham) differ in amplitude/orthogonality/direction or timing even when primary late_norm null; relate to torsion metrics. This is ENSEMBITS-level, not force/energy decomposition.
+M4. **Baseline/seed predictors of response:** Using sham/baseline-only features (init_norm_split, torsion baseline Rbase/entropy/alphaR/PPII/occupancy, baseline flexibility) test associations with heat−sham response across paired data; use leave-one-cohort-out/LOOCV and permutation/FDR; evaluate predictive gain over simple baseline; no claim without independent validation.
+M5. **Regional/secondary torsion timing structure (if time):** extend time-resolved regional SS torsion (script112 approach) to confirm A cohort; strictly exploratory descriptions of heat−sham and coil/helix contrasts by SS class/time, FDR-aware, no classification/universal law claims.
+M6. **Negative-control contextualization (after completion only):** compare local unrestrained heat−sham vs recovery-only coil/helix within same seeds/platform; does either restraint change heat residual relative to no restraint? Exploratory n6; local only; no remote extension/no renewal per user.
+
+## Methods/statistical discipline
+- Build one master trajectory table and paired-difference table keyed by `cohort,platform,condition,mode,seed,arm`; validate joins/counts and no duplicate keys; keep provenance `source_file`; clearly separate confirm A (locked primary) from exploratory cohorts.
+- Report n, mean/SD/median, CI, both Pearson and Spearman, p values with BH FDR within declared families; effect sizes; permutation tests where appropriate. Use two-sided tests; no exclusion of seeds except documented technical failure (none known in completed tables).
+- For any apparent new pattern, label `exploratory; needs independent replication`; do not call it discovered law/causal mechanism. Negative findings also reported. New hypotheses must specify a prospective test/dataset; no same-data confirmation.
+- Mining runs CPU-only/concurrent with local OpenMM negative control; no new GPU/rental; no remote extension.
+- Outputs: master tables under `confirm/exploratory_mining/`; scripts131 (time decomposition confirm A),132 (unified master + M1/M2/M4),133 (time-decomp analysis) to be versioned; summary `EXPLORATORY_MINING_RESULTS.md` with caveats.
+
+## Initial execution order (simultaneous with local negative control)
+1. Script132 immediate: assemble master CSV (~195 trajectories), paired table (~? pairs), M1 variance/ICC/cohort sign table, M2 cross-readout correlations+FDR, M4 baseline predictor exploratory. Run now (~seconds).
+2. Script131 background CPU: confirm A96 time-resolved vector decomposition; may take tens of minutes; run concurrent.
+3. Script133 analyze time decomposition (M3) when available; then M5/M6 if time.
+4. Do not alter final confirm A primary or claims; append exploratory digest to public repo with clear labels.

@@ -1,0 +1,109 @@
+MASTER descriptor rows 195
+cohort                             platform  condition       
+allstage_helix_remote_exploratory  remote    allstage_helix       3
+allstage_local                     local     allstage_coil       12
+                                             allstage_helix      12
+allstage_n3                        remote    allstage_coil        6
+                                             allstage_helix       6
+confirm_A                          local     recovery_coil       12
+                                             recovery_helix      12
+                                   remote    recovery_coil       36
+                                             recovery_helix      36
+dose                               remote    k100                 6
+                                             k600                 6
+staged_n3                          local     nontarget_region     6
+                                             perturb_coil         6
+                                             recovery_coil        6
+                                             recovery_helix       6
+                                   remote    nontarget_region     6
+                                             perturb_coil         6
+                                             recovery_coil        6
+                                             recovery_helix       6
+
+MASTER torsion rows 192
+cohort          platform  condition       
+allstage_local  local     allstage_coil       12
+                          allstage_helix      12
+allstage_n3     remote    allstage_coil        6
+                          allstage_helix       6
+confirm_A       local     recovery_coil       12
+                          recovery_helix      12
+                remote    recovery_coil       36
+                          recovery_helix      36
+dose            remote    k100                 6
+                          k600                 6
+staged_n3       local     nontarget_region     6
+                          perturb_coil         6
+                          recovery_coil        6
+                          recovery_helix       6
+                remote    nontarget_region     6
+                          perturb_coil         6
+                          recovery_coil        6
+                          recovery_helix       6
+merged descriptor+torsion 195 matched torsion 192
+paired rows 98 complete late_norm pairs 97
+
+M1 heterogeneity late_norm_split:
+                           cohort platform        condition  n   mean    sd  median    min    max
+allstage_helix_remote_exploratory   remote   allstage_helix  1  0.750   NaN   0.750  0.750  0.750
+                   allstage_local    local    allstage_coil  6  1.007 0.979   1.189 -0.324  2.332
+                   allstage_local    local   allstage_helix  6  1.403 1.329   1.428 -0.234  2.974
+                      allstage_n3   remote    allstage_coil  3 -0.441 0.447  -0.349 -0.927 -0.047
+                      allstage_n3   remote   allstage_helix  3  1.666 1.545   1.194  0.412  3.392
+                        confirm_A    local    recovery_coil  6  0.438 2.081   1.053 -3.182  2.592
+                        confirm_A    local   recovery_helix  6  1.938 1.899   1.639 -1.145  4.005
+                        confirm_A   remote    recovery_coil 18  1.378 1.648   1.796 -1.482  4.438
+                        confirm_A   remote   recovery_helix 18  0.285 1.612   0.323 -3.272  2.844
+                             dose   remote             k100  3 -0.038 0.555  -0.358 -0.359  0.602
+                             dose   remote             k600  3  2.063 1.622   2.262  0.351  3.575
+                        staged_n3    local nontarget_region  3  3.336 2.962   3.493  0.299  6.216
+                        staged_n3    local     perturb_coil  3  0.149 0.644   0.070 -0.452  0.828
+                        staged_n3    local    recovery_coil  3  0.005 3.439   0.621 -3.701  3.094
+                        staged_n3    local   recovery_helix  3  1.611 1.565   1.911 -0.082  3.003
+                        staged_n3   remote nontarget_region  3  0.901 2.892  -0.370 -1.138  4.211
+                        staged_n3   remote     perturb_coil  3  0.671 0.929   0.542 -0.187  1.658
+                        staged_n3   remote    recovery_coil  3 -0.069 0.622  -0.367 -0.486  0.645
+                        staged_n3   remote   recovery_helix  3  2.047 1.689   2.862  0.105  3.173
+
+M1 variance pools
+               pool  n_pairs   mean     sd  groups  icc_cohort_condition  between_var  within_var
+  recovery_coil_all       30 0.9079 1.8834       4                0.0000       0.0000      3.5483
+ recovery_helix_all       30 0.9244 1.7765       4                0.1747       0.5926      2.8003
+      confirm_A_all       48 0.9206 1.7786       4                0.0911       0.2963      2.9554
+all_paired_non_dose       91 0.9783 1.7572      17                0.0377       0.1167      2.9823
+
+M2 top paired correlations (|r|>=.3, p<.05):
+                 level                     x                     y  n  pearson_r  pearson_p  spearman_rho  spearman_p  pearson_fdr_bh
+paired_heat_minus_sham  diff_late_norm_split diff_late_norm_shared 97      0.956      0.000         0.943       0.000           0.000
+paired_heat_minus_sham       diff_mean_shift          diff_mean_JS 96      0.850      0.000         0.832       0.000           0.000
+paired_heat_minus_sham          diff_mean_JS     diff_mean_basinTV 96      0.835      0.000         0.790       0.000           0.000
+paired_heat_minus_sham       diff_mean_shift     diff_mean_basinTV 96      0.805      0.000         0.757       0.000           0.000
+paired_heat_minus_sham diff_late_norm_shared          diff_mean_JS 96      0.733      0.000         0.687       0.000           0.000
+paired_heat_minus_sham  diff_late_norm_split          diff_mean_JS 96      0.686      0.000         0.621       0.000           0.000
+paired_heat_minus_sham diff_late_norm_shared       diff_mean_shift 96      0.595      0.000         0.541       0.000           0.000
+paired_heat_minus_sham diff_late_norm_shared     diff_mean_basinTV 96      0.589      0.000         0.524       0.000           0.000
+paired_heat_minus_sham  diff_late_norm_split       diff_mean_shift 96      0.550      0.000         0.482       0.000           0.000
+paired_heat_minus_sham  diff_late_norm_split     diff_mean_basinTV 96      0.543      0.000         0.460       0.000           0.000
+paired_heat_minus_sham diff_late_norm_shared  diff_retention_split 97      0.429      0.000         0.380       0.000           0.000
+paired_heat_minus_sham    diff_delta_entropy            diff_Rbase 96      0.395      0.000         0.423       0.000           0.000
+paired_heat_minus_sham       diff_mean_shift            diff_Rlate 96     -0.322      0.001        -0.272       0.007           0.002
+paired_heat_minus_sham  diff_late_norm_split  diff_retention_split 97      0.305      0.002         0.268       0.008           0.003
+paired_heat_minus_sham            diff_Rbase    diff_occ_PPII_base 96      0.304      0.003         0.263       0.010           0.004
+
+M4 baseline predictor correlations (p<.05, n>=8):
+           predictor             response  n  pearson_r  pearson_p  spearman_rho  spearman_p  pearson_fdr_bh
+sham_late_norm_split diff_late_norm_split 97     -0.636      0.000        -0.546       0.000           0.000
+sham_late_norm_split         diff_mean_JS 96     -0.493      0.000        -0.387       0.000           0.000
+sham_late_norm_split    diff_mean_basinTV 96     -0.445      0.000        -0.331       0.001           0.000
+sham_late_norm_split diff_retention_split 97     -0.212      0.037        -0.228       0.025           0.049
+sham_retention_split diff_retention_split 97     -0.713      0.000        -0.730       0.000           0.000
+sham_occ_alphaR_base diff_late_norm_split 96      0.205      0.045         0.221       0.031           0.063
+sham_occ_alphaR_base         diff_mean_JS 96      0.202      0.049         0.269       0.008           0.070
+   sham_mean_basinTV diff_late_norm_split 96     -0.215      0.035        -0.145       0.158           0.046
+   sham_mean_basinTV         diff_mean_JS 96     -0.354      0.000        -0.307       0.002           0.000
+   sham_mean_basinTV    diff_mean_basinTV 96     -0.371      0.000        -0.307       0.002           0.000
+     sham_mean_shift diff_late_norm_split 96     -0.235      0.021        -0.162       0.116           0.027
+     sham_mean_shift         diff_mean_JS 96     -0.386      0.000        -0.327       0.001           0.000
+     sham_mean_shift    diff_mean_basinTV 96     -0.338      0.001        -0.271       0.008           0.001
+
+Outputs written to D:\workspace\research\molecular-recovery-debt\05-analysis\confirm\exploratory_mining

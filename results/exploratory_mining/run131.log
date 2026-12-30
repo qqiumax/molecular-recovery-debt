@@ -1,0 +1,315 @@
+local recovery_coil heat 2101 done 12.127338524397194 4.992 10.527 0.476
+local recovery_coil heat 2102 done 11.292884576468705 3.692 10.401 0.258
+local recovery_coil heat 2103 done 11.720746462712999 4.128 10.593 0.161
+local recovery_coil heat 2104 done 12.110990334473344 4.769 10.66 0.227
+local recovery_coil heat 2105 done 10.90886235755623 4.427 9.56 0.429
+local recovery_coil heat 2106 done 9.445531529801253 2.963 8.793 0.028
+local recovery_coil sham 2101 done 9.538031961049997 2.997 8.803 0.044
+local recovery_coil sham 2102 done 10.472429299163295 3.598 9.408 0.253
+local recovery_coil sham 2103 done 12.395653096319187 4.678 10.911 0.288
+local recovery_coil sham 2104 done 10.325929888135832 4.314 8.866 0.229
+local recovery_coil sham 2105 done 9.623493896418767 2.735 8.929 0.236
+local recovery_coil sham 2106 done 12.627034039104029 4.542 11.467 0.181
+local recovery_helix heat 2101 done 11.203568939166763 5.304 9.28 0.51
+local recovery_helix heat 2102 done 9.092946566051753 3.575 8.141 0.094
+local recovery_helix heat 2103 done 9.886963381870762 2.585 9.331 0.086
+local recovery_helix heat 2104 done 12.415459407546908 5.262 10.569 0.426
+local recovery_helix heat 2105 done 11.888624809667999 4.355 10.672 0.29
+local recovery_helix heat 2106 done 10.203587592708343 3.742 9.101 0.309
+local recovery_helix sham 2101 done 7.283548529304305 2.363 6.601 0.174
+local recovery_helix sham 2102 done 10.23837420613778 3.691 9.241 -0.017
+local recovery_helix sham 2103 done 8.222109254092548 2.129 7.744 0.034
+local recovery_helix sham 2104 done 10.846356005127229 3.077 10.183 0.187
+local recovery_helix sham 2105 done 7.883863871709695 2.216 7.382 0.03
+local recovery_helix sham 2106 done 8.589518529453706 2.591 7.979 0.082
+remote recovery_coil heat 2001 done 10.267490038634923 3.352 9.479 0.16
+remote recovery_coil heat 2002 done 12.19650516259117 4.284 10.92 0.386
+remote recovery_coil heat 2003 done 12.98898909782683 5.232 11.386 0.473
+remote recovery_coil heat 2004 done 9.809443970376199 3.244 8.99 0.155
+remote recovery_coil heat 2005 done 11.096885086316874 3.445 10.304 0.171
+remote recovery_coil heat 2006 done 11.516563857638749 3.658 10.513 0.145
+remote recovery_coil heat 2007 done 11.134279933914138 3.956 10.034 0.335
+remote recovery_coil heat 2008 done 11.705839574997562 4.569 10.421 0.365
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endiannesremote recovery_coil heat 2009 done 11.78901110272868 5.235 9.992 0.453
+remote recovery_coil heat 2010 done 10.571250288353932 4.056 9.222 0.307
+remote recovery_coil heat 2011 done 12.77174350600441 4.826 11.397 0.259
+remote recovery_coil heat 2012 done 11.632231854425696 5.93 9.252 0.483
+remote recovery_coil heat 2013 done 10.39629986777774 4.327 8.725 0.458
+remote recovery_coil heat 2014 done 13.044836449038849 5.744 11.219 0.577
+remote recovery_coil heat 2015 done 12.473803585015043 4.851 11.082 0.372
+remote recovery_coil heat 2016 done 11.91171473027175 3.772 11.005 0.32
+remote recovery_coil heat 2017 done 12.135299424617429 5.13 10.5 0.496
+remote recovery_coil heat 2018 done 11.894328017749173 4.604 10.594 0.272
+remote recovery_coil sham 2001 done 9.609378510191565 2.785 8.962 -0.049
+remote recovery_coil sham 2002 done 7.758345805041831 2.557 7.11 -0.123
+remote recovery_coil sham 2003 done 10.602879388748596 3.21 9.805 -0.144
+remote recovery_coil sham 2004 done 10.379068479942347 2.998 9.691 0.15
+remote recovery_coil sham 2005 done 9.287274753932635 3.073 8.501 0.094
+remote recovery_coil sham 2006 done 9.458035211789854 3.512 8.43 -0.277
+remote recovery_coil sham 2007 done 8.649680433981464 2.75 7.998 0.29
+remote recovery_coil sham 2008 done 12.388482089167738 4.436 11.094 -0.159
+remote recovery_coil sham 2009 done 9.17447810526712 2.949 8.329 -0.117
+remote recovery_coil sham 2010 done 11.47178087578951 3.045 10.756 0.004
+remote recovery_coil sham 2011 done 9.663655805523474 3.983 8.241 0.178
+remote recovery_coil sham 2012 done 11.795080662322261 3.252 10.988 0.146
+remote recovery_coil sham 2013 done 11.87837995143413 4.1 10.681 0.153
+remote recovery_coil sham 2014 done 9.98590679160249 3.159 9.248 0.117
+remote recovery_coil sham 2015 done 10.69222618641179 3.307 9.883 0.256
+remote recovery_coil sham 2016 done 9.532228516139503 3.352 8.631 0.061
+remote recovery_coil sham 2017 done 11.800805760824929 4.472 10.544 0.155
+remote recovery_coil sham 2018 done 10.404330736871206 3.682 9.48 0.202
+remote recovery_helix heat 2001 done 10.61740465228893 4.548 9.131 0.486
+remote recovery_helix heat 2002 done 12.30205744679809 5.151 10.697 0.294
+remote recovery_helix heat 2003 done 8.932809311709766 3.687 7.698 0.291
+remote recovery_helix heat 2004 done 9.922572668431396 4.192 8.573 0.178
+remote recovery_helix heat 2005 done 10.641809235802755 3.576 9.645 0.153
+s
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcremote recovery_helix heat 2006 done 10.74792911797956 4.457 9.303 0.397
+remote recovery_helix heat 2007 done 8.790809623595171 3.762 7.595 0.377
+remote recovery_helix heat 2008 done 10.933502651662138 4.372 9.493 0.217
+remote recovery_helix heat 2009 done 9.370367704446764 4.978 7.404 0.491
+remote recovery_helix heat 2010 done 11.531381794072365 4.872 9.97 0.501
+remote recovery_helix heat 2011 done 9.572814108097486 3.802 8.405 0.22
+remote recovery_helix heat 2012 done 9.846962032268365 3.555 8.853 0.402
+remote recovery_helix heat 2013 done 9.476196245796373 3.823 8.271 0.436
+remote recovery_helix heat 2014 done 10.45038284497474 3.77 9.442 0.106
+remote recovery_helix heat 2015 done 9.466211874178581 3.351 8.517 0.375
+remote recovery_helix heat 2016 done 11.272095494464864 5.461 9.216 0.529
+remote recovery_helix heat 2017 done 9.964995592179543 3.991 8.762 0.375
+remote recovery_helix heat 2018 done 9.198197309211594 3.256 8.317 0.33
+remote recovery_helix sham 2001 done 9.59863609554165 2.844 8.878 -0.022
+remote recovery_helix sham 2002 done 9.458245309699448 3.156 8.634 0.276
+remote recovery_helix sham 2003 done 7.86025326973922 3.133 6.864 0.064
+remote recovery_helix sham 2004 done 8.793181732614311 2.5 8.188 -0.051
+remote recovery_helix sham 2005 done 8.212955432679948 3.239 7.195 0.067
+remote recovery_helix sham 2006 done 10.34066883444957 3.366 9.501 -0.039
+remote recovery_helix sham 2007 done 7.56635034243138 3.025 6.6 0.054
+remote recovery_helix sham 2008 done 10.69473528443806 3.301 9.879 0.107
+remote recovery_helix sham 2009 done 9.54971694849075 3.212 8.606 -0.09
+remote recovery_helix sham 2010 done 11.580349354059095 4.359 10.371 0.052
+remote recovery_helix sham 2011 done 10.01223241998466 3.199 9.155 0.126
+remote recovery_helix sham 2012 done 10.714378339283398 4.37 9.311 0.196
+remote recovery_helix sham 2013 done 9.57618095256027 2.867 8.915 0.043
+remote recovery_helix sham 2014 done 10.583890604260462 5.792 8.309 0.201
+remote recovery_helix sham 2015 done 12.738613369064039 4.026 11.743 0.07
+remote recovery_helix sham 2016 done 10.412739272400353 3.834 9.183 0.29
+remote recovery_helix sham 2017 done 7.8936687008429525 2.2 7.341 0.064
+remote recovery_helix sham 2018 done 12.318644093374877 4.145 11.246 0.257
+                                                late_norm_mean  parallel_abs_mean  orthogonal_mean  orthogonal_fraction  R_window
+platform condition      arm  window                                                                                              
+local    recovery_coil  heat early_rec0_100ps          11.7245             4.7161          10.2025               0.8735    0.3656
+                             late_rec250_500ps         11.2677             4.1618          10.0891               0.8967    0.2631
+                             mid_rec100_250ps          11.7529             4.5355          10.3846               0.8846    0.3109
+                        sham early_rec0_100ps          10.6477             3.7636           9.5877               0.9006    0.2385
+                             late_rec250_500ps         10.8304             3.8109           9.7309               0.8994    0.2050
+                             mid_rec100_250ps          10.5949             3.6521           9.5684               0.9035    0.1878
+         recovery_helix heat early_rec0_100ps          11.5138             4.6112           9.9476               0.8632    0.3572
+                             late_rec250_500ps         10.7819             4.1370           9.5157               0.8847    0.2858
+                             mid_rec100_250ps          11.4009             4.5505           9.9310               0.8726    0.3463
+                        sham early_rec0_100ps           8.8645             3.1854           7.9251               0.8942    0.2320
+                             late_rec250_500ps          8.8440             2.6779           8.1883               0.9258    0.0816
+                             mid_rec100_250ps           8.7975             2.8644           8.0541               0.9156    0.1615
+remote   recovery_coil  heat early_rec0_100ps          11.8151             4.9070          10.2138               0.8666    0.4297
+                             late_rec250_500ps         11.6298             4.4563          10.2797               0.8844    0.3437
+                             mid_rec100_250ps          11.5775             4.5997          10.1371               0.8773    0.3668
+                        sham early_rec0_100ps          10.0339             3.5747           8.9659               0.8944    0.1759
+                             late_rec250_500ps         10.2518             3.3677           9.3540               0.9124    0.0520
+                             mid_rec100_250ps          10.1977             3.4868           9.2154               0.9035    0.1202
+         recovery_helix heat early_rec0_100ps          10.7551             4.7040           9.1548               0.8526    0.4098
+                             late_rec250_500ps         10.1688             4.1445           8.8495               0.8705    0.3421
+                             mid_rec100_250ps          10.3305             4.3451           8.8883               0.8618    0.3739
+                        sham early_rec0_100ps           9.3850             3.6022           8.2786               0.8833    0.1965
+                             late_rec250_500ps          9.8836             3.4760           8.8845               0.8987    0.0925
+                             mid_rec100_250ps           9.7535             3.4795           8.7553               0.8981    0.1438
+saved 288
+dplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
