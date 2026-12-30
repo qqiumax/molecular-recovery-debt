@@ -1,0 +1,38 @@
+descriptor rows 96 {('local', 'recovery_coil', 'heat'): 6, ('local', 'recovery_coil', 'sham'): 6, ('local', 'recovery_helix', 'heat'): 6, ('local', 'recovery_helix', 'sham'): 6, ('remote', 'recovery_coil', 'heat'): 18, ('remote', 'recovery_coil', 'sham'): 18, ('remote', 'recovery_helix', 'heat'): 18, ('remote', 'recovery_helix', 'sham'): 18}
+
+DESCRIPTOR RESULTS
+        endpoint subset  n  coil_heat_minus_sham_mean  helix_heat_minus_sham_mean  delta_delta_coil_minus_helix   sd_D  ci95_bootstrap_low  ci95_bootstrap_high  exact_signflip_two_sided_p  exact_signflip_observed_direction_p  standardized_d
+ late_norm_split    all 24                     1.1430                      0.6983                        0.4447 2.4269             -0.4971               1.3969                      0.3775                               0.8113          0.1832
+ late_norm_split remote 18                     1.3781                      0.2851                        1.0929 2.1305              0.1435               2.0569                      0.0443                               0.9779          0.5130
+ late_norm_split  local  6                     0.4377                      1.9379                       -1.5002 2.3681             -3.2050               0.2845                      0.1875                               0.0938         -0.6335
+late_norm_shared    all 24                     1.1318                      0.6834                        0.4484 2.4411             -0.4924               1.4038                      0.3759                               0.8120          0.1837
+late_norm_shared remote 18                     1.5137                      0.3302                        1.1835 2.1797              0.2251               2.1481                      0.0348                               0.9826          0.5430
+late_norm_shared  local  6                    -0.0139                      1.7429                       -1.7568 1.8645             -3.1340              -0.3301                      0.0625                               0.0312         -0.9422
+ retention_split    all 24                     0.2333                      0.2382                       -0.0049 0.2494             -0.0985               0.0967                      0.9235                               0.4617         -0.0198
+ retention_split remote 18                     0.2917                      0.2496                        0.0421 0.2589             -0.0689               0.1620                      0.5004                               0.7498          0.1625
+ retention_split  local  6                     0.0581                      0.2041                       -0.1460 0.1618             -0.2647              -0.0258                      0.0938                               0.0469         -0.9023
+
+TORSION RESULTS
+    endpoint subset  n  coil_heat_minus_sham_mean  helix_heat_minus_sham_mean  delta_delta_coil_minus_helix   sd_D  ci95_bootstrap_low  ci95_bootstrap_high  exact_signflip_two_sided_p  standardized_d
+  mean_shift    all 24                     0.0111                      0.0107                        0.0004 0.0399             -0.0151               0.0158                      0.9626          0.0096
+  mean_shift remote 18                     0.0117                      0.0088                        0.0028 0.0443             -0.0168               0.0224                      0.7861          0.0641
+  mean_shift  local  6                     0.0094                      0.0164                       -0.0070 0.0234             -0.0222               0.0115                      0.5312         -0.2994
+     mean_JS    all 24                     0.0103                      0.0093                        0.0011 0.0316             -0.0108               0.0137                      0.8699          0.0338
+     mean_JS remote 18                     0.0127                      0.0068                        0.0059 0.0336             -0.0088               0.0214                      0.4677          0.1747
+     mean_JS  local  6                     0.0032                      0.0165                       -0.0134 0.0202             -0.0281               0.0019                      0.1562         -0.6610
+mean_basinTV    all 24                     0.0103                      0.0090                        0.0013 0.0441             -0.0153               0.0191                      0.8835          0.0303
+mean_basinTV remote 18                     0.0138                      0.0071                        0.0067 0.0479             -0.0146               0.0287                      0.5607          0.1396
+mean_basinTV  local  6                    -0.0002                      0.0145                       -0.0147 0.0270             -0.0347               0.0046                      0.2812         -0.5457
+
+ARM MEANS
+                             late_norm_split              late_norm_shared              retention_split             
+                                        mean    std count             mean    std count            mean    std count
+platform condition      arm                                                                                         
+local    recovery_coil  heat          11.268  1.010     6           10.475  0.810     6           0.263  0.167     6
+                        sham          10.830  1.356     6           10.489  1.268     6           0.205  0.086     6
+         recovery_helix heat          10.782  1.270     6            9.904  1.323     6           0.286  0.172     6
+                        sham           8.844  1.397     6            8.161  1.126     6           0.082  0.083     6
+remote   recovery_coil  heat          11.630  0.939    18           10.971  0.967    18           0.344  0.132    18
+                        sham          10.252  1.253    18            9.457  1.352    18           0.052  0.162    18
+         recovery_helix heat          10.169  0.958    18            9.415  0.824    18           0.342  0.127    18
+                        sham           9.884  1.479    18            9.085  1.570    18           0.092  0.113    18

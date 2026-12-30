@@ -1,20 +1,21 @@
 cff-version: 1.2.0
-message: "Preliminary research snapshot; not peer reviewed. Please cite this repository/commit or the eventual bioRxiv preprint."
+message: "Preliminary computational research snapshot; not peer reviewed. Cite this repository and the specific curated snapshot commit; no journal/preprint citation exists yet."
 type: software
-title: "Molecular recovery debt: directional structural residuals and tokenizer readout (preliminary snapshot)"
-version: 0.1.0
-date-released: 2026-12-27
+title: "Molecular recovery debt: a bounded heat-residual phenotype and a negative coil-restraint confirmation (computational snapshot)"
+version: 0.2.0
+date-released: 2026-12-30
 authors:
   - family-names: Qiu
     given-names: Max
     email: maxqqqq@hotmail.com
 license: MIT
-repository-artifact: "https://github.com/"
+repository-code: "https://github.com/qqiumax/molecular-recovery-debt"
 keywords:
   - protein dynamics
   - molecular dynamics
-  - structure tokenization
   - ENSEMBITS
-  - Foldseek 3Di
-  - recovery hysteresis
-  - directional residual
+  - conformational residual
+  - Ramachandran substates
+  - torsion restraint
+  - negative confirmation
+abstract: "Computational MD snapshot in 4AKE and 1UBQ. Evidence is graded in EVIDENCE_LEDGER.md. Confirmation A (24 paired seeds, 96 trajectories) did not support the predicted coil-recovery suppression of heat-induced late residual: delta-delta +0.4447, exact two-sided p=.3775. Earlier tokenizer-memory and 1PGB 420 K threshold claims were not supported. Raw trajectories are not in this repository."
