@@ -11,6 +11,7 @@
 
 | File | What it is |
 |---|---|
+| [`preprint/manuscript.pdf`](preprint/manuscript.pdf) | **Completed preprint draft** (21 pages, LaTeX source in `preprint/manuscript.tex`, four publication-style figures, author-voice plain layout matching previous manuscripts; not yet submitted) |
 | [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md) | **Single current claim ledger** — exact numbers, what is supported/withdrawn/exploratory, and canonical evidence paths |
 | [`CONFIRM_A_FINAL_RESULT.md`](CONFIRM_A_FINAL_RESULT.md) | Final report of the decisive confirmation, including QC, all endpoints, interpretation and n=13 look disclosure |
 | [`BOUNDED_STORY_AND_CLAIMS.md`](BOUNDED_STORY_AND_CLAIMS.md) | Final bounded synthesis/H1–H2 boundary; its title's “draft/pending” is an earlier header, the final 20:15 addendum is authoritative |
@@ -27,6 +28,7 @@
 ├─ CONFIRM_A_FINAL_RESULT.md
 ├─ BOUNDED_STORY_AND_CLAIMS.md
 ├─ HYPOTHESIS_TO_CONCLUSION.md
+├─ preprint/                              ← completed manuscript: manuscript.pdf, manuscript.tex, refs.bib, figures/, make_figures.py, README_PREPRINT.md
 ├─ CITATION.cff / LICENSE
 ├─ evidence/                              ← curated current evidence, stored outputs copied from private authoritative files
 │  ├─ confirmation_A/                     ← n=24 frozen protocol, per-trajectory descriptors/torsion, primary/secondary stats, QC

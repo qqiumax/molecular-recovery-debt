@@ -1,0 +1,381 @@
+% =====================================================================
+% Preprint -- robust late thermal conformational residual and a negative
+% coil-torsion causal confirmation in small proteins.
+% Plain author-voice layout aligned with the final InhA and cysteine preprints.
+% Date: 30 December 2026. Main text includes post hoc exploratory analyses.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{placeins}
+\AtBeginEnvironment{thebibliography}{\raggedright}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setstretch{1.06}
+\setlength{\emergencystretch}{2em}
+\newcommand{\dlt}{\ensuremath{\Delta\Delta}}
+\newcommand{\lat}{\texttt{late\_norm\_split}}
+\newcommand{\Rsplit}{\texttt{R\_split}}
+\newcommand{\CA}{\ensuremath{\mathrm{C}_\alpha}}
+\hypersetup{hidelinks}
+
+\title{\bfseries A robust late conformational residual after transient heat in
+small proteins without support for a targeted coil-torsion causal mechanism}
+\author{Zichun Qiu\\
+Shanghai Starriver Bilingual School\\
+\small Correspondence. \href{mailto:maxqqqq@hotmail.com}{maxqqqq@hotmail.com}\\
+\small ORCID \href{https://orcid.org/0009-0006-9571-9641}{0009-0006-9571-9641}}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A short heat pulse can leave a protein in a different conformational state. It is hard to tell a real late residual from ordinary fluctuation, global unfolding, lingering bulk heat or small-sample noise. It is also unclear whether backbone torsion in flexible regions keeps that residual alive. We ran explicit-solvent molecular dynamics with a short heat, pressure or sham pulse in two small proteins, 4AKE and 1UBQ. We used OpenMM \citep{eastman2017}, AMBER14SB with TIP3P-FB water \citep{maier2015,wang2014}, and a direction-independent late local-geometry magnitude from the continuous ENSEMBITS descriptor \citep{shi2026}, called \lat.
+
+Heat left a higher late residual than pressure or sham in validation cohorts of both proteins. In 4AKE validation ($n=8$ per arm), heat gave 10.276, pressure gave 8.334 and sham gave 8.558. The AUC was .969 and the exact two-sided $p$ was .000622. In combined 1UBQ ($n=8$ per arm), heat gave $11.685\pm1.092$, pressure gave $9.653\pm.795$ and sham gave $9.251\pm.917$. The AUC was .984, with exact $p=.000466$ against pressure and .000155 against sham. Adjustment for initial displacement left both heat effects positive. Total SASA and DSSP fractions showed no global unfolding. A matched strong quench ($n=3$ per arm) made early recovery temperature almost the same in all arms, at 301.59, 301.55 and 301.60~K. The heat residual stayed high at $11.277\pm1.095$, against $8.883\pm.648$ and $8.201\pm.494$. CHARMM36 gave the same direction as AMBER for ENSEMBITS and torsion, but not for \CA{} RMSD. Heat deposited far more energy than the tested pressure pulse. Mild heat at energy similar to pressure gave no large residual, so energy and severity remain a confound.
+
+We then tested the coil mechanism directly. The prespecified all-stage test restrained coil or helix backbones with matched total stiffness. In the local experiment ($n=6$ paired seeds per condition), the coil-minus-helix heat--sham interaction was $-0.395$ (exact $p=.561$). The same test in 4AKE reversed direction at $+0.555$. Exploratory $n=3$ staged controls suggested that recovery stage and region mattered. Local perturb-only coil also lowered the torsion excess, so the timing story did not hold together. A protocol frozen before outcomes tested recovery-only coil against recovery-only helix on 24 new paired seeds, 18 remote and 6 local. The primary interaction was $+0.4447$, opposite the predicted negative direction. The SD was 2.4269, the exact sign-flip $p$ was .3775, the bootstrap 95\% CI was $-0.4971$ to $+1.3969$, and $d=.183$. Remote alone gave $+1.0929$ (nominal opposite $p=.0443$). Local alone gave $-1.5002$ ($p=.1875$). All secondary torsion and retention endpoints were null. The exploratory coil recovery signal did not replicate.
+
+We also mined existing 1UBQ AMBER data as an explicitly post hoc exercise. The table held 195 trajectories, including 96 paired torsion-complete records. Seed and trajectory noise dominated variance, with crude ICC from about 0 to .18. Paired changes in ENSEMBITS amplitude and torsion mixing moved together ($r=.686$, PCA first component 44.5\%), mostly in the orthogonal residual component. Baseline correlations with change scores were mostly mathematical coupling. ENSEMBITS, torsion, \CA{} displacement and directionality report partly separate axes. Heat leaves a reproducible late residual in this short setting. The coil-recovery mechanism is not supported. The next study needs fixed-$n$, adequately powered, preregistered multi-readout designs.
+\end{abstract}
+
+\noindent\textbf{Keywords:} molecular dynamics; thermal perturbation; protein conformational substates; backbone torsion; conformational residual; ENSEMBITS; negative result; reproducibility
+
+\section{Introduction}
+Proteins are not single structures. They move among many nearly isoenergetic substates on a complex energy landscape \citep{frauenfelder1991}. A short heat pulse is a simple perturbation, but its aftermath is easy to misread. A late change may be a real residual, ordinary equilibrium fluctuation, global unfolding, lingering bulk temperature or noise in a small sample. A second question is causal. If loop torsion and the residual move together, does loop torsion keep the residual alive?
+
+We first asked whether an ensemble tokenizer could read perturbation history. It could not, and we withdrew that claim. We then used ENSEMBITS \citep{shi2026} as a continuous local-geometry instrument, not as a memory test. This paper reports what we found in 4AKE and 1UBQ.
+
+We had four aims. First, we asked whether a late residual survives a short heat pulse relative to pressure and sham, and whether it survives a temperature-matched quench, an energy audit and a second force field. Second, we described the torsional substate changes that travel with it. Third, we tested whether coil torsion causes the heat--sham excess. We restrained coil or helix $\phi/\psi$ angles at matched total stiffness, first in 1UBQ and then in 4AKE. Fourth, we report every exploratory analysis of timing, region and dose, including a fixed-$n$ confirmation and post hoc mining of existing data.
+
+Our main causal hypothesis, H1, was that stiffening coil torsions would lower the heat--sham excess more than stiffening helix torsions at equal total stiffness. A weaker question, H2, asked whether restraint during recovery alone was enough. A regional question asked whether restraining residues outside coil and helix copied the effect. The prespecified all-stage test was weak and failed in 4AKE. We therefore ran staged controls and a fixed-$n$ confirmation. We separate prespecified tests from exploratory ones and report the null and contradictory results as they came out.
+
+\section{Background and prior work}
+\subsection{Where the thermal residual question comes from}
+The idea that proteins occupy many nearly isoenergetic substates is old and well established \citep{frauenfelder1991}. A residual after a short heat pulse is a narrower question. It asks whether the ensemble is still displaced a few hundred picoseconds after the temperature has been returned to baseline. Three ordinary explanations have to be ruled out first. The change may be normal equilibrium fluctuation. It may be global loss of folded structure. It may be leftover kinetic temperature or excess potential energy. In a short explicit-solvent run, heat also deposits far more energy than a moderate pressure pulse. A heat-specific claim therefore has to survive checks for bulk temperature, energy and unfolding.
+
+\subsection{What ENSEMBITS can and cannot tell us}
+ENSEMBITS is a learned tokenizer for protein conformational ensembles \citep{shi2026}. It maps local backbone geometry to a discrete vocabulary and also provides continuous descriptors. Its purpose is to give an alphabet for structural ensembles, not to detect thermal history. We first asked whether token identities remembered a perturbation. That pilot did not generalise and was withdrawn. The continuous descriptor remained useful as a measuring instrument. It tells us how far local backbone geometry has moved from a baseline and how well it keeps the direction of an early perturbation. It is not a free-energy measurement. A high late score does not show that the protein is trapped in a new minimum.
+
+\subsection{Why a correlation with torsion is not enough}
+Backbone torsion is an obvious candidate carrier of a thermal residual. Ramachandran substates are discrete and native-like, and loops are more mobile than helices. A coupling between torsion and ENSEMBITS amplitude is also easy to get for plain reasons. Both scores come from local backbone geometry. Both rise when the late structure is disturbed. A joint movement across proteins would still not show that coil torsion causes the residual. The causal test has to change the degrees of freedom and compare them with a matched control. The control should be stiff enough to matter and should carry the same total restraint. It should then be tested in an independent protein and at a fixed sample size.
+
+\subsection{What was missing}
+Prior work on energy landscapes tells us to expect many substates and much heterogeneity \citep{frauenfelder1991}. Protein ensemble tokenizers give us a measurement, not a mechanism \citep{shi2026}. What was missing was a bounded test that kept three questions apart. Is there a late residual after heat that survives quench, unfolding controls and a second force field? Does torsion track it in independent cohorts? Does a targeted torsion restraint remove the heat excess in a fixed-$n$ confirmation? This paper reports that whole sequence, including the failed causal hypothesis and the exploratory work that followed.
+
+\section{Methods}
+\subsection{Molecular dynamics simulations}
+All simulations used OpenMM \citep{eastman2017}. Protein PDB structures were solvated in a rectangular box with 0.9~nm padding and 0.15~M ionic strength, with hydrogens added at pH 7.0. AMBER simulations used \texttt{amber14-all.xml} and \texttt{amber14/tip3pfb.xml}, corresponding to ff14SB \citep{maier2015} and TIP3P-FB water \citep{wang2014}. CHARMM simulations used CHARMM36 protein with CHARMM TIP3P water \citep{huang2016}. Systems used PME, a 1.0~nm nonbonded cutoff, HBonds constraints, rigid water, a LangevinMiddleIntegrator at 300~K with friction 1~ps$^{-1}$, a 2~fs timestep and a MonteCarloBarostat at 1~bar and 300~K with a 25-step frequency. After energy minimisation and 2~ns equilibration, each production trajectory had a 200~ps baseline at 300~K and 1~bar, a 150~ps perturbation with heat at 380~K and 1~bar, pressure at 5000~bar and 300~K, or sham at 300~K and 1~bar, and a 500~ps recovery at 300~K and 1~bar. Frames were saved every 2~ps, giving 425 analysis frames per trajectory. Local trajectories ran on a Windows RTX3060 CUDA installation. Remote trajectories ran on a Linux RTX4090 CUDA installation.
+
+For the strong-quench control, Langevin friction was raised to 10~ps$^{-1}$ for the first 100~ps of recovery and then returned to 1~ps$^{-1}$. Temperature was extracted from state logs every 10~ps for quench runs and every 1~ps for the audit. The energy audit used total-system potential energy, kinetic temperature and density from state logs. The logs did not contain separate protein and water energies or direct work and heat counters. The audit is therefore a consistency check, not a microscopic energy budget.
+
+\subsection{ENSEMBITS late-residual and directionality metrics}
+The continuous ENSEMBITS descriptor \citep{shi2026} was evaluated from backbone N, CA and C coordinates using the released model. Per-residue descriptors were standardised with the model mean and standard deviation and averaged over time windows. With 2~ps frames, baseline half A was frames 0--49 (0--100~ps), baseline half B was frames 50--99 (100--200~ps), perturbation P was frames 100--174 (200--350~ps), and late recovery L was frames 300--424 (600--850~ps absolute, recovery 250--500~ps). Per-residue vectors were $dP_i=P_i-A_i$ and $dL_i=L_i-B_i$. The primary direction-independent metric was
+\begin{equation}
+\texttt{late\_norm\_split}=\frac{1}{N_{\rm res}}\sum_i \lVert L_i-B_i\rVert .
+\end{equation}
+We also report \texttt{late\_norm\_shared} $=\frac{1}{N_{\rm res}}\sum_i\lVert L_i-(A_i+B_i)/2\rVert$, \texttt{init\_norm\_split} $=\frac{1}{N_{\rm res}}\sum_i\lVert P_i-A_i\rVert$, and split-baseline circular resultant
+\begin{equation}
+\texttt{R\_split}=\frac{\frac{1}{N_{\rm res}}\sum_i (dP_i\cdot dL_i)/\lVert dP_i\rVert}{\frac{1}{N_{\rm res}}\sum_i\lVert dP_i\rVert}.
+\end{equation}
+A shared-baseline analogue was also computed. R is a within-trajectory directional-retention measure and is inflated by a shared baseline. We therefore interpret it as a separate directionality axis, not as independent confirmation.
+
+\subsection{Torsion, physical and structural analyses}
+$\phi/\psi$ dihedral angles were computed with mdtraj. For each residue and window we computed circular mean shift in radians, basin total variation (TV) over five Ramachandran basins, and Jensen--Shannon divergence (JS, base 2, from 36-bin histograms of $\phi$ and $\psi$, averaged). Per-trajectory torsion metrics are residue means. DSSP classes \citep{kabsch1983} were used for regional summaries. Global torsional resultant R, entropy and occupancy fractions were computed from residue-level torsion distributions. \CA{} RMSD in \AA{} was computed after global superposition to the baseline and decomposed into collective drift and local fluctuation. Total SASA by the Shrake--Rupley method and simplified DSSP fractions were sampled at baseline and late frames.
+
+For time-resolved vector decomposition, per-residue early perturbation vectors $dP=P-A$ were used to decompose each recovery-window change $dL=W-B$ into a parallel vector $(proj_i/\lVert dP_i\rVert)dP_i$, with $proj_i=(dP_i\cdot dL_i)/\lVert dP_i\rVert$, and an orthogonal residual $dL-\text{parallel}$. We report mean parallel and orthogonal norms, orthogonal fraction, signed projection and R. This is a descriptor-space decomposition, not a force or energy decomposition.
+
+\subsection{Causal torsion-restraint designs}
+Harmonic cosine restraints were applied to selected backbone $\phi/\psi$ dihedrals around their initial PDB angles. In 1UBQ the coil residues were 7, 8, 9, 10, 11, 17--21, 35--40, 46, 47, 50--54, 56, 60--65 and 72--75, giving 34 residues and 68 torsions with $k=300$~kJ~mol$^{-1}$~rad$^{-2}$. The helix residues were 23--34 and 57--59, giving 15 residues and 30 torsions with $k=680$. Both conditions had total stiffness 20,400~kJ~mol$^{-1}$~rad$^{-2}$. For 4AKE, deterministic evenly spaced non-terminal DSSP coil (34 residues) and helix (15 residues) sets were used with the same rule. The prespecified local all-stage experiment used seeds 1701--1706. Manipulation checks compared circular resultant R of targeted and non-targeted torsion sets in the baseline. Remote replication seeds 1704--1706 and 4AKE seeds 1901--1903 were analysed separately from the local primary.
+
+Staged modes used $k=0$ in inactive stages and $k=300$ for coil or $k=680$ for helix during the active stage. Recovery-only restraints were active during recovery only. Perturb-only restraints were active only during the 150~ps perturbation. The non-target all-stage condition restrained 27 residues outside coil and helix, with 52 torsions and $k=392.307692$~kJ~mol$^{-1}$~rad$^{-2}$ to give equal total stiffness. The staged runner logged torsion restraint energy and force every 500 steps.
+
+The confirmation A protocol was frozen before outcomes (\texttt{CONFIRM\_A\_PROTOCOL.md}, 30 December 2026). It compared recovery-only coil at $k=300$ with recovery-only helix at $k=680$, using fresh remote seeds 2001--2018 and local seeds 2101--2106, for 24 paired seeds. The primary endpoint was the seed-paired interaction $D_s=(\text{coil heat}-\text{sham})-(\text{helix heat}-\text{sham})$ on \lat. The directional prediction was $\dlt<0$. Inference used an exact sign-flip test over all $2^{24}$ sign allocations, a 20,000-resample bootstrap 95\% CI with a fixed seed, and a two-sided $\alpha=.05$. Secondary endpoints were \texttt{late\_norm\_shared}, \Rsplit{} and torsion shift, JS and TV. Optional stopping, primary switching and outcome-based exclusions were not allowed. Only technical failures could be replaced by a predeclared seed, and none occurred. An interim descriptive look at $n=13$ was shown at the user's explicit request and is disclosed. It was not used for stopping or for any analysis change.
+
+\subsection{Statistical and exploratory analyses}
+Validation effects used exact permutation tests and AUC. ANCOVA used OLS regression of \lat{} on arm and \texttt{init\_norm\_split} in each protein and cohort. Confirmation A used exact sign-flip tests over all $2^{24}$ sign allocations for the primary and subset analyses, with 20,000-resample bootstrap CIs. Torsion and R intervals used the same seed-paired interactions. Post hoc exploratory mining assembled 195 existing 1UBQ AMBER trajectories, of which 192 were torsion-matched and 96 were paired torsion-complete. It used Pearson and Spearman correlations with Benjamini--Hochberg FDR, standardised PCA of nine paired change features, descriptive one-way variance components and ICC for paired differences, and descriptive baseline correlations. All exploratory analyses were labelled post hoc and did not alter confirmatory conclusions. Held-out residue prediction used ridge regression with $\alpha=10$, median imputation and standardisation. Cross-protein transfer and grouped leave-one-seed-out prediction were compared with global-mean and Rbase-only baselines.
+
+\subsection{Software and reproducibility}
+Analyses used Python 3.12, NumPy, pandas, SciPy, scikit-learn, mdtraj and PyTorch CPU for descriptor extraction. Molecular dynamics used OpenMM. Code, processed tables, protocols and figure source data are in the public repository at \url{https://github.com/qqiumax/molecular-recovery-debt}. Raw trajectories and tarballs are retained privately because of size and are available from the corresponding author on reasonable request. A planned local unrestrained negative-control batch was stopped at the user's request before any completed trajectory. It produced no result and is not reported.
+
+\section{Results}
+\subsection{Heat gave a higher late residual in both proteins}
+We first ran the short protocol in the two proteins that had shown a stable heat signal. Heat gave a higher late \lat{} than pressure or sham in both (Table~\ref{tab:validation}, Fig.~\ref{fig:validation}). In the final 4AKE validation cohort (seeds 601--608, $n=8$ per arm), heat gave 10.276, pressure gave 8.334 and sham gave 8.558. Heat beat both controls with exact two-sided $p=.000622$ and AUC .969. Initial displacement was already almost equal for heat and pressure, at 8.305 against 8.251 ($p=.798$). In combined 1UBQ we pooled remote seeds 1001--1004 and local seeds 1101--1104, with $n=8$ per arm. Heat gave $11.685\pm1.092$, pressure gave $9.653\pm.795$ and sham gave $9.251\pm.917$. The AUC was .984. Exact $p$ was .000466 against pressure and .000155 against sham. Directional retention \Rsplit{} was also higher after heat in both cohorts. In 4AKE it was .495 against .090 and .170 (exact $p=.000155$). In 1UBQ heat gave .486.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cohort & Heat & Pressure & Sham & Exact $p$ / AUC \\
+\midrule
+4AKE validation ($n=8$/arm) & \textbf{10.276} & 8.334 & 8.558 & .000622 vs each, AUC .969 \\
+1UBQ combined ($n=8$/arm) & \textbf{11.685}$\pm$1.092 & 9.653$\pm$.795 & 9.251$\pm$.917 & .000466/.000155, AUC .984 \\
+\bottomrule
+\end{tabular}
+\caption{Validation of the late heat residual. Values are mean \lat{} in arbitrary descriptor units. Raw magnitudes are not cross-protein calibrated.}
+\label{tab:validation}
+\end{table}
+
+We then asked whether the heat effect was just a larger initial kick. It was not. Adjustment for initial displacement left the heat--sham contrast at $+1.440$ in 4AKE (95\% CI .618 to 2.262, $p=.0016$) and $+2.131$ in 1UBQ (1.095 to 3.168, $p=.0004$). Pressure--sham contrasts after the same adjustment were small and not significant. In 1UBQ the heat effect was positive in every overlapping late window we tried. Heat--sham differences ran from $+2.15$ to $+3.19$, exact $p\le.0003$, and AUC ran from .96 to 1.00. Those windows overlap and are not independent tests. We use them only as a sensitivity check.
+
+The folded state also stayed folded. Total SASA changes were small relative to ordinary fluctuation, generally at most 1 to 1.6 units or about 2 to 3\%. Most were decreases or mixed across heat and controls. DSSP helix, strand and coil fractions changed by at most .02 in absolute value. We saw no global increase in SASA after heat and no loss of secondary structure. \CA{} RMSD was higher after heat than controls in these validation cohorts. It was 1.706 against 1.254 and 1.289~\AA{} in 4AKE, and 1.413 against .988 and .988~\AA{} in 1UBQ. That \CA{} pattern later turned out to depend on force field and platform.
+
+The other proteins we tested earlier did not meet the robust-positive rule. In 1VII and 1CRN the adjusted heat--sham effects pointed positive but their intervals crossed zero. The estimates were $+1.311$ (95\% CI $-0.526$ to 3.148, $p=.152$) in 1VII and $+0.926$ ($-0.485$ to 2.337, $p=.186$) in 1CRN. In 1PGB heat380 was negative, at $-0.717$ ($-3.948$ to 2.515, $p=.623$). A high-temperature threshold we had proposed in 1PGB did not replicate. The first heat420 run with $n=3$ gave late 12.041, R .602 and \CA{} RMSD 1.225~\AA. An independent $n=6$ cohort gave $9.635\pm1.902$, R .452$\pm$.309 and \CA{} .821$\pm$.252~\AA. New420 against new380 at $n=8$ gave $p=.2015$ for late residual and $p=.268$ for R. There was no monotone dose--response across 390--420~K. We retract the threshold and switch claim. At most, a weak and heterogeneous high-temperature trend remains exploratory.
+
+\subsection{The heat residual was not just leftover temperature}
+We audited energy and temperature from the state logs. Heat and the tested pressure pulse are not the same perturbation. Heat raised total-system potential energy by $+24{,}088\pm124$~kJ/mol and lowered density by $-.035\pm.000$~g/mL during the 150~ps pulse. Pressure5000 raised density by $+.145\pm.001$~g/mL and lowered potential energy by $-2{,}692.6\pm38.3$~kJ/mol. By late recovery total potential energy had come back near baseline in every arm. For heat the late change was $-32.6\pm86.3$~kJ/mol from baseline. The late structural residual is therefore not sitting on a pool of excess total potential energy. These logs only hold total-system values. They cannot separate protein energy from solvent energy.
+
+We then quenched the heat pulse hard at the start of recovery. For the first 100~ps of recovery the friction was 10~ps$^{-1}$, then it returned to 1~ps$^{-1}$. Early bulk temperature came out almost equal across arms. Mean temperature in the first 100~ps was 301.59~K for heat, 301.55~K for pressure and 301.60~K for sham. Late 300--500~ps temperatures were 299.85, 300.61 and 299.98~K. The heat residual did not go away (Table~\ref{tab:quench}). Heat \lat{} stayed at $11.277\pm1.095$ with \Rsplit{} .526. Pressure gave $8.883\pm.648$ and .102. Sham gave $8.201\pm.494$ and .059. Strong friction changes short-time dynamics, and the heat pulse still deposited more energy than the controls. This test argues against simple sensible-heat lag. It does not prove a heat-specific mechanism.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & First-100~ps T (K) & Late T (K) & \lat & \Rsplit \\
+\midrule
+Heat & 301.59 & 299.85 & \textbf{11.277}$\pm$1.095 & \textbf{.526}$\pm$.177 \\
+Pressure & 301.55 & 300.61 & 8.883$\pm$.648 & .102$\pm$.092 \\
+Sham & 301.60 & 299.98 & 8.201$\pm$.494 & .059$\pm$.169 \\
+\bottomrule
+\end{tabular}
+\caption{Strong-quench 1UBQ380 ($n=3$ per arm, remote RTX4090). Temperatures are state-log means. Residual and retention are mean $\pm$ SD across seeds.}
+\label{tab:quench}
+\end{table}
+
+A dose exploration on the remote GPU showed how the residual grows with the size of the heat pulse. It used $n=3$ for the new heat310, heat320 and heat420 points and for pressure2500 and pressure8000. Late \lat{} rose from 8.694 at 310~K to 8.853 at 320~K, 9.618 at 350~K, 10.186 at 380~K and 11.838 at 420~K. \Rsplit{} rose from .100 to .598. Estimated deposited energy rose from .319 to 3.68~kJ/mol/atom. Heat310 had total energy of $+16.54$k~kJ/mol. That is close to the approximate compression work of pressure5000 at 19.05k~kJ/mol. Its residual was 8.694, close to pressure at 8.065 and sham at 8.872. Heat320 sat in between. The strong residual at 380~K therefore comes with a much larger energy and severity input than our pressure pulse. Heat is not an all-or-nothing label. Energy matching is still an open confound.
+
+\subsection{CHARMM36 matched ENSEMBITS and torsion but not \CA}
+We ran the same short protocol on the local GPU with CHARMM36 and CHARMM TIP3P ($n=3$ per arm). The direction matched AMBER for ENSEMBITS and torsion. \lat{} was $10.587\pm1.251$ for heat, $7.045\pm.285$ for pressure and $7.685\pm1.593$ for sham. The heat--pressure difference was $+3.542$. All three heat values sat above all three pressure values. The exact two-sided $p$ was .10, the smallest possible for 3 against 3, and one-sided $p$ was .05. Heat--sham was $+2.903$ with $p=.20$. Torsion also moved more after heat. Local circular shift was .1132$\pm$.0119, JS .0885$\pm$.0129 and basin TV .0986$\pm$.0101. Pressure gave .0657, .0517 and .0553. Sham gave .0578, .0444 and .0548. A remote CHARMM36 cohort gave the same ordering, with heat 10.404$\pm$2.659 against pressure 8.102$\pm$.782 and sham 8.524$\pm$1.536. With $n=3$ we cannot reach two-sided $p<.05$. \CA{} RMSD did not agree across the two runs. Local heat was above controls at 1.308 against .984 and 1.034~\AA. Remote heat was below pressure at 1.037 against 1.169~\AA, with sham at .972~\AA. ENSEMBITS and torsion replicate in direction across two force fields. Global \CA{} displacement does not.
+
+\subsection{Torsion moved with the residual but not only after heat}
+The ENSEMBITS residual came with a redistribution among native-like Ramachandran substates. Mean circular shift, basin TV and JS all rose after heat. Torsional entropy changed little, and directional resultant R stayed high at .977 to .982. That is not what simple broadening looks like. In a residue-level model with $n=1{,}299$ rows, coils were more responsive than $\alpha$-helices. The helix coefficient was $-0.0209$ for mean shift ($p=.0047$) and $-0.0526$ for basin TV ($p<.001$). Lower baseline resultant R, which means broader torsional mobility, went with a larger response. Static low-packing density was null after controls ($p=.93$ and .165). We do not treat it as an independent law.
+
+Torsion and ENSEMBITS amplitude also moved together inside each trajectory. We saw the same coupling in independent cohorts. In 4AKE validation heat with $n=8$, Spearman correlations of \lat{} with mean shift, JS and basin TV were .786 ($p=.0208$), .929 ($p=.0009$) and .810 ($p=.0149$). In 1UBQ heat with $n=8$, JS and TV were .833 ($p=.0102$) and .810 ($p=.0149$). Mean shift was .619 ($p=.102$). The correlations were stronger when we pooled all arms, and they also appeared inside pressure and sham arms. The coupling therefore tracks how much late structural change a trajectory had, whatever the arm. Part of that is close to tautology. It correlated less well with directional \Rsplit{}. It does not show that torsion causes the residual. Heavy-atom contact and hydrogen-bond occupancy turnover came along with the same changes. Those were readouts from the same trajectories, not separate evidence.
+
+Baseline-only residue models did not transfer across proteins. We fitted a ridge model with $\alpha=10$, median imputation and standardisation on 4AKE and tested it on 1UBQ. Raw $R^2$ was $-.0675$ with Spearman .118. A global-mean baseline gave $R^2=-.0589$. The reverse direction was worse, with $R^2=-1.018$ and Spearman $-.047$ against $-.307$ for the mean baseline. Within 1UBQ, grouped leave-one-seed-out prediction was modest. Rich baseline features gave $R^2=.203$ and Spearman .372. Baseline torsional resultant R alone gave $R^2=.180$ and Spearman .327. We do not claim a general predictive framework.
+
+\subsection{The prespecified coil test was weak and reversed in 4AKE}
+We restrained backbone $\phi/\psi$ angles around their starting PDB values. The coil condition covered 34 residues and 68 torsions at $k=300$~kJ~mol$^{-1}$~rad$^{-2}$. The helix condition covered 15 residues and 30 torsions at $k=680$. Total stiffness was 20,400~kJ~mol$^{-1}$~rad$^{-2}$ in both. The restraints did what they were meant to do. In the coil condition, circular resultant R of targeted coil torsions was .9942 to .9952 against .9845 to .9864 for helix-target torsions. In the helix condition, targeted helix R was .9967 to .9970 against .9770 to .9778 for coil-target torsions.
+
+The prespecified local all-stage experiment used seeds 1701--1706 and $n=6$ pairs per condition. Coil heat--sham was $+1.007\pm.979$. Helix heat--sham was $+1.403\pm1.329$. The coil-minus-helix interaction was $-0.395$, with exact two-sided $p=.561$ and one-sided $p=.280$. That points the predicted way but is weak. Leave-one-pair-out estimates stayed negative but ranged from $-0.081$ to $-0.723$. The secondary torsion interactions were also not significant. Shift was $-0.0186$ ($p=.076$), JS $-0.0125$ ($p=.152$) and TV $-0.0106$ ($p=.175$). \Rsplit{} gave $\dlt=+.003$ ($p=.981$). \CA{} RMSD gave $\dlt=+.199$~\AA{} ($p=.314$), in the opposite direction. \texttt{late\_norm\_shared} gave $\dlt=-.257$ ($p=.755$). This is a weak trend, not causal support.
+
+The independent-protein test in 4AKE used remote seeds 1901--1903 and $n=3$ pairs per condition. We chose coil and helix sets by a fixed DSSP rule. The estimate reversed. Coil heat--sham was $+1.447$ and helix was $+.892$, so $\dlt=+.555$. \Rsplit{} gave $\dlt=+.170$. The paired torsion JS excess was larger in coil ($+.0222$) than in helix ($+.0059$). \CA{} RMSD showed no heat above sham in either condition. The coil effect did not carry over to a second protein.
+
+A remote all-stage replication in 1UBQ used seeds 1704--1706 and $n=3$ pairs. It pointed the other way in a strong way. Coil gave $-0.441\pm.447$ and helix gave $+1.666\pm1.545$. The interaction was $-2.107$ with exact two-sided $p=.10$, again the smallest value for 3 against 3. Torsion and \CA{} directions agreed with it. Local trajectories with the same seed labels did not agree. We do not pool the remote result with the local primary. We also tried coil stiffness $k=100$ and $k=600$ on the remote GPU with $n=3$ pairs. The result was not monotone. Heat--sham late was $-0.038\pm.555$ at $k=100$ and $+2.063\pm1.622$ at $k=600$, against $+1.007$ at local $k=300$. There was no graded stiffness response (Table~\ref{tab:causal}).
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Experiment & $n$ pairs & Coil $\Delta$ & Helix $\Delta$ & $\dlt$ coil$-$helix \\
+\midrule
+Local all-stage primary & 6 & $+1.007\pm.979$ & $+1.403\pm1.329$ & $\mathbf{-0.395}$ ($p=.561$) \\
+4AKE independent protein & 3 & $+1.447$ & $+.892$ & $\mathbf{+.555}$ (opposite) \\
+1UBQ remote replication & 3 & $-0.441\pm.447$ & $+1.666\pm1.545$ & $-2.107$ ($p=.10$) \\
+Remote dose $k=100/300/600$ & 3 each & $-0.038/+1.007/+2.063$ & -- & non-monotonic \\
+\bottomrule
+\end{tabular}
+\caption{Summary of causal torsion-restraint experiments. $\Delta$ is paired heat--sham \lat. The first row is the prespecified local primary. The 4AKE row is an independent-protein test. The remote 1UBQ row is exploratory. The first three rows use exact two-sided permutation tests. The dose row is exploratory and was not used for inference.}
+\label{tab:causal}
+\end{table}
+
+\subsection{Staged controls hinted at timing but did not settle it}
+We then asked whether the coil effect belonged to perturbation or to recovery. We ran local and remote staged controls with $n=3$ pairs per mode. All of them were exploratory and came after the primary outcome. Recovery-only means the restraint was on only during recovery. Perturb-only means it was on only during the 150~ps perturbation and released for recovery. The non-target condition restrained all 27 residues outside coil and helix. It had 52 torsions at $k=392.3077$~kJ~mol$^{-1}$~rad$^{-2}$ and the same total stiffness as the active conditions. The traces showed zero restraint energy and force in inactive stages and active energy of the expected size (Tables~\ref{tab:staged} and~\ref{tab:staged_remote}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mode & \lat{} (mean $\pm$ SD) & \Rsplit & Torsion JS & Torsion TV \\
+\midrule
+Recovery-only coil & $+.005\pm3.439$ & $+.243$ & $-.0039$ & $-.0113$ \\
+Recovery-only helix & $+1.611\pm1.565$ & $+.414$ & $+.0290$ & $+.0347$ \\
+Perturb-only coil & $+.149\pm.644$ & $+.096$ & $+.0025$ & $-.0092$ \\
+Non-target all-stage & $+3.336\pm2.962$ & $+.505$ & $+.0211$ & $+.0060$ \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory staged controls on local RTX3060 hardware ($n=3$ pairs per cell). Values are paired heat--sham changes. All cells are post hoc and underpowered. No cell reached exact two-sided significance.}
+\label{tab:staged}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mode & \lat{} (mean $\pm$ SD) & \Rsplit & Torsion JS & Torsion TV \\
+\midrule
+Recovery-only coil & $-.069\pm.622$ & $+.182$ & $+.0004$ & $-.0040$ \\
+Recovery-only helix & $+2.047\pm1.689$ & $+.409$ & $+.0227$ & $+.0114$ \\
+Perturb-only coil & $+.671\pm.929$ & $+.067$ & $+.0276$ & $+.0220$ \\
+Non-target all-stage & $+.901\pm2.892$ & $+.272$ & $+.0178$ & $+.0111$ \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory staged controls on remote RTX4090 hardware ($n=3$ pairs per cell). Values are paired heat--sham changes. All cells are post hoc and underpowered. No cell reached exact two-sided significance.}
+\label{tab:staged_remote}
+\end{table}
+
+On the remote GPU, recovery-only coil seemed to remove both the amplitude and the torsion excess. Recovery-only helix kept both. Perturb-only coil and non-target kept positive torsion. On the local GPU, recovery-only helix again kept positive amplitude, R and torsion, with all three seeds positive. Non-target also kept strong positive amplitude and R. Local perturb-only coil, however, gave near-zero or mixed torsion excess and a low amplitude of $+.149$. Remote perturb-only coil gave $+.671$. That does not fit the idea that only recovery-stage coil restraint removes the torsion excess. The exact tests were weak. Single-condition sign-flip tests with $n=3$ gave $p\ge.25$, and pairwise interactions gave $p\ge.10$. Local recovery coil against helix gave late $\dlt=-1.606$ with exact two-sided $p=.70$, because the coil SD was 3.44. Torsion interactions gave $p=.10$ to .30. Regional specificity stayed exploratory. Stage specificity was not stable across hardware. We stopped the planned local unrestrained control after 9 minutes 48 seconds, before any trajectory finished. It gave no result.
+
+\subsection{The fixed-$n$ confirmation did not replicate the coil recovery signal}
+We froze the confirmation protocol before any outcome. It tested recovery-only coil at $k=300$ against recovery-only helix at $k=680$ on new seeds. Remote RTX4090 seeds 2001--2018 gave 18 pairs per condition. Local RTX3060 seeds 2101--2106 gave 6 pairs per condition. That made 24 paired seeds and 96 trajectories. The primary endpoint was the paired interaction $D_s$ on \lat, with prediction $\dlt<0$. The test used exact sign-flip over all $2^{24}$ allocations, a bootstrap 95\% CI and two-sided $\alpha=.05$. Secondary endpoints were \texttt{late\_norm\_shared}, \Rsplit{} and torsion shift, JS and TV. We saw an interim descriptive value at $n=13$ when the user asked for a progress check. It gave $\dlt=+0.189$ and $p=.677$. We disclose it and did not use it for stopping or for any design change. The fixed $n=24$ finished as planned.
+
+Both batches passed quality control. Remote finished 72 of 72 trajectories by 19:55:41. Local finished 24 of 24 by 20:07:29. All 96 trajectories had 851 state rows. Baseline and perturbation restraint energy was zero. Recovery restraint energy was active, with a mean of about 75 to 77~kJ/mol for coil and about 32~kJ/mol for helix. No trajectory was excluded or replaced (Table~\ref{tab:confA}).
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Cohort & $n$ pairs & Coil heat$-$sham & Helix heat$-$sham & $\dlt$ coil$-$helix & 95\% CI & Exact $p$ \\
+\midrule
+\textbf{All (prespecified)} & \textbf{24} & \textbf{+1.1430} & \textbf{+.6983} & \textbf{+.4447} & ($-.4971$, $+1.3969$) & \textbf{.3775} \\
+Remote RTX4090 & 18 & +1.3781 & +.2851 & +1.0929 & ($+.1435$, $+2.0569$) & .0443 \\
+Local RTX3060 & 6 & +.4377 & +1.9379 & $-1.5002$ & ($-3.2050$, $+.2845$) & .1875 \\
+\bottomrule
+\end{tabular}
+\caption{Confirmation A primary endpoint \lat. The all-seed row is the prespecified primary. Platform rows are sensitivity analyses. The CI is a 20,000-resample bootstrap 95\% CI.}
+\label{tab:confA}
+\end{table}
+
+The primary estimate was opposite to prediction. It was $+0.4447$ rather than a negative number. The SD of the paired interaction was 2.4269. The standardised effect was $d=.183$. Exact two-sided $p$ was .3775, and the observed-direction $p$ was .8113. Remote and local sensitivity estimates had opposite signs. Remote alone was nominally significant in the opposite direction. Local alone was negative but imprecise. The 95\% CI runs from a small negative value to a positive value. This is not equivalence, and it is not proof of harm. It is a null or opposite confirmation. It rules out a large protective effect and does not support the $n=3$ pattern (Fig.~\ref{fig:causal}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Endpoint & Coil heat$-$sham & Helix heat$-$sham & $\dlt$ coil$-$helix & Exact $p$ \\
+\midrule
+\lat{} (primary) & +1.1430 & +.6983 & +.4447 & .3775 \\
+\texttt{late\_norm\_shared} & +1.1318 & +.6834 & +.4484 & .3759 \\
+\Rsplit{} & +.2333 & +.2382 & $-0.0049$ & .9235 \\
+Torsion mean shift & +.0111 & +.0107 & +.0004 & .9626 \\
+Torsion mean JS & +.0103 & +.0093 & +.0011 & .8699 \\
+Torsion basin TV & +.0103 & +.0090 & +.0013 & .8835 \\
+\bottomrule
+\end{tabular}
+\caption{Confirmation A secondary endpoints for all 24 paired seeds. $\dlt$ is the coil-minus-helix difference of paired heat--sham changes. $p$ is exact two-sided sign-flip.}
+\label{tab:confB}
+\end{table}
+
+No secondary endpoint supported coil below helix. Both arms kept a positive heat--sham \Rsplit{} at about .23 to .24 and small positive torsion changes. Together with the local primary, 4AKE, dose and staged data, this closes the coil-recovery causal claim on current evidence.
+
+\subsection{Post hoc mining showed what the small cohorts could not}
+After the negative confirmation we went back to the existing 1UBQ AMBER records. The assembled table had 195 trajectories. Of these, 192 had torsion data and 96 were paired torsion-complete. We ran no new simulations. The analyses were post hoc and do not change the confirmatory answer (Table~\ref{tab:mining}, Figs.~\ref{fig:explore} and~\ref{fig:staged}).
+
+Seed and trajectory noise dominated the variance. Across recovery-only conditions, the crude ICC over cohort, platform and condition was about 0 for recovery-only coil. That pool had $n=30$ pairs, between variance 0 and within variance 3.55. The ICC was .175 for recovery-only helix (between .59, within 2.80), .091 inside confirmation A, and .038 across all 91 non-dose pairs. Group means explain little of the paired-difference variance. With SDs around 1.8 to 2.4, sign flips between $n=3$ and $n=24$ are what sampling noise produces. This is a descriptive result. It does not prove that conditions have no effect.
+
+The clearest exploratory structure was a joint axis of amplitude and torsional mixing. Across 96 paired heat--sham changes, change in \lat{} tracked change in torsion mean JS at $r=.686$ ($p=1.3\times10^{-14}$). It tracked TV at $r=.543$ ($p=1.1\times10^{-8}$) and mean shift at $r=.550$ ($p=6.3\times10^{-9}$). In confirmation A alone ($n=48$), the correlations were .690 for JS, .572 for TV and .516 for shift. Change in \lat{} tracked retention only weakly ($r=.305$) and entropy not at all ($r=-.032$). A PCA of nine paired change features ($n=96$) gave PC1 44.5\% of variance. PC1 loaded ENSEMBITS amplitude and torsion shift, JS and TV at .42 to .46. PC2 took 14.9\% and loaded retention R, entropy change and PPII occupancy. PC3 took 12.4\% and loaded shift and $\alpha_R$ occupancy. ENSEMBITS is built from local backbone geometry. The covariance is therefore partly shared construction, not two independent measurements. It is not proof of mediation (Fig.~\ref{fig:explore}a,b).
+
+We then asked whether a timing or component signal was hidden in confirmation A. We decomposed each trajectory's recovery-window change relative to its early perturbation direction. For each of 96 trajectories we split the change into parallel and orthogonal parts. No coil--helix interaction came close to significance in any window. In the late window, \lat{} gave $\dlt=+0.4445$ ($p=.379$), which matches the primary. Orthogonal mean gave $+0.478$ ($p=.297$), parallel gave $+0.038$ ($p=.913$), R gave $-0.005$ ($p=.923$), orthogonal fraction gave $+0.0098$ ($p=.497$) and signed projection gave $+0.171$ ($p=.712$). Early and mid windows were also null. Remote and local signs were opposite in every window. Across all 96 trajectories, orthogonal residual size tracked \lat{} at $r=.959$. It tracked torsion shift, JS and TV at $r\approx.61$ to .63. Parallel size tracked torsion less well (.34 to .40). Directionality R sat apart. The candidate hypothesis is that amplitude and torsional mixing share the non-parallel or orthogonal component, while R and retention are a separate directionality axis. That needs a fresh preregistered test (Fig.~\ref{fig:explore}c).
+
+The baseline correlations were mostly an artefact of how change scores are built. Sham baseline torsion strongly predicted heat absolute torsion state. Sham against heat mean JS gave $r=.944$ and TV gave $r=.799$. Those trajectories shared an equilibrium and cohort state. Sham baseline correlated negatively with heat--sham differences. Late norm gave $r=-.636$, retention R $-0.713$, JS $-0.303$ and TV $-0.371$. Sham baseline correlated only weakly with heat late norm itself ($r=.265$). It correlated negatively with the heat over sham ratio ($r=-.653$). The difference contains minus sham, and the ratio has sham in the denominator. These are mostly regression-to-the-mean and denominator effects. We did not find an independent baseline predictor. $\alpha_R$ occupancy gave only a weak nominal association ($r=.205$, $p=.045$, FDR $q=.063$).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{1.9cm}p{5.8cm}p{6.2cm}@{}}
+\toprule
+Question & Main observation & Interpretation limit \\
+\midrule
+Heterogeneity & Crude ICC about 0 to .18. Within-group SD dominates. & Sign flips fit seed noise. Small unequal groups. \\
+Cross-readout & Amplitude--torsion change $r\approx.69$. PC1 44.5\%. & Shared local-geometry construct. Not causal mediation. \\
+Time-resolved & No window or metric coil--helix signal. Orthogonal component carries amplitude--torsion covariance. & Post hoc. Independent test needed. \\
+Baseline & Strong absolute tracking. Change-score correlations negative. & Mostly difference and ratio mathematical coupling. \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory mining summary. All rows are post hoc and not confirmatory.}
+\label{tab:mining}
+\end{table}
+
+\section{Discussion}
+\subsection{What the data support}
+Three findings held up after the checks. First, heat left a higher late ENSEMBITS residual than pressure or sham in 4AKE and 1UBQ. The effect survived validation cohorts, adjustment for initial displacement, overlapping late windows, folded-state controls and two force fields. Second, the residual is not simple leftover bulk heat. A strong quench made early recovery temperature almost equal across arms and the heat residual stayed high. Total-system potential energy came back near baseline while the structural residual remained. Third, CHARMM36 reproduced the direction of the ENSEMBITS and torsion effects. That gives us a phenotype that is not tied to one AMBER parameter set.
+
+The phenotype is still small in scope. We have two robust proteins and one short protocol. Heat delivered far more energy than the pressure pulse. Mild heat at energy similar to pressure gave no large residual. Energy and severity therefore remain the main confound. We can say that a 380~K 150~ps pulse leaves a late structural residual that is not bulk heat or global unfolding. We cannot say that heat has a unique mechanism that pressure can never produce at some other dose.
+
+Torsion moved with the residual. Native-like Ramachandran substates shifted, basin TV and JS rose, and entropy stayed nearly flat. Directional resultant R stayed high. In independent cohorts, trajectories with a larger late ENSEMBITS residual also had more torsion redistribution. That association was not heat-specific. It appeared after pressure and sham too, and both scores come from backbone geometry. The post hoc decomposition puts most of the shared movement in the non-parallel or orthogonal component. That is a hypothesis about where to look next, not a mechanism we have shown.
+
+\subsection{Why the coil hypothesis failed}
+The direct test did not support coil torsion as the carrier. The prespecified local all-stage experiment pointed negative at $\dlt=-.395$, but the interval was wide and exact $p$ was .561. A second protein went the other way at $+0.555$. Remote $n=3$ replication was strong in the predicted direction, but local trajectories with the same seed labels were not. Coil stiffness doses were not monotone. Staged controls made recovery and region look important on the remote GPU. Local data did not keep that story clean. Local perturb-only coil also lowered torsion excess.
+
+The fixed-$n$ confirmation is the strongest test we have. We froze it before outcomes, used new seeds, kept every trajectory and applied quality checks to the restraint traces. It gave a point estimate opposite to prediction at $+0.4447$. The exact two-sided $p$ was .3775. The interval includes a small negative effect, so we cannot say the effect is exactly zero. It does exclude a large protective effect. Remote and local estimates also had opposite signs. That warns us that GPU, runtime and unmeasured dynamics can move a small effect by a lot. Same seed labels do not make a paired block across platforms. H1 and H2 coil-recovery causal claims are not supported.
+
+The negative result is more useful than a rescued subgroup would have been. The exploratory $n=3$ pattern looked strong, and a different analysis would have selected it for a story. The fixed-$n$ test shows how quickly that story can vanish. We did not change the primary endpoint, drop seeds or switch to the remote-only subset. Those choices matter more than another post hoc p-value.
+
+\subsection{What the exploratory mining adds, and what it does not}
+The mining was not built to confirm anything. It was a way to see whether the existing data held structure worth a new study. It gave three practical lessons. The first is about noise. Within-group seed and trajectory variance dominated cohort and condition variance, with crude ICC from about 0 to .18. Small-$n$ estimates from $n=3$ or $n=6$ are fragile. At the observed local effect of $d\approx.34$, we would need about 139 pairs per arm for 80\% power. Local recovery timing at $d\approx.60$ would need about 45 pairs per arm. Remote timing at $d\approx1.66$ is probably flattering. Power should be planned from the more conservative variance.
+
+The second lesson is that platform independence is not the same as a shared force field. The same AMBER XML and protocol gave different trajectories on different GPUs and operating systems. The third is that our readouts are not interchangeable. ENSEMBITS regional orders, torsion TV and JS, \CA{} RMSD and R measure different things. \CA{} RMSD was sensitive to force field and platform. Its apparent opposite direction came from collective drift, not local fluctuation. Baseline correlations with change scores were also mostly mathematical coupling. A baseline predictor has to be tested on heat outcomes or held-out data, not on a difference that already contains the baseline.
+
+The candidate axis from the mining is amplitude plus torsional mixing on one side and directionality plus entropy on the other. PC1 took 44.5\% of the paired-change variance. PC2 took 14.9\%. The orthogonal component carried most of the torsion-amplitude covariance. This is worth a preregistered test on new proteins and new seeds. It is not a discovered law. ENSEMBITS and torsion share local geometry, the coupling appears in control arms, and the orthogonal result was found after looking at the data.
+
+\subsection{Relation to earlier work and scope}
+The idea that proteins occupy many nearly isoenergetic substates goes back a long way \citep{frauenfelder1991}. We do not claim to discover conformational memory or a universal thermal-resilience law. The contribution is narrower. We report a late residual that survives quench, unfolding controls and a second force field in two proteins. We also report a matched torsion intervention that failed in the prespecified test, failed in 4AKE and failed its fixed-$n$ confirmation. The continuous ENSEMBITS descriptor \citep{shi2026} was useful as a measurement instrument. It did not act as a memory code. Earlier token-memory and high-temperature threshold claims from this project were withdrawn after failed replication. They are not part of the present evidence.
+
+\subsection{Limitations}
+Only two proteins met the robust-positive rule, and all runs used one short protocol. Simulations are not experiments, and we have no wet-lab validation. The harmonic $\phi/\psi$ restraints are not mutations and are not energy-matched perturbations. The $n=3$ and $n=6$ substudies are underpowered even with exact tests. Same seed labels do not reproduce trajectories across hardware. Heat energy and severity were not matched to pressure. The energy audit held only total-system potential energy, temperature and density. ENSEMBITS, torsion, R and \CA{} are correlated readouts, not independent observables. Staged and baseline analyses were post hoc. The planned unrestrained negative control was stopped before it produced a trajectory and is not used. We generated no experimental binding, folding or inhibition data.
+
+\section{Conclusion}
+A short heat pulse leaves a reproducible late local-geometry residual in 4AKE and 1UBQ. The residual is not simple bulk temperature or global unfolding. It replicates in direction under CHARMM36. The coil-recovery torsion mechanism is not supported. The prespecified local test was weak, 4AKE reversed, the staged timing effect was fragile, and the fixed-$n$ confirmation pointed opposite to prediction with $p=.3775$. The exploratory mining showed that seed noise dominates small cohorts. It also showed that ENSEMBITS amplitude, torsional mixing, retention and \CA{} displacement are partly separate axes. The phenotype is real in this short setting. The causal coil claim is closed on current evidence.
+
+We do not think more p-hunting of these data will settle either question. A useful next study would be powered and preregistered, with independent cohorts and multiple readouts fixed in advance. If coil or region is still of interest, recovery-only coil against recovery-only helix should be tested with perturb-only, non-target and unrestrained controls in every arm. The more promising route is a general account of which proteins and which structural axes respond to thermal stress, tested without choosing the endpoint after seeing the result.
+
+\section*{Data and code availability}
+Processed tables, figure source data, protocols and analysis scripts are in the project repository at \url{https://github.com/qqiumax/molecular-recovery-debt}. Raw trajectories and tarballs are retained privately because of size and are available from the corresponding author on reasonable request. No experimental data were generated.
+
+\section*{Author contributions}
+Z.Q. conceived the study, designed and performed the computational analyses, prepared the figures and wrote the manuscript.
+
+\section*{Declaration of generative AI use}
+During the preparation of this work the author used DeepSeek for code generation, language curation, and generation of data visualization figures from real, original data. The author reviewed and verified all generated code, all figures, all numerical outputs and all edited text, and takes full responsibility for the content of the publication.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\section*{Funding}
+This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
+
+\section*{Acknowledgements}
+I thank the RCSB PDB for public structures and the developers of OpenMM, ENSEMBITS, mdtraj, PyTorch, NumPy, pandas, SciPy and scikit-learn for open software. The simulations used a local RTX3060 and a rented remote RTX4090.
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\clearpage
+\section*{Figures}
+\noindent\includegraphics[width=\linewidth]{figures/Figure1_validation_and_quench.pdf}
+\par\medskip\noindent\textbf{Fig. 1.} Validation phenotype and matched strong quench. (a) 4AKE validation, $n=8$ per arm. (b) Combined 1UBQ, $n=8$ per arm. (c) 1UBQ 380~K strong quench, $n=3$ per arm. Large coloured points are individual trajectories. Horizontal black lines and error bars show mean $\pm$ SD across seeds, not SEM. Vertical axes are descriptor units. All cohorts used the same frozen ENSEMBITS descriptor, but raw magnitudes are not cross-protein calibrated. Annotations give exact two-sided permutation $p$ and AUC. Panel c gives mean recovery temperature in the first 100~ps. No data were excluded.
+\label{fig:validation}
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/Figure2_confirmation_and_causal_forest.pdf}
+\par\medskip\noindent\textbf{Fig. 2.} Fixed-$n$ confirmation and causal experiments. (a) Seed-paired interaction $D_s=(\text{coil heat}-\text{sham})-(\text{helix heat}-\text{sham})$ for each of the 24 confirmation A seeds. Teal circles are remote RTX4090 seeds ($n=18$). Pink triangles are local RTX3060 seeds ($n=6$). The black diamond and error bar at right show the all-seed mean and bootstrap 95\% CI, $+0.4447$ with interval $-0.4971$ to $+1.3969$, exact two-sided sign-flip $p=.3775$. Prediction was $\dlt<0$, left of the dashed zero line. (b) Experiment-level $\dlt$ (coil minus helix heat minus sham) with 95\% CIs. Error bars are $t$-based CIs for the prespecified and exploratory rows and the bootstrap CI for confirmation A. Values beside markers are means. No prespecified or confirmation test supports the predicted negative effect.
+\label{fig:causal}
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/Figure3_exploratory_coupling_PCA_and_time.pdf}
+\par\medskip\noindent\textbf{Fig. 3.} Exploratory response structure in existing 1UBQ AMBER data. All panels are post hoc and not confirmatory. (a) Paired heat--sham change in \lat{} against paired change in torsion mean JS for $n=96$ complete pairs. Grey points are earlier cohorts. Orange points are confirmation A. The black line is an ordinary least-squares fit. Pearson $r=.686$ overall ($p=1.3\times10^{-14}$) and $r=.690$ within confirmation A. (b) Loadings of PC1 (44.5\% of variance) and PC2 (14.9\%) from PCA of nine standardised paired change features ($n=96$). PC1 loads amplitude and torsion redistribution. PC2 separates retention R, entropy change and PPII occupancy. Shared local-geometry construction prevents a causal or mediation interpretation. (c) Confirmation A time-resolved interaction $\dlt$ coil minus helix (heat minus sham) for late norm, orthogonal and parallel components in early, mid and late recovery. Points are means and error bars are $\pm1.96$ SE. All interactions had $p\ge.30$.
+\label{fig:explore}
+\clearpage
+\noindent\includegraphics[width=\linewidth]{figures/Figure4_staged_controls_and_variance.pdf}
+\par\medskip\noindent\textbf{Fig. 4.} Exploratory staged controls and variance structure. Both panels are post hoc and not confirmatory. (a) Paired heat--sham \lat{} as mean $\pm$ SD for recovery-only coil, recovery-only helix, perturb-only coil and non-target all-stage conditions on local (pink downward triangles) and remote (teal upward triangles) hardware. Each cell has $n=3$ pairs per arm. No staged cell reached exact two-sided significance. (b) Descriptive variance components of paired \lat{} differences for selected pools. The between component is cohort by platform by condition variance. The within component is seed and trajectory noise. Crude ICC is near zero for recovery-only coil and small for the other pools.
+\label{fig:staged}
+\end{document}
